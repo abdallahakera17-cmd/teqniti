@@ -387,6 +387,25 @@ footer b{color:var(--ink)}
 .my-progress{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;margin:22px 0;box-shadow:var(--shadow)}
 .my-progress h2{margin:0 0 8px}.my-progress p{color:var(--muted);margin:0 0 10px}
 @media(max-width:640px){.btn{min-height:48px;font-size:1.05rem;padding:12px 20px}.opt{min-height:54px;font-size:1.05rem}body{font-size:17px}.lesson-card{min-height:64px}}
+
+/* ===== interaction batch 2: levels hints hotspots labs teacher ===== */
+.level-badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:.85rem;font-weight:800;margin-bottom:8px}
+.level-easy{background:#e2f5e9;color:#137547}.level-mid{background:#fff1d6;color:#9a6200}.level-hard{background:#ffe3e0;color:#b3261e}
+.hint-box{display:none;background:color-mix(in srgb,var(--brand2) 10%,var(--surface));border:1px dashed var(--brand2);border-radius:12px;padding:10px 14px;margin:12px 0}
+.hint-box.show{display:block}
+.hot-wrap{position:relative}
+.hotspot{position:absolute;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:#e4572e;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);z-index:2}
+.hotspot:hover,.hotspot:focus{transform:scale(1.15)}
+.hot-card{display:none;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px}
+.hot-card.show{display:block}
+.lab-grid{display:grid;gap:12px}.lab input,.lab textarea,.lab select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit}
+.lab table{border-collapse:collapse;width:100%}.lab td,.lab th{border:1px solid var(--line);padding:4px}.lab td input{border:0;padding:6px;text-align:center}
+.lab iframe{width:100%;height:220px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.teacher-q{font-size:2rem;font-weight:900;line-height:1.6}
+.teacher-opt{font-size:1.4rem;padding:16px}
+.teams{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.team{flex:1;min-width:130px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--surface)}
+.team b{font-size:1.8rem;display:block}
+.teacher-link{white-space:nowrap;font-weight:800}
 </style>
 </head>
 <body>
@@ -402,6 +421,7 @@ footer b{color:var(--ink)}
         <input id="searchInput" type="search" placeholder="ابحث…" aria-label="بحث سريع عن درس" autocomplete="off">
         <div class="search-results" id="searchResults" aria-label="نتائج البحث"></div>
       </div>
+      <a class="teacher-link" href="#/teacher">وضع المعلم</a>
       <div class="score-pill" title="نقاطك في هذه الجلسة">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
         <span id="totalScore">0</span><span>نقطة</span>
@@ -672,6 +692,7 @@ function viewLesson(g,ui,li){
     +explainWithVisuals(g,ui,li,lesson,isP)+'</section>'
     +'<section class="panel"><h2><span class="pic" style="background:linear-gradient(135deg,#c2571b,#f2a541)">'+ICONS.key+'</span>النقاط الأساسية</h2>'
     +'<ul class="keypoints">'+lesson.keyPoints.map(function(k){ return '<li><span class="star">'+ICONS.star+"</span><span>"+esc(k)+"</span></li>"; }).join("")+'</ul></section>'
+    +'<section class="panel lab" id="labPanel"></section>'
     +'<section class="panel" id="gamePanel"></section>';
   if(!isP){
     html+='<section class="panel" id="quizPanel"></section>';
@@ -684,10 +705,19 @@ function viewLesson(g,ui,li){
           :'<a class="btn primary" href="#/grade/'+g+"/unit/"+ui+'/quiz">الأسئلة الشاملة للوحدة</a>')
     +'</div>';
   app.innerHTML=html;
+  app.querySelectorAll(".deep-fig").forEach(function(fig){
+    const capEl=fig.querySelector("figcaption"), card=fig.querySelector(".hot-card");
+    const secTitle=(fig.closest(".deep-sec")||{}).querySelector?fig.closest(".deep-sec").querySelector("h3").textContent:"";
+    const msgs=["<b>ما هذه الصورة؟</b> "+(capEl?capEl.textContent:""),
+      "<b>علاقتها بالشرح:</b> توضّح هذه الصورة قسم «"+secTitle+"»؛ قارن أجزاءها بالفقرة التي فوقها خطوة بخطوة.",
+      "<b>جرّب بنفسك:</b> حدّد أهم عنصر في الصورة واشرح وظيفته بصوتك، ثم اضغط الصورة لتكبيرها والتحقق."];
+    fig.querySelectorAll(".hotspot").forEach(function(h,i){ h.addEventListener("click",function(ev){ ev.preventDefault(); card.innerHTML=msgs[i]; card.className="hot-card show"; }); });
+  });
   var lv=document.getElementById("lessonVideo"); if(lv){lv.addEventListener("click",function(){if(!lv.dataset.loaded){lv.dataset.loaded="1";var sc=document.createElement("script");sc.src="lesson5-1.js";sc.onload=function(){lv.src=window.LESSON_VIDEO;lv.play();};document.body.appendChild(sc);}});}
   var lv11=document.getElementById("lessonVideo11"); if(lv11){lv11.addEventListener("click",function(){if(!lv11.dataset.loaded){lv11.dataset.loaded="1";var sc=document.createElement("script");sc.src="lesson11-1.js";sc.onload=function(){lv11.src=window.LESSON_VIDEO_11_1;lv11.play();};document.body.appendChild(sc);}});}
   var lv11b=document.getElementById("lessonVideo11b"); if(lv11b){lv11b.addEventListener("click",function(){if(!lv11b.dataset.loaded){lv11b.dataset.loaded="1";var sc=document.createElement("script");sc.src="lesson11-2.js";sc.onload=function(){lv11b.src=window.LESSON_VIDEO_11_2;lv11b.play();};document.body.appendChild(sc);}});}
   var lv11c=document.getElementById("lessonVideo11c"); if(lv11c){lv11c.addEventListener("click",function(){if(!lv11c.dataset.loaded){lv11c.dataset.loaded="1";var sc=document.createElement("script");sc.src="lesson11-3.js";sc.onload=function(){lv11c.src=window.LESSON_VIDEO_11_3;lv11c.play();};document.body.appendChild(sc);}});}
+  renderLab(document.getElementById("labPanel"), g, ui, unit, lesson);
   renderGame(document.getElementById("gamePanel"), lesson.activity);
   if(!isP){
     renderQuiz(document.getElementById("quizPanel"), lesson.quiz, {
@@ -720,8 +750,10 @@ function viewUnitQuiz(g,ui){
 }
 
 /* ===== quiz engine ===== */
+function quizLevel(q,i,total){ if(q.level) return q.level; const r=total<=1?0:i/(total-1); return r<0.4?"سهل":r<0.8?"متوسط":"تحدٍّ"; }
 function renderQuiz(panel, questions, opts){
-  let idx=0, score=0, answered=false, mistakes=[];
+  let idx=0, score=0, answered=false, mistakes=[], streak=0, wantLevel="سهل";
+  const pool=questions.map(function(q,i){return {q:q,level:quizLevel(q,i,questions.length),used:false};});
   const total=questions.length;
   function header(){
     return '<div class="game-head"><h2><span class="pic" style="background:linear-gradient(135deg,#c2571b,#ef6f5c);width:42px;height:42px;border-radius:12px;display:inline-grid;place-items:center;color:#fff;vertical-align:middle;margin-inline-end:10px"><span style="width:22px;height:22px;display:block">'+ICONS.quiz+'</span></span>'+esc(opts.title)+'</h2>'
@@ -730,18 +762,27 @@ function renderQuiz(panel, questions, opts){
   }
   function showQuestion(){
     answered=false;
-    const q=questions[idx];
+    let item=pool.find(function(x){return !x.used&&x.level===wantLevel;})||pool.find(function(x){return !x.used;});
+    item.used=true; const q=item.q, qLevel=item.level; let hintStep=0;
     const order=shuffle(q.options.map(function(_,i){return i;}));
     panel.innerHTML=header()
       +'<div class="q-progress"><span>السؤال '+(idx+1).toLocaleString("en-US")+" من "+total.toLocaleString("en-US")+'</span>'
       +'<div class="bar"><i style="width:'+(idx/total*100)+'%"></i></div>'
       +'<span>النتيجة حتى الآن: '+score.toLocaleString("en-US")+" / "+total.toLocaleString("en-US")+'</span></div>'
+      +'<span class="level-badge '+(qLevel==="سهل"?"level-easy":qLevel==="متوسط"?"level-mid":"level-hard")+'">مستوى السؤال: '+qLevel+(streak>=2&&qLevel==="تحدٍّ"?" 🔥 ارتفع مستواك!":"")+'</span>'
       +'<p class="q-text">'+esc(q.q)+'</p>'
+      +'<button type="button" class="btn" id="qHint">💡 ساعدني</button><div class="hint-box" id="qHintBox"></div>'
       +'<div class="options">'+order.map(function(oi,pos){
           return '<button type="button" class="opt" data-oi="'+oi+'"><span class="letter">'+"أبجد"[pos]+'</span><span>'+esc(q.options[oi])+'</span></button>';
         }).join("")+'</div>'
       +'<div class="explain-box" id="qExplain"></div>'
       +'<div class="game-actions" id="qActions"></div>';
+    panel.querySelector("#qHint").addEventListener("click",function(){
+      if(answered) return; hintStep++;
+      const box=panel.querySelector("#qHintBox"); box.className="hint-box show";
+      if(hintStep===1){ box.innerHTML="<b>تلميح ١:</b> اقرأ السؤال ببطء وركّز على الكلمات المفتاحية فيه، واستبعد الخيارات البعيدة عن موضوع الدرس قبل أن تختار."; }
+      else { const first=(q.explain||"").split(/[.!؟]/)[0]; box.innerHTML="<b>تلميح ٢ (أوضح):</b> "+esc(first)+"… فكّر أي خيار يطابق هذه الفكرة."; this.disabled=true; this.textContent="💡 استخدمت التلميحين"; }
+    });
     panel.querySelectorAll(".opt").forEach(function(btn){
       btn.addEventListener("click",function(){
         if(answered) return; answered=true;
@@ -753,8 +794,8 @@ function renderQuiz(panel, questions, opts){
           if(oi===q.answer) b.classList.add("correct");
           else if(oi===chosen) b.classList.add("incorrect");
         });
-        if(correct){ score++; addScore(opts.pointsPer); }
-        else mistakes.push({q:q.q, chosen:q.options[chosen], right:q.options[q.answer], explain:q.explain});
+        if(correct){ score++; addScore(opts.pointsPer); streak++; wantLevel=streak>=2?"تحدٍّ":streak===1?"متوسط":"سهل"; }
+        else { streak=0; wantLevel="سهل"; mistakes.push({q:q.q, chosen:q.options[chosen], right:q.options[q.answer], explain:q.explain}); }
         const ex=panel.querySelector("#qExplain");
         ex.className="explain-box show "+(correct?"ok":"no");
         ex.innerHTML="<b>"+(correct?"إجابة صحيحة، أحسنت! +"+opts.pointsPer.toLocaleString("en-US")+" نقاط":"إجابة غير صحيحة")+"</b>"+esc(q.explain);
@@ -792,7 +833,7 @@ function renderQuiz(panel, questions, opts){
           +'<div class="re">'+esc(m.explain)+'</div></div>'; }).join("")+'</div>'
         :'<div class="review"><h4>لا أخطاء — كل إجاباتك صحيحة.</h4></div>');
     panel.querySelector("#qRetry").addEventListener("click",function(){
-      idx=0; score=0; mistakes=[]; showQuestion();
+      idx=0; score=0; mistakes=[]; streak=0; wantLevel="سهل"; pool.forEach(function(x){x.used=false;}); showQuestion();
       panel.scrollIntoView({behavior:"smooth",block:"start"});
     });
     if(pct>=80) confetti();
@@ -1692,8 +1733,12 @@ function explainWithVisuals(g,ui,li,lesson,isP){
     if(sec[2]>0 && imgs[sec[2]-1]){
       const img=imgs[sec[2]-1];
       const cap=sec[3].replace(/\s*\(صفحة \d+[^)]*\)/g,"");
-      html+='<figure class="deep-fig"><a href="'+img[0]+'" target="_blank" rel="noopener" title="اضغط لتكبير الصورة">'
+      html+='<figure class="deep-fig"><div class="hot-wrap"><a href="'+img[0]+'" target="_blank" rel="noopener" title="اضغط لتكبير الصورة">'
         +'<img src="'+img[0]+'" alt="'+esc(cap)+'" loading="lazy" decoding="async"></a>'
+        +'<button type="button" class="hotspot" style="top:12%;inset-inline-start:12%" aria-label="نقطة ساخنة: ما هذه الصورة؟">؟</button>'
+        +'<button type="button" class="hotspot" style="top:45%;inset-inline-start:48%" aria-label="نقطة ساخنة: علاقتها بالشرح">؟</button>'
+        +'<button type="button" class="hotspot" style="bottom:12%;inset-inline-end:12%" aria-label="نقطة ساخنة: جرّب بنفسك">؟</button></div>'
+        +'<div class="hot-card" role="status"></div>'
         +'<figcaption>'+vicon("eye")+'<span><span class="src">من كتاب '+BOOK_GRADE_NAMES[g]+'، ص '+img[1]+':</span> '+esc(sec[3])+'</span></figcaption></figure>';
     }
     html+='</div>';
@@ -1701,12 +1746,92 @@ function explainWithVisuals(g,ui,li,lesson,isP){
   return html;
 }
 
+
+/* ===== mini labs ===== */
+function renderLab(panel,g,ui,unit,lesson){
+  if(!panel) return;
+  const head='<h2>🧪 مختبر مصغّر</h2>';
+  if(g===11&&ui===1){
+    panel.innerHTML=head+'<p class="game-inst">محرر HTML صغير: عدّل الكود وشاهد المعاينة فورًا.</p><div class="lab-grid">'
+      +'<textarea id="labHtml" rows="7" dir="ltr">&lt;h1&gt;مرحبًا بكم&lt;/h1&gt;\n&lt;p&gt;هذه صفحتي الأولى&lt;/p&gt;</textarea>'
+      +'<iframe id="labPreview" title="معاينة HTML"></iframe></div>';
+    const ta=panel.querySelector("#labHtml"), fr=panel.querySelector("#labPreview");
+    const upd=function(){ fr.srcdoc='<div dir="rtl" style="font-family:sans-serif;padding:12px">'+ta.value+'</div>'; };
+    ta.addEventListener("input",upd); upd(); return;
+  }
+  if(g===11&&ui===0){
+    let cells=""; for(let r=0;r<4;r++){ cells+="<tr>"; for(let c=0;c<3;c++) cells+='<td><input type="number" class="lab-cell" value="'+((r+1)*(c+2))+'"></td>'; cells+="</tr>"; }
+    panel.innerHTML=head+'<p class="game-inst">جدول بيانات مبسّط: غيّر الأرقام ولاحظ المجموع والمتوسط (مثل SUM وAVERAGE في Excel).</p>'
+      +'<table>'+cells+'</table><p id="labSheetOut" style="font-weight:800;margin-top:10px"></p>';
+    const out=panel.querySelector("#labSheetOut");
+    const upd=function(){ const vals=[].map.call(panel.querySelectorAll(".lab-cell"),function(i){return parseFloat(i.value)||0;});
+      const sum=vals.reduce(function(a,b){return a+b;},0);
+      out.textContent="المجموع SUM = "+sum+" · المتوسط AVERAGE = "+(sum/vals.length).toFixed(2)+" · عدد الخلايا = "+vals.length; };
+    panel.querySelectorAll(".lab-cell").forEach(function(i){i.addEventListener("input",upd);}); upd(); return;
+  }
+  panel.innerHTML=head+'<p class="game-inst">محاكي النظام الثنائي: حوّل بين العشري والثنائي وجرّب أرقامًا مختلفة.</p><div class="lab-grid">'
+    +'<label>العدد العشري<input type="number" id="labDec" value="13" min="0" max="255"></label>'
+    +'<label>العدد الثنائي<input type="text" id="labBin" value="1101" dir="ltr"></label>'
+    +'<p id="labBinOut" style="font-weight:800"></p></div>';
+  const dec=panel.querySelector("#labDec"), bin=panel.querySelector("#labBin"), out=panel.querySelector("#labBinOut");
+  const show=function(n){ out.textContent=n+" بالعشري = "+n.toString(2)+" بالثنائي ("+n.toString(2).length+" بت)"; };
+  dec.addEventListener("input",function(){ const n=Math.max(0,Math.min(255,parseInt(dec.value)||0)); bin.value=n.toString(2); show(n); });
+  bin.addEventListener("input",function(){ const v=bin.value.replace(/[^01]/g,"")||"0"; const n=parseInt(v,2); dec.value=n; show(n); });
+  show(13);
+}
+
+/* ===== teacher mode ===== */
+function viewTeacher(g,ui,li){
+  g=g||11; ui=ui||0; li=li||0;
+  const gd=gradeData(g)||DATA[0]; g=gd.grade;
+  if(!gd.units[ui]||!gd.units[ui].lessons[li]){ ui=0; li=0; }
+  renderTabs(g); setChrome(true);
+  const lesson=gd.units[ui].lessons[li];
+  const questions=(lesson.quiz&&lesson.quiz.length)?lesson.quiz:(gd.units[ui].quiz||[]);
+  let idx=0, shown=false, nTeams=2, teamScores=[0,0,0,0];
+  const gradeOpts=DATA.map(function(d){return '<option value="'+d.grade+'"'+(d.grade===g?" selected":"")+'>'+esc(d.gradeName)+'</option>';}).join("");
+  const lessonOpts=gd.units.map(function(u,uu){return u.lessons.map(function(l,ll){
+    return '<option value="'+uu+"-"+ll+'"'+(uu===ui&&ll===li?" selected":"")+'>'+esc(u.title)+" — "+esc(l.title)+'</option>';}).join("");}).join("");
+  function draw(){
+    const q=questions[idx];
+    app.innerHTML='<div class="lesson-hero"><span class="tag">وضع المعلم — عرض للسبورة</span><h1>'+esc(lesson.title)+'</h1>'
+      +'<p>اعرض السؤال على السبورة، ودع الفرق تجيب، ثم أظهر الإجابة. النقاط للجلسة فقط ولا تُحفظ أسماء.</p></div>'
+      +'<section class="panel lab"><div class="lab-grid" style="grid-template-columns:1fr 1fr">'
+      +'<label>الصف<select id="tGrade">'+gradeOpts+'</select></label>'
+      +'<label>الدرس<select id="tLesson">'+lessonOpts+'</select></label></div>'
+      +'<div style="margin:12px 0"><button type="button" class="btn" id="tTeams">عدد الفرق: '+nTeams.toLocaleString("en-US")+' (بدّل)</button></div>'
+      +'<div class="teams">'+teamScores.slice(0,nTeams).map(function(sc,i){
+          return '<div class="team">الفريق '+(i+1).toLocaleString("en-US")+'<b>'+sc.toLocaleString("en-US")+'</b>'
+            +'<button type="button" class="btn primary t-plus" data-t="'+i+'">+ نقطة</button></div>';}).join("")+'</div>'
+      +(q?('<p>السؤال '+(idx+1).toLocaleString("en-US")+' من '+questions.length.toLocaleString("en-US")+'</p>'
+        +'<p class="teacher-q">'+esc(q.q)+'</p><div class="options">'
+        +q.options.map(function(o,i){return '<div class="opt teacher-opt'+(shown&&i===q.answer?" correct":"")+'"><span class="letter">'+"أبجد"[i]+'</span><span>'+esc(o)+'</span></div>';}).join("")+'</div>'
+        +(shown?'<div class="explain-box show ok"><b>الإجابة الصحيحة:</b> '+esc(q.options[q.answer])+'<br>'+esc(q.explain||"")+'</div>':"")
+        +'<div class="game-actions"><button type="button" class="btn" id="tPrev">السابق</button>'
+        +'<button type="button" class="btn primary" id="tShow">'+(shown?"إخفاء الإجابة":"إظهار الإجابة")+'</button>'
+        +'<button type="button" class="btn" id="tNext">التالي</button></div>')
+        :'<p>لا أسئلة تقويم في هذا الدرس (مشروع تطبيقي). اختر درسًا آخر.</p>')
+      +'</section>';
+    app.querySelector("#tGrade").addEventListener("change",function(){ location.hash="#/teacher/"+this.value+"/0/0"; });
+    app.querySelector("#tLesson").addEventListener("change",function(){ const p=this.value.split("-"); location.hash="#/teacher/"+g+"/"+p[0]+"/"+p[1]; });
+    app.querySelector("#tTeams").addEventListener("click",function(){ nTeams=nTeams===2?4:2; draw(); });
+    app.querySelectorAll(".t-plus").forEach(function(b){ b.addEventListener("click",function(){ teamScores[parseInt(b.getAttribute("data-t"),10)]++; draw(); }); });
+    if(q){
+      app.querySelector("#tShow").addEventListener("click",function(){ shown=!shown; draw(); });
+      app.querySelector("#tNext").addEventListener("click",function(){ idx=(idx+1)%questions.length; shown=false; draw(); });
+      app.querySelector("#tPrev").addEventListener("click",function(){ idx=(idx-1+questions.length)%questions.length; shown=false; draw(); });
+    }
+  }
+  draw();
+}
+
 /* ===== router ===== */
 function route(){
   clearTimers();
   const hash=location.hash||"#/";
   const parts=hash.replace(/^#\//,"").split("/").filter(Boolean);
-  if(parts.length===0){ viewHome(); }
+  if(parts[0]==="teacher"){ viewTeacher(parseInt(parts[1],10)||11,parseInt(parts[2],10)||0,parseInt(parts[3],10)||0); }
+  else if(parts.length===0){ viewHome(); }
   else if(parts[0]==="grade" && parts.length===2){ viewGrade(parseInt(parts[1],10)); }
   else if(parts[0]==="grade" && parts[2]==="unit" && parts[4]==="lesson"){
     viewLesson(parseInt(parts[1],10),parseInt(parts[3],10),parseInt(parts[5],10));
