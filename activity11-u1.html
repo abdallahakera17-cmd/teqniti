@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مغامرة علم البيانات</title>
+<meta name="claude:search" content="نشاط تفاعلي متنوع بالعربية لطلبة الصف الحادي عشر حول وحدة مقدمة في علم البيانات. ألعاب تصنيف وترتيب ومطابقة واختيار من متعدد وصح وخطأ، مع نقاط ونجوم.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff5e6;--card:#fff;--ink:#22184a;--line:#eadbc4;--ok:#c9f5d9;--no:#ffd6dc;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#171030;--card:#251b4a;--ink:#f7f3ff;--line:#473a7a;--ok:#12613a;--no:#7d2234}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171030;--card:#251b4a;--ink:#f7f3ff;--line:#473a7a;--ok:#12613a;--no:#7d2234}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 20px/1.8 Cairo,Tahoma,sans-serif}
+main{max-width:820px;margin:auto;padding:16px}
+h1{font-size:2rem;font-weight:900;margin:8px 0}
+button{font:inherit;cursor:pointer;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 20px;margin:5px}
+button:focus-visible{outline:4px solid #7b4dff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.st{margin:0;border:0;border-radius:24px;color:#22184a;min-height:130px;font-weight:900}
+.box{background:var(--card);border:3px solid var(--line);border-radius:24px;padding:18px;text-align:center}
+.item{font-size:1.5rem;font-weight:900;min-height:100px}
+.ok{background:var(--ok);border-color:#1faa62}.no{background:var(--no);border-color:#e23a57}
+.go{background:#7b4dff;color:#fff;border-color:#7b4dff}
+</style>
+</head>
+<body>
+<main><h1>مغامرة علم البيانات</h1><div id="app"></div></main>
+<script>
+// t: sort = صنّف أو طابق ، order = رتّب ، quiz = أسئلة (الإجابة الأولى هي الصحيحة)
+const G=[
+{n:'بيانات أم معلومات أم معرفة؟',l:1,t:'sort',c:'#ffc531',b:['بيانات','معلومات','معرفة'],q:[
+['8122001',0],['تاريخ ميلاد طالب: 8/12/2001',1],['قراءات الحرارة: 41، 39، 44',0],['درجة الحرارة في صحار اليوم 41 مئوية',1],['الجو شديد الحرارة، فنؤجل النشاط الخارجي',2],['الشوكولاتة أكثر النكهات مبيعاً، فنزيد طلبها',2]]},
+{n:'خصائص البيانات الضخمة',l:1,t:'sort',c:'#ff8fab',b:['الحجم','السرعة','التنوع','الموثوقية','القيمة'],q:[
+['بيانات بمئات التيرابايت',0],['منشورات تتولد كل ثانية في منصة إكس',1],['جداول ورسائل بريد وصور معاً',2],['التأكد من دقة البيانات ومصداقية مصدرها',3],['استخدام البيانات لدعم اتخاذ القرار',4]]},
+{n:'رتّب دورة حياة علم البيانات',l:2,t:'order',c:'#5ee6a8',q:['تحديد المشكلة','جمع البيانات','تجهيز البيانات','تحليل البيانات','تمثيل البيانات']},
+{n:'أولية أم ثانوية؟',l:2,t:'sort',c:'#8ec5ff',b:['مصدر أولي','مصدر ثانوي'],q:[
+['استبانة توزعها على طلبة مدرستك',0],['الكتاب الإحصائي السنوي من المركز الوطني للإحصاء',1],['قراءات مستشعر رطوبة في مزرعة بصلالة تجمعها لمشروعك',0],['مقال في مجلة علمية',1],['سجلات الأحوال المدنية',1]]},
+{n:'اختر نوع التحقق المناسب',l:3,t:'sort',c:'#c9a7ff',b:['البحث','وجود قيمة','الطول','النطاق','النوع'],q:[
+['اختيار السنة من قائمة محددة مسبقاً',0],['خلية الاسم لا يجوز تركها فارغة',1],['اسم المحافظة من 4 إلى 19 حرفاً',2],['الدرجة من 0 إلى 100',3],['حقل العمر يقبل الأرقام فقط',4]]},
+{n:'تحدي تحليل البيانات',l:4,t:'quiz',c:'#ff9f6e',q:[
+['لتمييز المحافظات ذات الكثافة العالية بلون تلقائياً نستخدم:',['التنسيق الشرطي','إزالة التكرارات','التحقق من الطول','حفظ باسم']],
+['مخطط صغير داخل خلية واحدة:',['Sparklines','PivotTable','Forecast','SUMIF']],
+['دالة تجمع القيم التي تحقق شرطاً:',['SUMIF','SUM','AVERAGE','COUNT']],
+['صح أم خطأ: يمكن استخدام دالة SUM في الإجماليات الفرعية.',['صح','خطأ']]]},
+{n:'المخططات والتوقع',l:5,t:'quiz',c:'#7fe3e0',q:[
+['لتتبع درجات الحرارة الشهرية في مسقط خلال سنة نستخدم:',['المخطط الخطي','المخطط الدائري','جدولاً دون مخطط','مخطط النسب']],
+['لمقارنة أعداد طلبة خمس مدارس نستخدم:',['المخطط الشريطي','المخطط الخطي','المخطط الدائري','خريطة التضاريس']],
+['التوقع في Excel يعتمد على:',['البيانات السابقة','التخمين العشوائي','لون الخلايا','اسم الملف']],
+['صح أم خطأ: نقبل توقعات أدوات الذكاء الاصطناعي دون مراجعة.',['خطأ','صح']]]}];
+const $=document.getElementById('app'),best={};
+let g,i,pts,items,miss;
+const mix=a=>{a=[...a];for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+function el(tag,text,cls,box){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;box.append(e);return e}
+function btn(text,cls,fn,box){const b=el('button',text,cls,box);b.onclick=()=>fn(b);return b}
+function home(){
+ $.textContent='';el('p','اختر لعبة واجمع النجوم ⭐','',$);
+ const gr=el('div','','grid',$);
+ G.forEach((x,n)=>btn(`الدرس ${x.l}: ${x.n} ${best[n]||''}`,'st',()=>start(n),gr).style.background=x.c);
+}
+function start(n){g=n;i=0;pts=0;miss=false;items=G[n].t==='order'?G[n].q:mix(G[n].q);show()}
+function show(){
+ const x=G[g];$.textContent='';
+ const box=el('div','','box',$);
+ el('div',`${x.n} | ${i+1} من ${items.length} | النقاط: ${pts}`,'',box);
+ const note=()=>{const p=el('p','',"",box);p.setAttribute('role','status');return p};
+ if(x.t==='order'){
+  el('p','اضغط المراحل بالترتيب من الأولى إلى الأخيرة','',box);
+  const done=el('p','','',box),area=el('div','','',box),msg=note();
+  mix(items).forEach(t=>btn(t,'',b=>{
+   if(t===items[i]){if(!miss)pts++;miss=false;i++;b.disabled=true;b.className='ok';done.textContent=items.slice(0,i).join(' ← ');msg.textContent='صحيح! 👏';if(i===items.length)btn('عرض النتيجة','go',end,box).focus()}
+   else{miss=true;b.className='no';msg.textContent='ليست هذه المرحلة التالية، فكّر مرة أخرى'}
+  },area));
+  btn('الألعاب','',home,$);return;
+ }
+ const [q,a]=items[i],quiz=x.t==='quiz';
+ el('p',q,'item',box);
+ const labels=quiz?a:x.b,right=labels[quiz?0:a],area=el('div','','',box),msg=note();
+ (quiz?mix(labels):labels).forEach(t=>btn(t,'',b=>{
+  [...area.children].forEach(c=>{c.disabled=true;if(c.textContent===right)c.className='ok'});
+  if(t===right){pts++;msg.textContent='أحسنت! 🎉'}else{b.className='no';msg.textContent=`الإجابة الصحيحة: ${right}`}
+  btn(i<items.length-1?'التالي':'عرض النتيجة','go',()=>{i++;i<items.length?show():end()},box).focus();
+ },area));
+ btn('الألعاب','',home,$);
+}
+function end(){
+ const r=pts/items.length,stars=r===1?'⭐⭐⭐':r>=.6?'⭐⭐':'⭐';
+ best[g]=stars;$.textContent='';
+ const box=el('div','','box',$);
+ el('p',stars,'item',box);el('p',`نتيجتك: ${pts} من ${items.length}`,'item',box);
+ btn('أعد المحاولة','',()=>start(g),box);btn('لعبة أخرى','go',home,box);
+}
+home();
+</script>
+</body>
+</html>
