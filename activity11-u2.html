@@ -2,81 +2,126 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أنشطة وحدة وثائق الأعمال</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي مصمّمي الويب</title>
+<meta name="claude:search" content="نشاط تفاعلي بالعربية لطلبة الصف الحادي عشر حول وحدة تصميم مواقع الويب. ست محطات تغطي HTML والنماذج وCSS وBootstrap وأمن المواقع، بأسئلة اختيار من متعدد وصح وخطأ، ونقاط فردية أو لفريقين.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#eefaff;--card:#fff;--ink:#13294b;--line:#bcdcee;--a:#5b2be0;--ok:#c9f7d9;--no:#ffd6de;--hi:#ffd23f}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b33;--card:#192a4a;--ink:#eef6ff;--line:#35507d;--a:#8f6bff;--ok:#14603a;--no:#7a2338;--hi:#8a6d00}}
+:root{color-scheme:light;--bg:#eef3ff;--card:#fff;--ink:#14204a;--line:#cdd8f5;--ok:#c9f5d9;--no:#ffd6dc;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1430;--card:#1a2350;--ink:#f1f4ff;--line:#34417c;--ok:#12613a;--no:#7d2234}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1430;--card:#1a2350;--ink:#f1f4ff;--line:#34417c;--ok:#12613a;--no:#7d2234}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 1.25rem/1.7 'Baloo Bhaijaan 2',Tahoma,sans-serif}
-main{max-width:52rem;margin:auto;padding:1rem}
-h1{font-size:2.2rem;margin:.3rem 0}h2{font-size:1.6rem}h3{margin:1.4rem 0 .5rem}
-nav{display:flex;flex-wrap:wrap;gap:.5rem}
-button,select{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:.8rem;padding:.35rem .9rem;cursor:pointer}
-button:focus-visible,select:focus-visible{outline:4px solid #ff7a00}
-nav button{border-bottom:8px solid var(--c)}
-nav button[aria-pressed=true]{background:var(--a);color:#fff}
-.box{background:var(--card);border:3px solid var(--line);border-radius:1rem;padding:.8rem 1rem;margin:.7rem 0}
-.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.ok{background:var(--ok)!important}.no{background:var(--no)!important}
-#score{position:sticky;top:0;background:var(--hi);padding:.4rem 1rem;border-radius:0 0 1rem 1rem;text-align:center;z-index:2}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 20px/1.8 Cairo,Tahoma,sans-serif}
+main{max-width:820px;margin:auto;padding:16px}
+h1{font-size:2rem;font-weight:900;margin:8px 0}
+.win{background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden}
+.bar{display:flex;gap:8px;padding:10px 14px;background:#3b4fe4;color:#fff;align-items:center}
+.bar i{width:14px;height:14px;border-radius:50%;background:#ff5d73}.bar i+i{background:#ffc531}.bar i+i+i{background:#2fd17c}
+.bar span{margin-inline-start:auto;direction:ltr;font-size:.9rem}
+.in{padding:18px}
+button{font:inherit;cursor:pointer;border:3px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 16px}
+button:focus-visible{outline:4px solid #ff9f1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.st{border:0;color:#14204a;min-height:120px;font-size:1.15rem;font-weight:900}
+.opt{display:block;width:100%;margin:10px 0;text-align:start}
+.opt.ok{background:var(--ok);border-color:#1faa62}.opt.no{background:var(--no);border-color:#e23a57}
+.go{background:#ffc531;color:#14204a;border-color:#ffc531;font-weight:900}
+.on{background:#3b4fe4;color:#fff;border-color:#3b4fe4}
+code{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#14204a;color:#7dffc0;border-radius:6px;padding:0 8px;font-size:.95em}
+.score{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.big{font-size:3rem;text-align:center}
 </style>
 </head>
 <body>
 <main>
-<h1>🏢 تحدي وثائق الأعمال</h1>
-<p>أنت موظف جديد في شركة (عُمان للمنتجات الصحية). اختر درسًا وأنجز مهامه.</p>
-<nav id="nav"></nav>
-<div id="score" aria-live="polite"></div>
-<section id="app"></section>
+<h1>تحدي مصمّمي الويب</h1>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span id="url"></span></div><div class="in" id="app"></div></div>
 </main>
 <script>
-// sort: [عنصر, رقم المجموعة] | match: [مصطلح, معنى] | order: العناصر بالترتيب الصحيح | q: [سؤال, خيارات (الأول صحيح), تفسير]
+// [السؤال, الخيارات (الأول هو الصحيح) أو true/false, التفسير]
 const L=[
-{t:'وثائق الأعمال',k:'sort',h:'صنّف كل وثيقة: رسمية أم غير رسمية؟',g:['رسمية','غير رسمية'],d:[['عقد توظيف في شركة بصحار',0],['رسالة لصديقك عن رحلة إلى الجبل الأخضر',1],['التقرير السنوي لمؤسسة',0],['مدونتك الشخصية',1],['شهادة صادرة من جهة رسمية',0]],
-q:[['الحقل المستخدم لإرسال نسخة من البريد هو:',['Cc','To','Subject','Attach'],'Cc تعني نسخة.'],['الفاتورة من وثائق المعاملات.',['صح','خطأ'],'لأنها توثق معاملة تمت.']]},
-{t:'مبادئ التصميم',k:'match',h:'صِل كل مبدأ بمعناه',d:[['التقارب','وضع العناصر المتشابهة قرب بعضها'],['المحاذاة','ربط العناصر بخطوط تنظم الصفحة'],['التكرار','توحيد تنسيق العناصر المتشابهة'],['التباين','تمييز العناصر المختلفة بوضوح'],['المساحة البيضاء','أجزاء خالية تريح عين القارئ']],
-q:[['أي تطبيق أنسب لتصميم مجلة عن مهرجان في صلالة؟',['Scribus','Excel','Outlook','Audacity'],'Scribus تطبيق نشر مكتبي.'],['كثرة القوائم تجعل الوثيقة أكثر ترابطًا.',['خطأ','صح'],'كثرتها تضعف الترابط.']]},
-{t:'نماذج الأعمال',k:'order',h:'رتّب خطوات إنشاء نموذج جمع البيانات (اضغط بالترتيب)',d:['تحديد الغرض من النموذج','تحديد البيانات المطلوبة','تصميم العنوان والتعليمات والحقول','اختبار النموذج مع أشخاص','تصدير النموذج لاستخدامه'],
-q:[['الجزء الرئيس في نموذج الشراء هو:',['جدول المنتجات','شعار الشركة','مربع الشكر','العنوان'],'فيه يكتب العميل طلبه.'],['خطوط الشبكة (Gridlines) تساعد على محاذاة العناصر.',['صح','خطأ'],'تسهل وضع كل عنصر في مكانه.']]},
-{t:'رضا العملاء',k:'match',h:'صِل كل نوع بمثاله',d:[['درجة رضا العملاء CSAT','هل أنت راضٍ عن طلبك الأخير؟'],['صافي نقاط الترويج NPS','من 0 إلى 10، هل توصي بنا لصديق؟'],['جهد العميل CES','هل كان حل مشكلتك سهلًا؟'],['النقاط المحورية','استبانة بعد 60 يومًا من التسجيل'],['سؤال مفتوح','ما اقتراحك لتحسين خدمتنا؟']],
-q:[['يُستخدم مقياس ليكرت لقياس:',['شعور العميل ودرجة موافقته','سرعة الإنترنت','عدد الصفحات','حجم الملف'],'يتكون غالبًا من 5 أو 7 نقاط.'],['السؤال المفتوح أسهل في تحليل بياناته.',['خطأ','صح'],'معالجة إجاباته أصعب.']]},
-{t:'تقارير الأعمال',k:'order',h:'رتّب عناصر التقرير (اضغط بالترتيب)',d:['العنوان','الملخص التنفيذي','جدول المحتويات','المقدمة','النص الأساسي','الاستنتاجات','التوصيات','المراجع'],
-q:[['يقدم لمحة موجزة عن التقرير كله:',['الملخص التنفيذي','المراجع','التذييل','الفهرس'],'يكتب في فقرة واحدة.'],['يوضع العنوان والمؤلف في صفحة الغلاف.',['صح','خطأ'],'مع الملخص التنفيذي.']]},
-{t:'المخططات البيانية',k:'sort',h:'استنتاج أم توصية؟',g:['استنتاج','توصية'],d:[['معظم العملاء راضون عن جودة المنتجات',0],['ينبغي تسريع التوصيل إلى ولايات ظفار',1],['التوصيل هو أقل الجوانب تقييمًا',0],['نقترح إضافة الدفع الإلكتروني',1],['نصف المشاركين يفضلون الطلب عبر الموقع',0]],
-q:[['لإضافة مخطط في Word نختار من تبويب Insert:',['Chart','Margins','Citation','Spelling'],'ثم نحدد نوع المخطط.'],['يجوز إضافة معلومات جديدة في الاستنتاجات لم ترد في التقرير.',['خطأ','صح'],'الاستنتاجات تبنى على أدلة التقرير.']]},
-{t:'المراجع والمحتويات',k:'order',h:'رتّب خطوات إضافة جدول المحتويات (اضغط بالترتيب)',d:['ضع المؤشر في نهاية صفحة الغلاف','أدرج صفحة فارغة Blank Page','افتح تبويب References','انقر Table of Contents','اختر Automatic Table 2'],
-q:[['ترتب قائمة المراجع أبجديًا حسب:',['الاسم الأخير للمؤلف','سنة النشر','المدينة','طول العنوان'],'كما في الكتاب.'],['بعد إضافة عنوان جديد نضغط Update لتحديث جدول المحتويات.',['صح','خطأ'],'فيظهر العنوان في الجدول.']]}
-];
-const C=['#ff4d6d','#ff8a00','#f2c200','#18b368','#00a9c7','#2f6bff','#b536d9'];
-let cur=0,score=0,total=0;
-const $=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
-const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
-function show(){document.getElementById('score').textContent=`⭐ نقاطك: ${score} من ${total}`+(score===total?' 🎉 أحسنت، أنجزت المهمة!':'')}
-function add(){score++;show()}
-// محاولة واحدة تحتسب نقطتها: الإجابة الصحيحة من أول مرة
-function load(i){
- cur=i;score=0;const l=L[i],app=document.getElementById('app');app.replaceChildren();
- total=l.d.length+l.q.length;
- [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- app.append($('h2',l.t),$('h3','🎮 '+l.h));
- const judge=(el,good,st)=>{el.classList.remove('ok','no');el.classList.add(good?'ok':'no');if(good&&!st.miss)add();if(!good)st.miss=1};
- if(l.k==='sort')mix(l.d).forEach(([x,g])=>{const box=$('div','','box row'),st={};box.append($('span',x));
-  l.g.forEach((n,j)=>{const b=$('button',n);b.onclick=()=>{judge(box,j===g,st);if(j===g)box.querySelectorAll('button').forEach(z=>z.disabled=true)};box.append(b)});app.append(box)});
- if(l.k==='match'){const opts=mix(l.d.map(p=>p[1]));l.d.forEach(([a,m])=>{const box=$('div','','box row'),s=$('select'),st={};s.setAttribute('aria-label',a);s.style.maxWidth='100%';
-  ['اختر…',...opts].forEach(o=>s.append($('option',o)));s.onchange=()=>{if(!s.selectedIndex)return;judge(box,s.value===m,st);s.disabled=s.value===m};box.append($('b',a),s);app.append(box)})}
- if(l.k==='order'){const done=$('ol','','box'),pool=$('div','','row'),miss=new Set;let n=0;
-  mix(l.d).forEach(x=>{const b=$('button',x);b.onclick=()=>{pool.querySelectorAll('.no').forEach(z=>z.classList.remove('no'));
-   if(x===l.d[n]){done.append($('li',x));b.remove();if(!miss.has(n))add();n++}else{b.classList.add('no');miss.add(n)}};pool.append(b)});app.append(done,pool)}
- app.append($('h3','❓ سؤال الخبير'));
- l.q.forEach(([q,o,why])=>{const box=$('div','','box'),row=$('div','','row'),fb=$('p'),st={};box.append($('b',q),row,fb);
-  mix(o).forEach(x=>{const b=$('button',x);b.onclick=()=>{const good=x===o[0];judge(b,good,st);fb.textContent=good?'✅ صحيح. '+why:'❌ حاول مرة أخرى';if(good)row.querySelectorAll('button').forEach(z=>z.disabled=true)};row.append(b)});app.append(box)});
- const r=$('button','🔁 أعد المحاولة');r.onclick=()=>load(cur);app.append(r);show();
+['إنشاء موقع ويب','#ffc531',[
+['تصمم موقعاً لمتحف عُمان عبر الزمان. ما أول خطوة؟',['تحديد الهدف والغرض من الموقع','اختيار ألوان الصفحة','نشر الموقع على المزود','إضافة نموذج التواصل'],'التخطيط يبدأ بالهدف، ثم رسم المخطط، ثم تجهيز الملفات، ثم الإنشاء.'],
+['أي وسم يحدد العنوان الظاهر في شريط المتصفح؟',['`<title>`','`<h1>`','`<body>`','`<p>`'],'`<title>` يوضع داخل `<head>`.'],
+['الوسم `<br>` وسم فارغ لا يحتاج إلى وسم إغلاق.',true,'ينشئ سطراً جديداً ولا يحتوي شيئاً.'],
+['التعليق المكتوب بين `<!--` و`-->` يظهر للزائر على الصفحة.',false,'المتصفح يتجاهل التعليقات.'],
+['لتظهر صفحتك العربية من اليمين إلى اليسار تكتب:',['`dir="rtl"`','`dir="ltr"`','`lang="en"`','`charset="rtl"`'],'السمة `dir` تحدد اتجاه النص.']]],
+['تنظيم محتوى الموقع','#ff8fab',[
+['تريد قائمة غير مرتبة بولايات مسقط. أي وسم تستخدم؟',['`<ul>`','`<ol>`','`<tr>`','`<div>`'],'`<ul>` بنقاط، و`<ol>` مرقمة.'],
+['الوسم `<tr>` ينشئ خلية رأس في الجدول.',false,'`<tr>` صف، و`<th>` خلية رأس، و`<td>` خلية بيانات.'],
+['صورة قلعة نزوى لم تُحمّل. ما السمة التي تعرض نصاً بديلاً؟',['`alt`','`src`','`href`','`id`'],'`src` لمسار الصورة و`alt` للنص البديل.'],
+['لفتح الرابط في تبويب جديد نكتب:',['`target="_blank"`','`href="#top"`','`type="square"`','`alt="new"`'],'توضع داخل وسم `<a>`.'],
+['للانتقال إلى جزء داخل الصفحة نفسها نستخدم `id` مع رابط يبدأ بالرمز `#`.',true,'مثل `href="#top"`.']]],
+['إنشاء نموذج HTML','#5ee6a8',[
+['ما الوسم الأساسي الذي يحتوي مكونات النموذج؟',['`<form>`','`<table>`','`<input>`','`<footer>`'],'كل عناصر الإدخال توضع داخل `<form>`.'],
+['نموذج تسجيل في مكتبة مدرستك يحتاج رسالة من عدة أسطر:',['`<textarea>`','`<input type="text">`','`<p>`','`<br>`'],'`input type="text"` لسطر واحد فقط.'],
+['أزرار الاختيار الواحد (radio) للمجموعة نفسها يجب أن تشترك في قيمة `name`.',true,'بذلك يختار المستخدم زراً واحداً فقط.'],
+['السمة `value` في زر الإرسال تحدد:',['النص الظاهر على الزر','لون الزر','مكان الزر','عدد الأسطر'],'مثل `value="إرسال"`.'],
+['الوسم `<input>` يحتاج دائماً إلى وسم إغلاق `</input>`.',false,'هو من الوسوم الفارغة.']]],
+['تنسيق الصفحات CSS','#8ec5ff',[
+['في `p { color: green; }` ما هو المحدد؟',['`p`','`color`','`green`','`;`'],'المحدد ثم الخاصية ثم القيمة.'],
+['محدد الفئة `class` يبدأ بالرمز:',['النقطة `.`','المربع `#`','الفاصلة `,`','الشرطة `/`'],'`.header` للفئة و`#top` للمعرف.'],
+['ملف النمط الخارجي مناسب لتوحيد تصميم صفحات الموقع الثلاث.',true,'ملف واحد ترتبط به كل الصفحات.'],
+['النمط السطري (المباشر) يُكتب:',['داخل وسم العنصر بالسمة `style`','في ملف امتداده `.css`','داخل وسم `<title>`','في مجلد `images`'],'الطرق ثلاث: سطري، وداخلي، وخارجي.'],
+['نفصل بين الخاصية والأخرى داخل التعريف بالفاصلة `,`.',false,'نفصل بين الخصائص بالفاصلة المنقوطة `;`.']]],
+['التصميم المتجاوب','#c9a7ff',[
+['ما معنى أن يكون الموقع متجاوباً؟',['يتكيف مع أحجام الشاشات المختلفة','يرد على رسائل الزوار','يعمل بدون متصفح','يعرض صوراً متحركة'],'تصميم واحد للهاتف واللوحي والحاسوب.'],
+['يقسم نظام الشبكة في Bootstrap الصف إلى:',['12 عموداً','6 أعمدة','10 أعمدة','100 عمود'],'لذلك `col-md-4` و`col-md-8` يملآن الصف.'],
+['الفئة `col-sm-12` تجعل العنصر يشغل كامل العرض على الشاشات الصغيرة.',true,'تتكدس الأعمدة فوق بعضها.'],
+['إضافة Bootstrap عبر CDN تعمل دون اتصال بالإنترنت.',false,'رابط CDN يحتاج إلى الإنترنت.'],
+['أي وسم `meta` يضبط عرض الصفحة حسب عرض الجهاز؟',['`viewport`','`charset`','`description`','`author`'],'`width=device-width, initial-scale=1.0`']]],
+['أمن مواقع الويب','#ff9f6e',[
+['وصلتك رسالة: «حسابك المصرفي موقوف، اضغط الرابط». هذا:',['تصيد إلكتروني (هندسة اجتماعية)','حجب خدمة','برمجة عابرة للمواقع','ثغرة اليوم الصفري'],'لا تضغط الرابط، وتواصل مع البنك بنفسك.'],
+['موقع تسجيل توقف بسبب طلبات ضخمة من أجهزة كثيرة:',['حجب الخدمة الموزع DDoS','هجوم الوسيط','تخمين كلمة المرور','التصيد الإلكتروني'],'DoS من جهاز واحد، وDDoS من عدة أجهزة.'],
+['استخدام HTTPS وVPN يساعد على الحماية من هجوم الوسيط.',true,'لأنهما يشفران البيانات المتبادلة.'],
+['حقن مقطع برمجي ضار في مربع التعليقات يسمى:',['XSS','DDoS','CDN','CSS'],'البرمجة العابرة للمواقع.'],
+['ثغرة اليوم الصفري معروفة للمطورين ولها تحديث جاهز.',false,'تُستغل قبل أن يكتشفها المطورون ويصلحوها.']]]];
+
+const $=document.getElementById('app'),done={};
+let teams=false,c,i,s,turn,order;
+const f=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/`([^`]*)`/g,'<code>$1</code>');
+const mix=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+function btn(html,cls,fn,box=$){const b=document.createElement('button');b.className=cls;b.innerHTML=html;b.onclick=fn;box.append(b);return b}
+function home(){
+ document.getElementById('url').textContent='oman-web.html';
+ $.innerHTML='<p>اختر محطة. في كل محطة 5 أسئلة.</p>';
+ const m=document.createElement('div');m.className='score';$.append(m);
+ [['لعب فردي',false],['تحدي فريقين',true]].forEach(([t,v])=>btn(t,teams===v?'on':'',()=>{teams=v;home()},m));
+ const g=document.createElement('div');g.className='grid';$.append(g);
+ L.forEach((l,n)=>btn(`الدرس ${n+1}<br>${l[0]}<br>${done[n]||'لم يبدأ'}`,'st',()=>start(n),g).style.background=l[1]);
 }
-const nav=document.getElementById('nav');
-L.forEach((l,i)=>{const b=$('button',`${i+1}. ${l.t}`);b.style.setProperty('--c',C[i]);b.onclick=()=>load(i);nav.append(b)});
-load(0);
+function start(n){c=n;i=0;s=[0,0];turn=0;ask()}
+function ask(){
+ const [q,o]=L[c][2][i],tf=typeof o==='boolean';
+ document.getElementById('url').textContent=`lesson-${c+1}.html`;
+ $.innerHTML=`<div class="score"><span>السؤال ${i+1} من 5</span><span>${teams?`الفريق الأزرق: ${s[0]} | الفريق الأحمر: ${s[1]}`:`نقاطك: ${s[0]}`}</span></div>${teams?`<p>الدور على الفريق ${turn?'الأحمر':'الأزرق'}</p>`:''}<p>${tf?'صح أم خطأ؟<br>':''}${f(q)}</p>`;
+ order=tf?[['✅ صح',o],['❌ خطأ',!o]]:mix(o.map((t,k)=>[t,k===0]));
+ const box=document.createElement('div');$.append(box);
+ order.forEach(([t,ok])=>btn(f(t),'opt',e=>answer(e.currentTarget,ok,box),box));
+ btn('المحطات','',home);
+}
+function answer(b,ok,box){
+ [...box.children].forEach((x,k)=>{x.disabled=true;if(order[k][1])x.classList.add('ok')});
+ if(ok)s[turn]++;else b.classList.add('no');
+ const p=document.createElement('p');p.setAttribute('role','status');
+ p.innerHTML=(ok?'أحسنت! 🎉 ':'حاول في القادم 💪 ')+f(L[c][2][i][2]);box.append(p);
+ btn(i<4?'السؤال التالي':'عرض النتيجة','go',()=>{i++;if(teams)turn=1-turn;i<5?ask():end()},box).focus();
+}
+function end(){
+ let msg;
+ if(teams){
+  // الأزرق يجيب 3 أسئلة والأحمر 2، لذا تُقارن النسبة
+  const a=s[0]/3,b=s[1]/2;
+  msg=a===b?'تعادل! 🤝':`الفائز: الفريق ${a>b?'الأزرق':'الأحمر'} 🏆`;
+  done[c]='اكتمل ✅';
+ }else{
+  msg=s[0]===5?'مصمم محترف! 🏆':s[0]>=3?'عمل جيد! 🌟':'راجع الدرس وحاول مرة أخرى 📘';
+  done[c]=`أفضل نتيجة الآن: ${s[0]} من 5`;
+ }
+ $.innerHTML=`<p class="big">${teams?`${s[0]} : ${s[1]}`:`${s[0]} / 5`}</p><p class="big" style="font-size:1.6rem">${msg}</p>${teams?'<p>النتيجة محسوبة بنسبة الإجابات الصحيحة لكل فريق.</p>':''}`;
+ btn('إعادة المحطة','',()=>start(c));btn('محطة أخرى','go',home);
+}
+home();
 </script>
 </body>
 </html>
