@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الأول: البيانات والمعلومات والمعرفة | تقنيتي</title>
+<meta name="claude:search" content="نشاط تفاعلي بالعربية لدرس البيانات والمعلومات والمعرفة في علم البيانات للصف الحادي عشر. يجرّب الطالب مثال مبيعات المثلجات ثم يحلّ تدريبات تصنيف مع تغذية راجعة ونقاط وشريط تقدّم. تصميم هادئ بألوان التيل والعنبر. يشبه اختبارًا قصيرًا تفاعليًا.">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}
+.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}
+header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}
+.lead{margin:0 0 14px;color:#41575f}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:4px 12px;border:1px dashed var(--teal);border-radius:20px;background:#f3fafb}
+.row{display:flex;align-items:center;gap:10px;margin:4px 0}
+.row span:first-child{width:90px}
+.row b{display:block;height:22px;background:var(--amber);border-radius:4px;min-width:8px}
+.tag{display:inline-block;background:var(--ink);color:#fff;padding:0 12px;border-radius:6px;font-weight:700;margin-bottom:6px}
+button{font:inherit;cursor:pointer}
+.go{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-weight:700}
+.go:hover{background:#08414c}
+.items{list-style:none;margin:0;padding:0}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 14px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>الدرس الأول: البيانات والمعلومات والمعرفة</h1>
+<p>الصف الحادي عشر · الوحدة الأولى: مقدمة في علم البيانات</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="pts" id="pts"></div>
+</div></header>
+<main><div class="wrap">
+
+<section id="demo">
+<h2>جرّب بنفسك: من البيانات إلى القرار</h2>
+<p class="lead">مدير متجر مثلجات سجّل مبيعات الأمس. اضغط الزر في كل مرحلة وراقب ماذا يتغير.</p>
+<div id="stage"></div>
+</section>
+
+<div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p>
+</div></main>
+
+<script>
+const S=[
+{id:'a',title:'بيانات أم معلومات أم معرفة؟',lead:'اختر التصنيف المناسب لكل عبارة.',opts:['بيانات','معلومات','معرفة'],items:[
+['الرقم 8122001 وحده',0,'رقم خام بلا سياق، فهو بيانات.'],
+['8/12/2001 تاريخ ميلاد شخص',1,'وضعنا الرقم في سياق له معنى فصار معلومة.'],
+['متوسط درجات الصف 84',1,'معلومة مشتقة من درجات الطلبة (البيانات).'],
+['الشوكولاتة هي الأكثر مبيعًا، لذلك سنطلب منها كمية أكبر',2,'استنتاج يُبنى عليه قرار، وهذه هي المعرفة.'],
+['قائمة كلمات غير مرتبة: قهوة، فانيليا، فراولة، شوكولاتة...',0,'قائمة خام غير منظّمة، فهي بيانات.'],
+['رسم بياني يعرض مبيعات الشهر',1,'الرسوم والمخططات من وسائل عرض المعلومات.']]},
+{id:'b',title:'ما نوع هذه البيانات؟',lead:'صنّف كل مثال حسب نوع البيانات.',opts:['رقمية منفصلة','رقمية مستمرة','فئوية اسمية','فئوية ترتيبية'],items:[
+['عدد الطلبة في الصف',0,'قابل للعد بأعداد صحيحة ولا يُقسَّم إلى كسور.'],
+['طول شخص',1,'يُقاس ويقبل الكسور العشرية، فهو مستمر.'],
+['نتيجة الاختبار: ناجح أو راسب',2,'تسمية بلا ترتيب أو قيمة كمية، فهي اسمية.'],
+['تقدير الطالب: A ثم B ثم C ثم D',3,'فئات بينها ترتيب محدد، فهي ترتيبية.'],
+['عدد زوار فعالية سياحية',0,'عدد صحيح قابل للعد.'],
+['مدة الزيارة بالدقائق وأجزائها',1,'قيمة تُقاس ضمن نطاق وتقبل الكسور.']]},
+{id:'c',title:'ثابتة أم متغيرة؟',lead:'هل تتغير هذه البيانات بعد تسجيلها؟',opts:['ثابتة','متغيرة (ديناميكية)'],items:[
+['بيانات مجلة مطبوعة عن الأماكن السياحية',0,'لا تتغير بعد الطباعة.'],
+['بيانات موقع ويب عن الأماكن السياحية يُحدَّث عند الحاجة',1,'تتغير وتحتاج إلى تحديث مستمر.'],
+['أرقام كتاب مدرسي مطبوع',0,'تبقى كما سُجّلت.']]},
+{id:'d',title:'أي خاصية من خصائص البيانات الضخمة؟',lead:'اربط كل موقف بالخاصية التي يوضحها.',opts:['التنوع','القيمة','السرعة','الحجم','الموثوقية'],items:[
+['منشورات منصة إكس تُولَّد وتُحلَّل في ثوانٍ',2,'سرعة توليد البيانات ومعالجتها.'],
+['جداول، وبريد إلكتروني، ومنشورات اجتماعية في مكان واحد',0,'اختلاف أنواع البيانات: منظّمة وشبه منظّمة وغير منظّمة.'],
+['بيانات الطقس لكل المدن في كل دقيقة، بمئات التيرابايت',3,'الكمية الهائلة التي تتجاوز قدرة الأجهزة التقليدية.'],
+['بيانات ناتجة عن تجارب طبية دقيقة ومصادرها معروفة',4,'دقة البيانات وصحتها ومصداقية مصدرها.'],
+['توصيات تساعد المؤسسة على اتخاذ قرارات أفضل',1,'الفائدة التي توفرها البيانات المجمّعة.']]}
+];
+const K='taqniyati-g11-u1-l1';let st={},wrong={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+
+/* العرض التوضيحي */
+const sc=['قهوة','شوكولاتة','فانيليا','فراولة','شوكولاتة','فانيليا','شوكولاتة','شوكولاتة','فانيليا','شوكولاتة'];
+const stage=document.getElementById('stage');
+function step1(){stage.replaceChildren();
+ stage.append(el('span','tag','بيانات'),el('p',null,'قائمة خام غير مرتبة، لا تخبرنا بشيء بعد.'));
+ const c=el('div','chips');sc.forEach(x=>c.append(el('span','chip',x)));stage.append(c);
+ const b=el('button','go','نظّم وعُدّ');b.onclick=step2;stage.append(b)}
+function step2(){stage.replaceChildren();
+ stage.append(el('span','tag','معلومات'),el('p',null,'بعد التنظيم والعدّ صارت لدينا صورة واضحة:'));
+ const cnt={};sc.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+ Object.entries(cnt).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const r=el('div','row');const bar=el('b');bar.style.width=v*40+'px';r.append(el('span',null,k),bar,el('span',null,v));stage.append(r)});
+ stage.append(el('p',null,'ما قرار المدير للطلبية القادمة؟'));
+ const box=el('div','opts'),fb=el('p','fb');
+ [['نطلب كميات متساوية من كل النكهات',0],['نطلب كمية أكبر من الشوكولاتة',1]].forEach(([t,ok])=>{
+  const b=el('button','opt',t);b.onclick=()=>{if(ok){b.classList.add('ok');box.querySelectorAll('button').forEach(x=>x.disabled=true);fb.className='fb good';fb.textContent='✓ هذه معرفة: استنتجت من المعلومات قرارًا مفيدًا.';const r=el('button','go','أعد التجربة');r.onclick=step1;stage.append(r)}else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='انظر إلى الأعمدة مرة أخرى: أي نكهة تُباع أكثر؟'}};box.append(b)});
+ stage.append(box,fb)}
+step1();
+
+/* التدريبات */
+const host=document.getElementById('sections');
+S.forEach(s=>{
+ const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+ const ul=el('ul','items');
+ s.items.forEach(([t,a,why],i)=>{
+  const key=s.id+i,li=el('li','item'),box=el('div','opts'),fb=el('p','fb');
+  const btns=s.opts.map((o,j)=>{const b=el('button','opt',o);
+   b.onclick=()=>{
+    if(st[key])return;
+    if(j===a){st[key]={p:wrong[key]?5:10};win(b);save();update()}
+    else{wrong[key]=1;b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='ليست هذه الإجابة، فكّر مرة أخرى.'}};
+   box.append(b);return b});
+  function win(b){b.classList.add('ok');btns.forEach(x=>x.disabled=true);fb.className='fb good';fb.textContent='✓ '+why}
+  li.append(el('p',null,t),box,fb);ul.append(li);
+  if(st[key])win(btns[a]);
+ });
+ sec.append(ul);host.append(sec);
+});
+function update(){
+ const p=Object.values(st).reduce((n,x)=>n+x.p,0),d=Object.keys(st).length;
+ document.getElementById('fill').style.width=d/total*100+'%';
+ document.getElementById('pts').textContent='النقاط: '+p+' من '+total*10+' · أنجزت '+d+' من '+total;
+ document.getElementById('done').style.display=d===total?'block':'none';
+}
+update();
+</script>
+</body>
+</html>
