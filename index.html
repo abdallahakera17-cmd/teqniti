@@ -656,6 +656,7 @@ function viewGrade(g){
     });
     html+='</div>'
       +((g===11&&ui===0)?'<div class="unit-quiz-card"><div><h3>النشاط التفاعلي المجمع — مقدمة في علم البيانات</h3><p>أنشطة تفاعلية مجمعة على دروس الوحدة الأولى كلها.</p></div><a class="btn accent" href="activity11-u1.html" target="_blank" rel="noopener">ابدأ النشاط التفاعلي</a></div>':"")
+      +((g===11&&ui===1)?'<div class="unit-quiz-card"><div><h3>النشاط التفاعلي المجمع — تصميم مواقع الويب</h3><p>أنشطة تفاعلية مجمعة على دروس الوحدة الثانية كلها.</p></div><a class="btn accent" href="activity11-u2.html" target="_blank" rel="noopener">ابدأ النشاط التفاعلي</a></div>':"")
       +'<div class="unit-quiz-card"><div><h3>الأسئلة الشاملة — '+esc(unitShortTitle(u.title))+'</h3>'
       +'<p>'+u.unitQuiz.length.toLocaleString("en-US")+' أسئلة تغطي دروس الوحدة كلها، بتصحيح فوري وتعليل ونتيجة نهائية.</p></div>'
       +'<a class="btn accent" href="#/grade/'+g+"/unit/"+ui+'/quiz">ابدأ الأسئلة الشاملة</a></div></section>';
@@ -751,7 +752,6 @@ function viewUnitQuiz(g,ui){
     +'<div class="lesson-hero"><span class="tag">'+esc(gd.gradeName)+'</span>'
     +'<h1>الأسئلة الشاملة — '+esc(unitShortTitle(unit.title))+'</h1>'
     +'<p>'+unit.unitQuiz.length.toLocaleString("en-US")+' أسئلة تغطي دروس الوحدة كلها، بتصحيح فوري وتعليل لكل سؤال ونتيجة في النهاية.</p></div>'
-    +((g===11&&ui===1)?'<section class="panel" style="text-align:center"><h2>نشاط تفاعلي مجمع على الوحدة الثانية</h2><p>أنشطة تفاعلية مجمعة على وحدة تصميم مواقع الويب.</p><a href="activity11-u2.html" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(135deg,#0b5563,#0e7c86);color:#fff;font-weight:800;font-size:1.1rem;padding:14px 34px;border-radius:12px;text-decoration:none">▶ ابدأ النشاط التفاعلي</a></section>':"")
     +'<section class="panel" id="quizPanel"></section>'
     +'<div class="lesson-nav"><a class="btn" href="#/grade/'+g+'">العودة إلى '+esc(gd.gradeName)+'</a></div>';
   renderQuiz(document.getElementById("quizPanel"), unit.unitQuiz, {
