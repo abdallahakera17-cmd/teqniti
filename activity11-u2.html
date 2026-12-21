@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنشطة وحدة وثائق الأعمال</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eefaff;--card:#fff;--ink:#13294b;--line:#bcdcee;--a:#5b2be0;--ok:#c9f7d9;--no:#ffd6de;--hi:#ffd23f}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1b33;--card:#192a4a;--ink:#eef6ff;--line:#35507d;--a:#8f6bff;--ok:#14603a;--no:#7a2338;--hi:#8a6d00}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1.25rem/1.7 'Baloo Bhaijaan 2',Tahoma,sans-serif}
+main{max-width:52rem;margin:auto;padding:1rem}
+h1{font-size:2.2rem;margin:.3rem 0}h2{font-size:1.6rem}h3{margin:1.4rem 0 .5rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+button,select{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:.8rem;padding:.35rem .9rem;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:4px solid #ff7a00}
+nav button{border-bottom:8px solid var(--c)}
+nav button[aria-pressed=true]{background:var(--a);color:#fff}
+.box{background:var(--card);border:3px solid var(--line);border-radius:1rem;padding:.8rem 1rem;margin:.7rem 0}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.ok{background:var(--ok)!important}.no{background:var(--no)!important}
+#score{position:sticky;top:0;background:var(--hi);padding:.4rem 1rem;border-radius:0 0 1rem 1rem;text-align:center;z-index:2}
+</style>
+</head>
+<body>
+<main>
+<h1>🏢 تحدي وثائق الأعمال</h1>
+<p>أنت موظف جديد في شركة (عُمان للمنتجات الصحية). اختر درسًا وأنجز مهامه.</p>
+<nav id="nav"></nav>
+<div id="score" aria-live="polite"></div>
+<section id="app"></section>
+</main>
+<script>
+// sort: [عنصر, رقم المجموعة] | match: [مصطلح, معنى] | order: العناصر بالترتيب الصحيح | q: [سؤال, خيارات (الأول صحيح), تفسير]
+const L=[
+{t:'وثائق الأعمال',k:'sort',h:'صنّف كل وثيقة: رسمية أم غير رسمية؟',g:['رسمية','غير رسمية'],d:[['عقد توظيف في شركة بصحار',0],['رسالة لصديقك عن رحلة إلى الجبل الأخضر',1],['التقرير السنوي لمؤسسة',0],['مدونتك الشخصية',1],['شهادة صادرة من جهة رسمية',0]],
+q:[['الحقل المستخدم لإرسال نسخة من البريد هو:',['Cc','To','Subject','Attach'],'Cc تعني نسخة.'],['الفاتورة من وثائق المعاملات.',['صح','خطأ'],'لأنها توثق معاملة تمت.']]},
+{t:'مبادئ التصميم',k:'match',h:'صِل كل مبدأ بمعناه',d:[['التقارب','وضع العناصر المتشابهة قرب بعضها'],['المحاذاة','ربط العناصر بخطوط تنظم الصفحة'],['التكرار','توحيد تنسيق العناصر المتشابهة'],['التباين','تمييز العناصر المختلفة بوضوح'],['المساحة البيضاء','أجزاء خالية تريح عين القارئ']],
+q:[['أي تطبيق أنسب لتصميم مجلة عن مهرجان في صلالة؟',['Scribus','Excel','Outlook','Audacity'],'Scribus تطبيق نشر مكتبي.'],['كثرة القوائم تجعل الوثيقة أكثر ترابطًا.',['خطأ','صح'],'كثرتها تضعف الترابط.']]},
+{t:'نماذج الأعمال',k:'order',h:'رتّب خطوات إنشاء نموذج جمع البيانات (اضغط بالترتيب)',d:['تحديد الغرض من النموذج','تحديد البيانات المطلوبة','تصميم العنوان والتعليمات والحقول','اختبار النموذج مع أشخاص','تصدير النموذج لاستخدامه'],
+q:[['الجزء الرئيس في نموذج الشراء هو:',['جدول المنتجات','شعار الشركة','مربع الشكر','العنوان'],'فيه يكتب العميل طلبه.'],['خطوط الشبكة (Gridlines) تساعد على محاذاة العناصر.',['صح','خطأ'],'تسهل وضع كل عنصر في مكانه.']]},
+{t:'رضا العملاء',k:'match',h:'صِل كل نوع بمثاله',d:[['درجة رضا العملاء CSAT','هل أنت راضٍ عن طلبك الأخير؟'],['صافي نقاط الترويج NPS','من 0 إلى 10، هل توصي بنا لصديق؟'],['جهد العميل CES','هل كان حل مشكلتك سهلًا؟'],['النقاط المحورية','استبانة بعد 60 يومًا من التسجيل'],['سؤال مفتوح','ما اقتراحك لتحسين خدمتنا؟']],
+q:[['يُستخدم مقياس ليكرت لقياس:',['شعور العميل ودرجة موافقته','سرعة الإنترنت','عدد الصفحات','حجم الملف'],'يتكون غالبًا من 5 أو 7 نقاط.'],['السؤال المفتوح أسهل في تحليل بياناته.',['خطأ','صح'],'معالجة إجاباته أصعب.']]},
+{t:'تقارير الأعمال',k:'order',h:'رتّب عناصر التقرير (اضغط بالترتيب)',d:['العنوان','الملخص التنفيذي','جدول المحتويات','المقدمة','النص الأساسي','الاستنتاجات','التوصيات','المراجع'],
+q:[['يقدم لمحة موجزة عن التقرير كله:',['الملخص التنفيذي','المراجع','التذييل','الفهرس'],'يكتب في فقرة واحدة.'],['يوضع العنوان والمؤلف في صفحة الغلاف.',['صح','خطأ'],'مع الملخص التنفيذي.']]},
+{t:'المخططات البيانية',k:'sort',h:'استنتاج أم توصية؟',g:['استنتاج','توصية'],d:[['معظم العملاء راضون عن جودة المنتجات',0],['ينبغي تسريع التوصيل إلى ولايات ظفار',1],['التوصيل هو أقل الجوانب تقييمًا',0],['نقترح إضافة الدفع الإلكتروني',1],['نصف المشاركين يفضلون الطلب عبر الموقع',0]],
+q:[['لإضافة مخطط في Word نختار من تبويب Insert:',['Chart','Margins','Citation','Spelling'],'ثم نحدد نوع المخطط.'],['يجوز إضافة معلومات جديدة في الاستنتاجات لم ترد في التقرير.',['خطأ','صح'],'الاستنتاجات تبنى على أدلة التقرير.']]},
+{t:'المراجع والمحتويات',k:'order',h:'رتّب خطوات إضافة جدول المحتويات (اضغط بالترتيب)',d:['ضع المؤشر في نهاية صفحة الغلاف','أدرج صفحة فارغة Blank Page','افتح تبويب References','انقر Table of Contents','اختر Automatic Table 2'],
+q:[['ترتب قائمة المراجع أبجديًا حسب:',['الاسم الأخير للمؤلف','سنة النشر','المدينة','طول العنوان'],'كما في الكتاب.'],['بعد إضافة عنوان جديد نضغط Update لتحديث جدول المحتويات.',['صح','خطأ'],'فيظهر العنوان في الجدول.']]}
+];
+const C=['#ff4d6d','#ff8a00','#f2c200','#18b368','#00a9c7','#2f6bff','#b536d9'];
+let cur=0,score=0,total=0;
+const $=(t,x='',c='')=>{const e=document.createElement(t);e.textContent=x;e.className=c;return e};
+const mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(p=>p[1]);
+function show(){document.getElementById('score').textContent=`⭐ نقاطك: ${score} من ${total}`+(score===total?' 🎉 أحسنت، أنجزت المهمة!':'')}
+function add(){score++;show()}
+// محاولة واحدة تحتسب نقطتها: الإجابة الصحيحة من أول مرة
+function load(i){
+ cur=i;score=0;const l=L[i],app=document.getElementById('app');app.replaceChildren();
+ total=l.d.length+l.q.length;
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ app.append($('h2',l.t),$('h3','🎮 '+l.h));
+ const judge=(el,good,st)=>{el.classList.remove('ok','no');el.classList.add(good?'ok':'no');if(good&&!st.miss)add();if(!good)st.miss=1};
+ if(l.k==='sort')mix(l.d).forEach(([x,g])=>{const box=$('div','','box row'),st={};box.append($('span',x));
+  l.g.forEach((n,j)=>{const b=$('button',n);b.onclick=()=>{judge(box,j===g,st);if(j===g)box.querySelectorAll('button').forEach(z=>z.disabled=true)};box.append(b)});app.append(box)});
+ if(l.k==='match'){const opts=mix(l.d.map(p=>p[1]));l.d.forEach(([a,m])=>{const box=$('div','','box row'),s=$('select'),st={};s.setAttribute('aria-label',a);s.style.maxWidth='100%';
+  ['اختر…',...opts].forEach(o=>s.append($('option',o)));s.onchange=()=>{if(!s.selectedIndex)return;judge(box,s.value===m,st);s.disabled=s.value===m};box.append($('b',a),s);app.append(box)})}
+ if(l.k==='order'){const done=$('ol','','box'),pool=$('div','','row'),miss=new Set;let n=0;
+  mix(l.d).forEach(x=>{const b=$('button',x);b.onclick=()=>{pool.querySelectorAll('.no').forEach(z=>z.classList.remove('no'));
+   if(x===l.d[n]){done.append($('li',x));b.remove();if(!miss.has(n))add();n++}else{b.classList.add('no');miss.add(n)}};pool.append(b)});app.append(done,pool)}
+ app.append($('h3','❓ سؤال الخبير'));
+ l.q.forEach(([q,o,why])=>{const box=$('div','','box'),row=$('div','','row'),fb=$('p'),st={};box.append($('b',q),row,fb);
+  mix(o).forEach(x=>{const b=$('button',x);b.onclick=()=>{const good=x===o[0];judge(b,good,st);fb.textContent=good?'✅ صحيح. '+why:'❌ حاول مرة أخرى';if(good)row.querySelectorAll('button').forEach(z=>z.disabled=true)};row.append(b)});app.append(box)});
+ const r=$('button','🔁 أعد المحاولة');r.onclick=()=>load(cur);app.append(r);show();
+}
+const nav=document.getElementById('nav');
+L.forEach((l,i)=>{const b=$('button',`${i+1}. ${l.t}`);b.style.setProperty('--c',C[i]);b.onclick=()=>load(i);nav.append(b)});
+load(0);
+</script>
+</body>
+</html>
