@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الثالث: تجهيز البيانات | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}
+.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}
+header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}
+.lead{margin:0 0 14px;color:#41575f}
+.note{background:#fff6e5;border-right:5px solid var(--amber);border-radius:6px;padding:8px 12px;margin:0 0 14px;font-size:.95rem}
+button{font:inherit;cursor:pointer}
+.items{list-style:none;margin:0;padding:0}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 14px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.track{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.track li{display:flex;gap:10px;align-items:baseline;border-right:5px solid var(--ok);background:#f1f8f4;border-radius:6px;padding:6px 12px}
+.track li b{color:var(--ok)}
+.track li span{font-size:.95rem}
+.sim{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input{font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:8px;min-width:0}
+input{width:200px}
+.go{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-weight:700}
+.res{margin:12px 0 0;padding:10px 14px;border-radius:8px;display:none;font-weight:700}
+.res.good{display:block;background:#e4f4ec;color:var(--ok)}
+.res.bad{display:block;background:#fbe9e5;color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>الدرس الثالث: تجهيز البيانات</h1>
+<p>الصف الحادي عشر · الوحدة الأولى: مقدمة في علم البيانات</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="pts" id="pts"></div>
+</div></header>
+<main><div class="wrap">
+<div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p>
+</div></main>
+
+<script>
+const T=['البحث','وجود قيمة','الطول','النطاق','الصيغة','النوع'];
+const S=[
+{id:'o',order:1,title:'رتّب خطوات إزالة القيم المكررة في Excel',lead:'مصنف «السكان حسب المحافظات» فيه صفوف مكررة. اضغط الخطوات بترتيب تنفيذها.',note:'تنبيه من الكتاب: عند إزالة التكرارات تُحذف البيانات نهائيًا، فاحتفظ بنسخة من الأصل في ورقة عمل أخرى قبل البدء.',perm:[3,1,4,0,2],steps:[
+['افتح المصنف الذي يحتوي على البيانات المكررة','نبدأ بالملف المطلوب تنظيفه.'],
+['حدّد نطاق خلايا الجدول','نختار الخلايا التي سنزيل التكرارات منها.'],
+['من تبويب Data انقر Remove Duplicates','الأمر موجود في مجموعة Data Tools.'],
+['حدّد العمود (مثل المحافظة) ثم انقر OK','نحدد العمود الذي نبحث فيه عن القيم المكررة.'],
+['اقرأ رسالة عدد التكرارات المزالة والقيم الفريدة المتبقية ثم انقر OK','تُخبرك الرسالة بما حُذف وما بقي.']]},
+{id:'a',title:'ما نوع التحقق من صحة الإدخال؟',lead:'اختر النوع الذي يناسب كل قاعدة.',opts:T,items:[
+['اختيار رمز المطار من قائمة محددة مسبقًا بدل كتابته',0,'قائمة جاهزة تقلل الأخطاء وتسرّع الإدخال، وهذا هو التحقق من البحث.'],
+['حقلا الاسم واسم العائلة لا يجوز تركهما فارغين',1,'إلزام الإدخال هو التحقق من وجود قيمة.'],
+['رمز العملة يجب أن يكون 3 حروف',2,'تحديد عدد الحروف هو التحقق من الطول.'],
+['قبول الأرقام الموجبة من 1 إلى 140 فقط',3,'حدّ أدنى وحدّ أقصى، فهو التحقق من النطاق.'],
+['التاريخ يُقبل بصيغة YYYY-MM-DD ويُرفض غيرها',4,'صيغة محددة مسبقًا، فهو التحقق من الصيغة.'],
+['قبول الأرقام فقط في الحقول الرقمية',5,'ضمان النوع الصحيح هو التحقق من النوع.']]},
+{id:'b',title:'قواعد التحقق لجدول السكان',lead:'في جدول «السكان والمساحة والكثافة السكانية» اختر نوع التحقق المناسب لكل عمود.',opts:T,items:[
+['عمود السنة: يختار المستخدم 2021 أو 2022 أو 2023 من قائمة',0,'قيم محددة مسبقًا في مربع Source.'],
+['عمود المحافظة: اسم من 4 إلى 19 حرفًا',2,'Text length بين 4 و19.'],
+['عمود المساحة: قيمة بين 1999 و99062 كم²',3,'حدّان أدنى وأقصى للقيمة.'],
+['عمود السكان: أعداد صحيحة من 0 إلى 5265602',4,'اعتمد الكتاب هذه القاعدة للتحقق من الصيغة.'],
+['عمود الكثافة السكانية: عدد عشري لا يقل عن 0.1',5,'اعتمد الكتاب هذه القاعدة للتحقق من النوع.']]},
+{id:'s',sim:1,title:'جرّب بنفسك: اختبر قواعد التحقق',lead:'اختر العمود، واكتب قيمة، ثم اضغط «تحقق». حاول أن تُدخل قيمًا خاطئة وراقب رسالة الخطأ. هذا القسم للتجربة ولا يُحتسب في النقاط.'},
+{id:'c',title:'صحيح أم خطأ؟',lead:'احكم على كل عبارة.',opts:['صحيحة','خاطئة'],items:[
+['إزالة التكرارات تحذف البيانات المكررة نهائيًا، لذا يُستحسن الاحتفاظ بنسخة من الأصل',0,'هذا تنبيه الكتاب قبل إزالة التكرارات.'],
+['التحقق من وجود قيمة يتيح للمستخدم اختيار القيمة من قائمة محددة مسبقًا',1,'خاطئة: هذا التحقق من البحث، أما وجود قيمة فيمنع ترك الخلية فارغة.'],
+['التحقق من الطول يضمن إدخال بيانات بطول محدد',0,'مثل رموز العملات (3 حروف) ورموز البلدان (حرفان).'],
+['فحص النطاق يتأكد أن الأرقام المدخلة تقع بين حد أدنى وحد أقصى',0,'يعتمد على الحد الأدنى والحد الأقصى.'],
+['التحقق من صحة البيانات جزء من عملية إزالة التكرارات',1,'خاطئة: كلاهما إجراء ضمن مرحلة تجهيز البيانات، وليس أحدهما جزءًا من الآخر.'],
+['نلغي تحديد Ignore Blank لتفعيل التحقق من وجود قيمة',0,'عندها لا تقبل الخلية أن تبقى فارغة.']]}
+];
+const K='taqniyati-g11-u1-l3';let st={},wrong={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+(s.sim?0:(s.steps||s.items).length),0);
+const host=document.getElementById('sections');
+
+/* محاكي التحقق */
+const num=v=>v!==''&&!isNaN(+v);
+const R=[
+['السنة (قائمة: 2021، 2022، 2023)',v=>['2021','2022','2023'].includes(v),'إدخال غير صحيح: يجب عليك اختيار إحدى السنوات من القائمة'],
+['المحافظة (4 إلى 19 حرفًا)',v=>v.length>=4&&v.length<=19,'يجب أن يتكون اسم المحافظة من 4 إلى 19 حرفًا'],
+['المساحة (1999 إلى 99062 كم²)',v=>num(v)&&+v>=1999&&+v<=99062,'يجب أن تكون قيمة المساحة بين 1999 و99062 كم²'],
+['السكان (أعداد صحيحة من 0 إلى 5265602)',v=>/^\d+$/.test(v)&&+v<=5265602,'يجب أن يكون عدد السكان عددًا صحيحًا من 0 إلى 5265602'],
+['الكثافة السكانية (عشري ≥ 0.1)',v=>num(v)&&+v>=0.1,'القيمة المدخلة للكثافة السكانية ليست رقمًا عشريًا لا يقل عن 0.1']];
+function sim(sec){
+ const row=el('div','sim'),sel=el('select'),inp=el('input'),go=el('button','go','تحقق'),res=el('p','res');
+ R.forEach((r,i)=>{const o=el('option',null,r[0]);o.value=i;sel.append(o)});
+ sel.setAttribute('aria-label','العمود');inp.setAttribute('aria-label','القيمة');inp.placeholder='اكتب قيمة';
+ const run=()=>{
+  const v=inp.value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),r=R[sel.value];
+  if(!v){res.className='res bad';res.textContent='لا يمكن ترك الخلية فارغة (التحقق من وجود قيمة)';return}
+  const ok=r[1](v);res.className='res '+(ok?'good':'bad');res.textContent=ok?'✓ قيمة مقبولة':'✗ '+r[2]};
+ go.onclick=run;inp.onkeydown=e=>{if(e.key==='Enter')run()};
+ row.append(sel,inp,go);sec.append(row,res)}
+
+S.forEach(s=>{
+ const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+ if(s.note)sec.append(el('p','note',s.note));
+ if(s.sim){sim(sec);host.append(sec);return}
+ if(s.order){
+  const track=el('ol','track'),box=el('div','opts'),fb=el('p','fb');
+  const next=()=>s.steps.findIndex((_,i)=>!st[s.id+i]);
+  const addDone=i=>{const li=el('li');li.append(el('b',null,(i+1)+'. '+s.steps[i][0]),el('span',null,s.steps[i][1]));track.append(li)};
+  s.steps.forEach((_,i)=>{if(st[s.id+i])addDone(i)});
+  s.perm.forEach(i=>{
+   if(st[s.id+i])return;
+   const b=el('button','opt',s.steps[i][0]);
+   b.onclick=()=>{
+    const n=next();
+    if(i===n){const k=s.id+i;st[k]={p:wrong[k]?5:10};addDone(i);b.remove();fb.className='fb good';fb.textContent='✓ صحيح';save();update()}
+    else{wrong[s.id+n]=1;fb.className='fb bad';fb.textContent='ليست هذه هي الخطوة التالية، فكّر مرة أخرى.'}};
+   box.append(b)});
+  sec.append(track,box,fb);host.append(sec);return;
+ }
+ const ul=el('ul','items');
+ s.items.forEach(([t,a,why],i)=>{
+  const key=s.id+i,li=el('li','item'),box=el('div','opts'),fb=el('p','fb');
+  const btns=s.opts.map((o,j)=>{const b=el('button','opt',o);
+   b.onclick=()=>{
+    if(st[key])return;
+    if(j===a){st[key]={p:wrong[key]?5:10};win(b);save();update()}
+    else{wrong[key]=1;b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='ليست هذه الإجابة، فكّر مرة أخرى.'}};
+   box.append(b);return b});
+  function win(b){b.classList.add('ok');btns.forEach(x=>x.disabled=true);fb.className='fb good';fb.textContent='✓ '+why}
+  li.append(el('p',null,t),box,fb);ul.append(li);
+  if(st[key])win(btns[a]);
+ });
+ sec.append(ul);host.append(sec);
+});
+function update(){
+ const p=Object.values(st).reduce((n,x)=>n+x.p,0),d=Object.keys(st).length;
+ document.getElementById('fill').style.width=d/total*100+'%';
+ document.getElementById('pts').textContent='النقاط: '+p+' من '+total*10+' · أنجزت '+d+' من '+total;
+ document.getElementById('done').style.display=d===total?'block':'none';
+}
+update();
+</script>
+</body>
+</html>

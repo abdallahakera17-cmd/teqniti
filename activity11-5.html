@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس الخامس: تمثيل البيانات | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}
+.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}
+header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}
+.lead{margin:0 0 14px;color:#41575f}
+.note{background:#fff6e5;border-right:5px solid var(--amber);border-radius:6px;padding:8px 12px;margin:0 0 14px;font-size:.95rem}
+button{font:inherit;cursor:pointer}
+.items{list-style:none;margin:0;padding:0}
+.item{padding:14px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 14px}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}
+.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.track{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.track li{display:flex;gap:10px;align-items:baseline;border-right:5px solid var(--ok);background:#f1f8f4;border-radius:6px;padding:6px 12px}
+.track li b{color:var(--ok)}
+.track li span{font-size:.95rem}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+select,input[type=range]{font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:8px;min-width:0}
+.go{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:8px 18px;font-weight:700}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0;font-size:.95rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.formula{direction:ltr;text-align:left;font-family:Consolas,monospace;background:#10222b;color:#fff;border-radius:6px;padding:6px 12px;margin:8px 0}
+.out{font-weight:800;color:var(--teal)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>الدرس الخامس: تمثيل البيانات</h1>
+<p>الصف الحادي عشر · الوحدة الأولى: مقدمة في علم البيانات</p>
+<div class="bar"><i id="fill"></i></div>
+<div class="pts" id="pts"></div>
+</div></header>
+<main><div class="wrap">
+<div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس والوحدة الأولى 🎉</p>
+</div></main>
+
+<script>
+const S=[
+{id:'a',title:'أي مخطط يناسب هذه البيانات؟',lead:'اختر المخطط الأنسب لكل حالة.',opts:['خطي','شريطي','نقطي','دائري'],items:[
+['تتبّع درجات الحرارة الشهرية خلال السنة',0,'المخطط الخطي يتتبع التغيّرات عبر الزمن.'],
+['مقارنة مبيعات منتجات مختلفة خلال شهر واحد',1,'المخطط الشريطي يقارن القيم بين الفئات.'],
+['دراسة العلاقة بين عدد ساعات العمل والإنجازات',2,'المخطط النقطي يُظهر العلاقة بين متغيّرين.'],
+['عرض نسبة الإنفاق على التعليم والصحة والترفيه',3,'المخطط الدائري يعرض نسبة كل فئة من الإجمالي.'],
+['توزيع السكان حسب الفئات العمرية في منطقة معينة',1,'مقارنة أعداد بين فئات، فالشريطي مناسب.'],
+['تتبّع أسعار أسهم شركة معينة خلال عدة أشهر',0,'تغيّر مع الزمن، فالخطي مناسب.'],
+['ارتباط تقدّم العمر بمؤشر صحي معيّن',2,'علاقة بين متغيّرين، فالنقطي مناسب.']]},
+{id:'x',sim:'chart',title:'جرّب بنفسك: بناء مخطط وتبديل الصفوف والأعمدة',lead:'بيانات تدريبية صغيرة. غيّر نوع المخطط، ثم اضغط «تبديل الصفوف/الأعمدة» وراقب كيف تتجمّع البيانات على المحور الأفقي. هذا القسم للتجربة ولا يُحتسب في النقاط.'},
+{id:'f',sim:'fc',title:'جرّب بنفسك: التوقع (Forecast)',lead:'عشر قيم تدريبية للفترات من 1 إلى 10. حرّك «نهاية التنبؤ» وانظر امتداد الخط المتوقع (اتجاه خطي). هذا القسم للتجربة ولا يُحتسب في النقاط.'},
+{id:'o',order:1,title:'رتّب خطوات إنشاء ورقة التنبؤ في Excel',lead:'اضغط الخطوات بترتيب تنفيذها.',note:'الأرقام المتسلسلة 1 إلى 10 تشير إلى وحدات زمنية ثابتة (السنة الأولى، الثانية...) فتُحسّن دقة التوقعات.',perm:[3,0,5,2,4,1],steps:[
+['انسخ بيانات السكان من الكتاب الإحصائي السنوي وأنشئ مصنفًا جديدًا','نبدأ بالبيانات السابقة التي سنبني عليها التوقع.'],
+['في العمود A أضف سلسلة الأرقام من 1 إلى 10','لتمثيل وحدات زمنية ثابتة.'],
+['انقر الخلية A1','نحدد بداية البيانات.'],
+['من تبويب Data وفي مجموعة Forecast انقر Forecast Sheet','الأمر الذي ينشئ نموذج التنبؤ.'],
+['اختر Create a line chart واضبط Forecast End على 20','نحدد نوع المخطط ونهاية الفترة المتوقعة.'],
+['انقر Create، فينشئ Excel ورقة جديدة بقيم التوقعات','تحتوي القيم المتوقعة وحدّي فاصل الثقة والمخطط.']]},
+{id:'c',title:'صحيح أم خطأ؟',lead:'احكم على كل عبارة.',opts:['صحيحة','خاطئة'],items:[
+['يمكن توقع مبيعات شركة للسنوات القادمة دون معرفة مبيعاتها السابقة',1,'خاطئة: التوقع يعتمد على البيانات السابقة وتحليلها.'],
+['استخدام أرقام متسلسلة يساعد على تحسين دقة التوقعات وتبسيط الحسابات',0,'لأنها تمثّل وحدات زمنية ثابتة.'],
+['فاصل الثقة يعطينا معلومة عن درجة الشك في التقدير',0,'وله حد أعلى وحد أدنى للثقة.'],
+['فاصل ثقة 95% يعني احتمال 95% أن تقع القيمة الحقيقية ضمن النطاق',0,'هذا هو معنى فاصل الثقة كما ورد في الكتاب.'],
+['فاصل الثقة يحدد القيمة الدقيقة التي ستحدث مستقبلًا بالضبط',1,'خاطئة: يعبّر عن نطاق محتمل لا عن قيمة مؤكدة.'],
+['لا يمكن إنشاء التنبؤ إذا كانت البيانات تحتوي على خلايا فارغة',0,'ومن الأسباب الأخرى اختلاف حجم السلاسل أو الارتباط بموقع خارجي غير متاح.'],
+['يعتمد اختيار المخطط الصحيح على نوع المعلومات التي نريد تمثيلها',0,'لذلك نربط كل مخطط بنوع البيانات.']]}
+];
+const K='taqniyati-g11-u1-l5';let st={},wrong={};
+try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const NS='http://www.w3.org/2000/svg';
+const sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+(s.sim?0:(s.steps||s.items).length),0);
+const host=document.getElementById('sections');
+const COL=['#0b5563','#f2a541','#b8432f'];
+
+/* محاكي المخطط */
+const CD={rows:['مسقط','ظفار'],cols:['2021','2022','2023'],v:[[10,12,15],[6,7,9]]};
+function simChart(sec){
+ const c=el('div','ctl'),ty=el('select'),sw=el('button','go','تبديل الصفوف/الأعمدة'),box=el('div'),lg=el('div','legend'),nt=el('p','lead');
+ [['bar','مخطط شريطي'],['line','مخطط خطي']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;ty.append(o)});
+ ty.setAttribute('aria-label','نوع المخطط');c.append(ty,sw);let swap=false;
+ const draw=()=>{
+  const cats=swap?CD.cols:CD.rows,sers=swap?CD.rows:CD.cols,val=(ci,si)=>swap?CD.v[si][ci]:CD.v[ci][si];
+  const W=600,H=260,L=40,B=40,T=16,R=10,max=16,gw=(W-L-R)/cats.length,py=v=>H-B-v/max*(H-B-T);
+  const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'مخطط بياني'});
+  for(let g=0;g<=max;g+=4){s.append(sv('line',{x1:L,x2:W-R,y1:py(g),y2:py(g),stroke:'#cfdbe0'}),sv('text',{x:L-6,y:py(g)+4,'text-anchor':'end','font-size':12,fill:'#41575f'},g))}
+  cats.forEach((k,ci)=>s.append(sv('text',{x:L+ci*gw+gw/2,y:H-14,'text-anchor':'middle','font-size':14,fill:'#10222b'},k)));
+  if(ty.value==='bar'){const bw=gw*.7/sers.length;
+   sers.forEach((_,si)=>cats.forEach((_,ci)=>{const v=val(ci,si),x=L+ci*gw+gw*.15+si*bw;
+    s.append(sv('rect',{x:x,y:py(v),width:bw-3,height:H-B-py(v),fill:COL[si],rx:3}),sv('text',{x:x+bw/2-1,y:py(v)-4,'text-anchor':'middle','font-size':12,fill:'#10222b'},v))}))}
+  else{sers.forEach((_,si)=>{const pts=cats.map((_,ci)=>[L+ci*gw+gw/2,py(val(ci,si))]);
+   s.append(sv('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:COL[si],'stroke-width':3}));
+   pts.forEach(p=>s.append(sv('circle',{cx:p[0],cy:p[1],r:5,fill:COL[si]})))})}
+  box.replaceChildren(s);lg.replaceChildren();
+  sers.forEach((k,si)=>{const d=el('span');const i=el('i');i.style.background=COL[si];d.append(i,k);lg.append(d)});
+  nt.textContent='تتجمّع البيانات على المحور الأفقي حسب: '+(swap?'السنة':'المحافظة');
+ };
+ ty.onchange=draw;sw.onclick=()=>{swap=!swap;draw()};draw();sec.append(c,box,lg,nt)}
+
+/* محاكي التوقع */
+const KY=[3.5,3.6,3.8,3.9,4.1,4.3,4.4,4.5,4.6,4.8];
+function simFc(sec){
+ const c=el('div','ctl'),lab=el('label'),rg=el('input'),val=el('b'),box=el('div'),fm=el('p','formula'),out=el('p','out');
+ rg.type='range';rg.min=11;rg.max=20;rg.value=20;lab.textContent='نهاية التنبؤ: ';lab.append(rg);c.append(lab,val);
+ const n=KY.length,mx=5.5,mn=(n+1)/2,my=KY.reduce((a,b)=>a+b,0)/n;
+ let sxy=0,sxx=0;KY.forEach((y,i)=>{sxy+=(i+1-mn)*(y-my);sxx+=(i+1-mn)**2});
+ const b=sxy/sxx,a=my-b*mn,f=x=>a+b*x;
+ const draw=()=>{
+  const e=+rg.value;val.textContent=e;
+  const W=600,H=260,L=40,Bt=30,T=16,R=14,ymin=3,ymax=Math.ceil(f(20)+.2),px=x=>L+(x-1)/19*(W-L-R),py=y=>H-Bt-(y-ymin)/(ymax-ymin)*(H-Bt-T);
+  const s=sv('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':'مخطط التوقع'});
+  for(let g=ymin;g<=ymax;g++)s.append(sv('line',{x1:L,x2:W-R,y1:py(g),y2:py(g),stroke:'#cfdbe0'}),sv('text',{x:L-6,y:py(g)+4,'text-anchor':'end','font-size':12,fill:'#41575f'},g));
+  for(let x=1;x<=20;x+=1)if(x%2===1||x===20)s.append(sv('text',{x:px(x),y:H-10,'text-anchor':'middle','font-size':12,fill:'#41575f'},x));
+  s.append(sv('polyline',{points:KY.map((y,i)=>px(i+1)+','+py(y)).join(' '),fill:'none',stroke:COL[0],'stroke-width':3}));
+  KY.forEach((y,i)=>s.append(sv('circle',{cx:px(i+1),cy:py(y),r:5,fill:COL[0]})));
+  s.append(sv('line',{x1:px(n),y1:py(f(n)),x2:px(e),y2:py(f(e)),stroke:COL[1],'stroke-width':3,'stroke-dasharray':'8 6'}),sv('circle',{cx:px(e),cy:py(f(e)),r:6,fill:COL[1]}));
+  box.replaceChildren(s);
+  fm.textContent='=FORECAST('+e+';B2:B11;A2:A11)';
+  out.textContent='القيمة المتوقعة عند الفترة '+e+': '+f(e).toFixed(2)+' (الخط المتقطع هو الاتجاه الخطي المتوقع)';
+ };
+ rg.oninput=draw;draw();sec.append(c,box,fm,out)}
+
+S.forEach(s=>{
+ const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+ if(s.note)sec.append(el('p','note',s.note));
+ if(s.sim){(s.sim==='chart'?simChart:simFc)(sec);host.append(sec);return}
+ if(s.order){
+  const track=el('ol','track'),box=el('div','opts'),fb=el('p','fb');
+  const next=()=>s.steps.findIndex((_,i)=>!st[s.id+i]);
+  const addDone=i=>{const li=el('li');li.append(el('b',null,(i+1)+'. '+s.steps[i][0]),el('span',null,s.steps[i][1]));track.append(li)};
+  s.steps.forEach((_,i)=>{if(st[s.id+i])addDone(i)});
+  s.perm.forEach(i=>{
+   if(st[s.id+i])return;
+   const b=el('button','opt',s.steps[i][0]);
+   b.onclick=()=>{
+    const n=next();
+    if(i===n){const k=s.id+i;st[k]={p:wrong[k]?5:10};addDone(i);b.remove();fb.className='fb good';fb.textContent='✓ صحيح';save();update()}
+    else{wrong[s.id+n]=1;fb.className='fb bad';fb.textContent='ليست هذه هي الخطوة التالية، فكّر مرة أخرى.'}};
+   box.append(b)});
+  sec.append(track,box,fb);host.append(sec);return;
+ }
+ const ul=el('ul','items');
+ s.items.forEach(([t,a,why],i)=>{
+  const key=s.id+i,li=el('li','item'),box=el('div','opts'),fb=el('p','fb');
+  const btns=s.opts.map((o,j)=>{const b=el('button','opt',o);
+   b.onclick=()=>{
+    if(st[key])return;
+    if(j===a){st[key]={p:wrong[key]?5:10};win(b);save();update()}
+    else{wrong[key]=1;b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='ليست هذه الإجابة، فكّر مرة أخرى.'}};
+   box.append(b);return b});
+  function win(b){b.classList.add('ok');btns.forEach(x=>x.disabled=true);fb.className='fb good';fb.textContent='✓ '+why}
+  li.append(el('p',null,t),box,fb);ul.append(li);
+  if(st[key])win(btns[a]);
+ });
+ sec.append(ul);host.append(sec);
+});
+function update(){
+ const p=Object.values(st).reduce((n,x)=>n+x.p,0),d=Object.keys(st).length;
+ document.getElementById('fill').style.width=d/total*100+'%';
+ document.getElementById('pts').textContent='النقاط: '+p+' من '+total*10+' · أنجزت '+d+' من '+total;
+ document.getElementById('done').style.display=d===total?'block':'none';
+}
+update();
+</script>
+</body>
+</html>
