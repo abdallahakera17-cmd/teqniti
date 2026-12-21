@@ -378,6 +378,15 @@ footer b{color:var(--ink)}
 .deep-fig figcaption .src{color:var(--brand);font-weight:800;white-space:nowrap}
 @media(prefers-color-scheme:dark){.deep-fig figcaption .src{color:var(--brand2)}}
 @media (max-width:640px){.deep-sec p{font-size:1.04rem}.deep-sec h3{font-size:1.12rem}.deep-fig figcaption{font-size:.92rem;padding:10px 12px}}
+
+.progress-wrap{margin:14px 0 4px}.progress-wrap .bar{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress-wrap .bar i{display:block;height:100%;background:linear-gradient(90deg,#0e7c86,#37c978);border-radius:999px;transition:width .4s}
+.progress-label{font-size:.95rem;color:var(--muted);margin-top:6px;font-weight:700}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.badge{background:linear-gradient(135deg,#f6b352,#ef8f3c);color:#3d2403;font-weight:900;border-radius:999px;padding:8px 16px;font-size:.98rem}
+.done-chip{background:#e6f7ec;color:#146c2e;border:1px solid #37c978}
+.my-progress{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:22px;margin:22px 0;box-shadow:var(--shadow)}
+.my-progress h2{margin:0 0 8px}.my-progress p{color:var(--muted);margin:0 0 10px}
+@media(max-width:640px){.btn{min-height:48px;font-size:1.05rem;padding:12px 20px}.opt{min-height:54px;font-size:1.05rem}body{font-size:17px}.lesson-card{min-height:64px}}
 </style>
 </head>
 <body>
@@ -416,10 +425,33 @@ const WAITING = [7,8];
 const GRADE_COLORS = {5:"#0e7c86",6:"#7c4dbd",7:"#8a97a5",8:"#8a97a5",9:"#1d7a4f",10:"#c2571b",11:"#2456a6",12:"#a6266e"};
 const GRADE_NAMES = {5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن",9:"الصف التاسع",10:"الصف العاشر",11:"الصف الحادي عشر",12:"الصف الثاني عشر"};
 const GAME_NAMES = {memory:"لعبة الذاكرة",dragdrop:"لعبة التصنيف",order:"لعبة الترتيب",truefalse:"تحدي صح أم خطأ","timed-choice":"تحدي المؤقّت",fill:"أكمل الفراغ",wheel:"عجلة التحدي",checklist:"مهمة المشروع"};
-let totalScore = 0;
 let timers = [];
+/* ===== local progress (localStorage only, nothing is sent anywhere) ===== */
+const PROGRESS_KEY="taqniyti-progress-v1";
+function loadProgress(){ try{ const p=JSON.parse(localStorage.getItem(PROGRESS_KEY)||"{}"); return {points:p.points||0,visited:p.visited||{},best:p.best||{},mistakes:p.mistakes||{},days:p.days||[]}; }catch(e){ return {points:0,visited:{},best:{},mistakes:{},days:[]}; } }
+let PROGRESS=loadProgress();
+function saveProgress(){ try{ localStorage.setItem(PROGRESS_KEY,JSON.stringify(PROGRESS)); }catch(e){} }
+let totalScore = PROGRESS.points||0;
+(function(){ const today=new Date().toISOString().slice(0,10); if(PROGRESS.days.indexOf(today)<0){ PROGRESS.days.push(today); PROGRESS.days=PROGRESS.days.slice(-60); saveProgress(); }
+  const el=document.getElementById("totalScore"); if(el) el.textContent=totalScore.toLocaleString("en-US"); })();
+function lessonKey(g,ui,li){ return g+"/"+ui+"/"+li; }
+function markVisited(g,ui,li){ PROGRESS.visited[lessonKey(g,ui,li)]=Date.now(); saveProgress(); }
+function streakDays(){ const days=PROGRESS.days.slice().sort(); if(!days.length) return 0; let streak=1; let cur=new Date(days[days.length-1]+"T00:00:00");
+  for(let i=days.length-2;i>=0;i--){ const prev=new Date(days[i]+"T00:00:00"); if(Math.round((cur-prev)/86400000)===1){ streak++; cur=prev; } else break; } return streak; }
+function unitProgress(g,ui,unit){ const lessons=unit.lessons.map(function(l,li){return {l:l,li:li};}).filter(function(x){return x.l.type==="lesson";});
+  const done=lessons.filter(function(x){ return PROGRESS.best[lessonKey(g,ui,x.li)]; }).length;
+  const opened=lessons.filter(function(x){ return PROGRESS.visited[lessonKey(g,ui,x.li)]; }).length;
+  return {total:lessons.length,done:done,opened:opened,pct:lessons.length?Math.round(done/lessons.length*100):0}; }
+function badgesForGrade(g,gd){ const out=[]; gd.units.forEach(function(u,ui){ const pr=unitProgress(g,ui,u);
+  if(pr.total&&pr.done===pr.total) out.push("أنهيت "+unitShortTitle(u.title)); });
+  const st=streakDays(); if(st>=3) out.push(st.toLocaleString("en-US")+" أيام متتالية");
+  return out; }
+function mistakesPanelHTML(){ const keys=Object.keys(PROGRESS.mistakes).filter(function(k){return PROGRESS.mistakes[k]&&PROGRESS.mistakes[k].length;});
+  if(!keys.length) return "";
+  let items=""; keys.forEach(function(k){ PROGRESS.mistakes[k].forEach(function(m){ items+='<div class="review-item"><div class="rq">'+esc(m.q)+'</div><div class="ra">إجابتك: '+esc(m.chosen)+'</div><div class="rc">الإجابة الصحيحة: '+esc(m.right)+'</div><div class="re">'+esc(m.explain)+'</div></div>'; }); });
+  return '<section class="my-progress" id="myMistakes"><h2>أخطائي للمراجعة</h2><p>أسئلة أخطأت فيها سابقًا، محفوظة في متصفحك فقط. راجعها ثم أعد التقويم في درسها.</p><div class="review">'+items+'</div></section>'; }
 function clearTimers(){ timers.forEach(function(t){clearInterval(t);clearTimeout(t);}); timers=[]; }
-function addScore(n){ if(n>0){ totalScore+=n; document.getElementById("totalScore").textContent = totalScore.toLocaleString("en-US"); } }
+function addScore(n){ if(n>0){ totalScore+=n; PROGRESS.points=totalScore; saveProgress(); const el=document.getElementById("totalScore"); if(el) el.textContent = totalScore.toLocaleString("en-US"); } }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 function gradeData(g){ for(const d of DATA){ if(d.grade===g) return d; } return null; }
@@ -582,11 +614,15 @@ function viewGrade(g){
     +'<div><h1>'+esc(gd.gradeName)+'</h1><p>تقنية المعلومات · الفصل الدراسي الثاني · '
     +gd.units.length.toLocaleString("en-US")+" وحدات · "+countType(gd,"lesson").toLocaleString("en-US")+" درسًا"
     +(countType(gd,"project")?" · "+countType(gd,"project").toLocaleString("en-US")+" مشاريع تطبيقية":"")+'</p></div></div>';
+  const gradeBadges=badgesForGrade(g,gd);
+  if(gradeBadges.length) html+='<div class="badges">'+gradeBadges.map(function(b){return '<span class="badge">🏅 '+esc(b)+'</span>';}).join("")+'</div>';
   gd.units.forEach(function(u,ui){
+    const pr=unitProgress(g,ui,u);
     html+='<section class="unit"><div class="unit-head"><h2>'+esc(u.title)+'</h2>'
       +'<div class="u-meta"><span class="chip">'+u.lessons.filter(function(l){return l.type==="lesson";}).length.toLocaleString("en-US")+" دروس</span>"
       +(u.lessons.some(function(l){return l.type==="project";})?'<span class="chip">'+u.lessons.filter(function(l){return l.type==="project";}).length.toLocaleString("en-US")+" مشاريع</span>":"")
       +'<span class="chip">أسئلة شاملة: '+u.unitQuiz.length.toLocaleString("en-US")+'</span></div></div>'
+      +'<div class="progress-wrap"><div class="bar"><i style="width:'+pr.pct+'%"></i></div><div class="progress-label">تقدّمك في الوحدة: أنجزت '+pr.done.toLocaleString("en-US")+' من '+pr.total.toLocaleString("en-US")+' دروس ('+pr.pct.toLocaleString("en-US")+'٪) · فتحت '+pr.opened.toLocaleString("en-US")+'</div></div>'
       +'<div class="lessons">';
     u.lessons.forEach(function(l,li){
       const isP=l.type==="project";
@@ -595,6 +631,7 @@ function viewGrade(g){
         +'<div><h3>'+esc(l.title)+'</h3><div class="lmeta">'
         +'<span class="chip">'+esc(GAME_NAMES[l.activity.type]||"نشاط تفاعلي")+'</span>'
         +(isP?'<span class="chip">مشروع تطبيقي</span>':'<span class="chip">تقويم ختامي: 5 أسئلة</span>')
+        +((!isP&&PROGRESS.best[lessonKey(g,ui,li)])?'<span class="chip done-chip">✓ أفضل نتيجة: '+PROGRESS.best[lessonKey(g,ui,li)].score.toLocaleString("en-US")+'/'+PROGRESS.best[lessonKey(g,ui,li)].total.toLocaleString("en-US")+'</span>':"")
         +'</div></div><span class="go">'+ICONS.arrow+'</span></a>';
     });
     html+='</div>'
@@ -602,6 +639,7 @@ function viewGrade(g){
       +'<p>'+u.unitQuiz.length.toLocaleString("en-US")+' أسئلة تغطي دروس الوحدة كلها، بتصحيح فوري وتعليل ونتيجة نهائية.</p></div>'
       +'<a class="btn accent" href="#/grade/'+g+"/unit/"+ui+'/quiz">ابدأ الأسئلة الشاملة</a></div></section>';
   });
+  html+=mistakesPanelHTML();
   app.innerHTML=html;
 }
 
@@ -615,6 +653,7 @@ function viewLesson(g,ui,li){
   if(!gd || !gd.units[ui] || !gd.units[ui].lessons[li]){ location.hash="#/grade/"+g; return; }
   renderTabs(g); setChrome(true);
   const unit=gd.units[ui], lesson=unit.lessons[li], isP=lesson.type==="project";
+  markVisited(g,ui,li);
   const flat=flatLessons(gd);
   const idx=flat.findIndex(function(f){ return f.u===ui && f.l===li; });
   const prev=flat[idx-1], next=flat[idx+1];
@@ -653,8 +692,9 @@ function viewLesson(g,ui,li){
   if(!isP){
     renderQuiz(document.getElementById("quizPanel"), lesson.quiz, {
       title:"التقويم الختامي للدرس",
-      sub:"خمسة أسئلة بتصحيح فوري وتعليل. نتيجتك تظهر لك وحدك.",
-      pointsPer:10
+      sub:"خمسة أسئلة بتصحيح فوري وتعليل. نتيجتك تظهر لك وحدك وتُحفظ في متصفحك.",
+      pointsPer:10,
+      progressKey:lessonKey(g,ui,li)
     });
   }
 }
@@ -674,7 +714,8 @@ function viewUnitQuiz(g,ui){
   renderQuiz(document.getElementById("quizPanel"), unit.unitQuiz, {
     title:"أسئلة الوحدة الشاملة",
     sub:"أجب عن الأسئلة واحدًا تلو الآخر، وستظهر لك النتيجة والتعليل فورًا.",
-    pointsPer:10
+    pointsPer:10,
+    progressKey:g+"/"+ui+"/unit-quiz"
   });
 }
 
@@ -729,6 +770,9 @@ function renderQuiz(panel, questions, opts){
   }
   function showResult(){
     const pct=Math.round(score/total*100);
+    if(opts.progressKey){ const prev=PROGRESS.best[opts.progressKey];
+      if(!prev||score>prev.score) PROGRESS.best[opts.progressKey]={score:score,total:total,pct:pct};
+      PROGRESS.mistakes[opts.progressKey]=mistakes.slice(); saveProgress(); }
     const msg = pct===100 ? "علامة كاملة! أتقنت هذا الجزء تمامًا."
       : pct>=80 ? "ممتاز! فهمك قوي، راجع الأخطاء القليلة لتصل إلى الكمال."
       : pct>=60 ? "جيد! راجع التعليلات أدناه ثم أعد المحاولة."
