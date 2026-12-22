@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط تفاعلي: التصميم المتجاوب | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}main{padding:20px 16px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}.lead{margin:0 0 14px;color:#41575f}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;cursor:pointer}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal)}.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.opt{flex:1 1 45%}}
+</style></head><body>
+<header><div class="wrap"><h1>نشاط تفاعلي: التصميم المتجاوب</h1><p>الصف الحادي عشر · الوحدة الثانية: تصميم مواقع الويب</p>
+<div class="bar"><i id="fill"></i></div><div class="pts" id="pts"></div></div></header>
+<main><div class="wrap"><div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p></div></main>
+<script>
+const S=[{"title": "أكمل الفراغ", "lead": "اختر الكلمة الصحيحة لإكمال الجملة.", "items": [{"q": "خاصية ____ في وسم meta تضبط عرض الصفحة على عرض شاشة الجهاز.", "options": ["charset", "viewport", "dir", "lang"], "answer": 1, "explain": "viewport أساسية للتصميم المتجاوب على الهواتف."}]}, {"title": "تحدي الدرس", "lead": "أجب عن أسئلة الدرس واجمع النقاط.", "items": [{"q": "الموقع المتجاوب يعني:", "options": ["موقعًا سريع الرد على الرسائل", "تكيف التخطيط مع حجم شاشة الجهاز", "موقعًا بلغة واحدة", "موقعًا دون صور"], "answer": 1, "explain": "التجاوب تكيف العرض مع الحاسوب واللوحي والهاتف."}, {"q": "بدون خاصية Viewport على الهاتف قد تظهر الصفحة:", "options": ["مصغّرة وتحتاج تكبيرًا وتمريرًا", "أسرع دائمًا", "دون ألوان", "مترجمة تلقائيًا"], "answer": 0, "explain": "Viewport يجعل العرض مناسبًا لشاشة الجهاز."}, {"q": "أداة اختبار شكل الصفحة على أحجام شاشات مختلفة داخل المتصفح:", "options": ["محاكاة الأجهزة Device Emulation", "التحقق من الصحة", "إزالة التكرارات", "التنسيق الشرطي"], "answer": 0, "explain": "المحاكاة تعرض الصفحة بأبعاد أجهزة متعددة."}, {"q": "فئة col-sm-12 تعني أن العنصر على الشاشات الصغيرة يأخذ:", "options": ["نصف العرض", "العرض الكامل", "ربع العرض", "لا عرض"], "answer": 1, "explain": "12 من 12 وحدة تعني العرض الكامل للصف."}, {"q": "نقطة الحدود md في Bootstrap مخصصة للشاشات:", "options": ["الصغيرة جدًا", "المتوسطة كالحواسيب المحمولة", "التلفاز فقط", "الطابعات"], "answer": 1, "explain": "md للمتوسطة، وsm للصغيرة، وlg للكبيرة."}]}, {"title": "راجع النقاط الأساسية", "lead": "اختر النقطة التي تنتمي إلى هذا الدرس.", "items": [{"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["التخطيط قبل البرمجة خطوة أساسية لنجاح الموقع", "الوسم الحاوي له بداية ونهاية، والفارغ بلا نهاية مثل <br>", "السمة تُكتب name=\"value\" مثل dir=\"rtl\" للعربية", "المتجاوب يتكيف مع كل الشاشات من تصميم واحد"], "answer": 3, "explain": "المتجاوب يتكيف مع كل الشاشات من تصميم واحد"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["ul قائمة نقطية وol مرقمة والعنصر داخل li", "table وtr وtd وth للجداول، وimg مع src وalt للصور", "Viewport يضبط العرض على عرض الجهاز", "head لمعلومات الصفحة وbody للمحتوى الظاهر، والتعليقات لا تظهر للزائر"], "answer": 2, "explain": "Viewport يضبط العرض على عرض الجهاز"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["النموذج يجمع البيانات ويرسلها إلى المزوّد للمعالجة", "محاكاة الأجهزة تختبر التصميم قبل النشر", "الرابط الداخلي: href=\"#id\"، والبريد: mailto:", "header وnav وfooter أقسام دلالية، وdiv للتجميع"], "answer": 1, "explain": "محاكاة الأجهزة تختبر التصميم قبل النشر"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["نقاط الحدود sm وmd وlg تحدد التخطيط حسب حجم الشاشة", "form يحتوي الحقول، وinput يحدد نوعه type واسمه name", "email وpassword وnumber وdate وradio وsubmit أنواع إدخال", "textarea للنص الطويل متعدد الأسطر"], "answer": 0, "explain": "نقاط الحدود sm وmd وlg تحدد التخطيط حسب حجم الشاشة"}]}];
+const K='taqniyati-activity11-u2-5';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+function update(){const done=Object.keys(st).length;document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+document.getElementById('pts').textContent='النقاط: '+(done*10)+' من '+(total*10)+' · أنجزت '+done+' من '+total;
+if(done===total)document.getElementById('done').style.display='block';}
+const root=document.getElementById('sections');
+S.forEach((s,si)=>{const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+s.items.forEach((it,ii)=>{const id=si+'-'+ii;const box=el('div','item');box.append(el('p',null,it.q));
+const opts=el('div','opts'),fb=el('p','fb');
+it.options.forEach((o,oi)=>{const b=el('button','opt',o);
+if(st[id]){b.disabled=true;if(oi===it.answer)b.classList.add('ok');}
+b.onclick=()=>{if(oi===it.answer){b.classList.add('ok');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+fb.className='fb good';fb.textContent='✓ '+(it.explain||'إجابة صحيحة!');st[id]=1;save();update();}
+else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='حاول مرة أخرى.';}};
+opts.append(b);});
+box.append(opts,fb);sec.append(box);});root.append(sec);});
+update();
+</script>
+<a href="https://abdallahakera17-cmd.github.io/teqniti/#/grade/11/unit/1/lesson/4" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#0e7c86;color:#fff;padding:12px 20px;border-radius:999px;font-family:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">↩ العودة إلى الدرس</a>
+</body></html>

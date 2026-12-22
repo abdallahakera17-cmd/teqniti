@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط تفاعلي: إنترنت الأشياء | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}main{padding:20px 16px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}.lead{margin:0 0 14px;color:#41575f}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;cursor:pointer}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal)}.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.opt{flex:1 1 45%}}
+</style></head><body>
+<header><div class="wrap"><h1>نشاط تفاعلي: إنترنت الأشياء</h1><p>الصف الثاني عشر · الوحدة الأولى: الشبكات المتقدمة</p>
+<div class="bar"><i id="fill"></i></div><div class="pts" id="pts"></div></div></header>
+<main><div class="wrap"><div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p></div></main>
+<script>
+const S=[{"title": "تحدي صح أم خطأ: أمن إنترنت الأشياء", "lead": "احكم على كل عبارة: صحيحة أم خاطئة؟", "items": [{"q": "تتطلب أجهزة إنترنت الأشياء تحكمًا بشريًا مستمرًا لتعمل بشكل صحيح.", "options": ["صح", "خطأ"], "answer": 1, "explain": "تعمل الأجهزة تلقائيًا وتتخذ قرارات دون تدخل بشري مستمر."}, {"q": "يتيح إنترنت الأشياء للأجهزة الاتصال وتبادل البيانات عبر الإنترنت.", "options": ["صح", "خطأ"], "answer": 0, "explain": "هذا هو جوهر إنترنت الأشياء."}, {"q": "تقسيم الشبكة يضع جميع الأجهزة على شبكة مشتركة واحدة لتحسين سهولة الاستخدام.", "options": ["صح", "خطأ"], "answer": 1, "explain": "التقسيم يفصل أجهزة إنترنت الأشياء في شبكة فرعية مستقلة لمنع انتشار الهجمات."}, {"q": "تثبيت تحديثات الأمان بانتظام يقلل نقاط الضعف في أجهزة إنترنت الأشياء.", "options": ["صح", "خطأ"], "answer": 0, "explain": "التحديثات الأمنية تسد الثغرات وتقلل فرص الاختراق."}, {"q": "إنشاء شبكة واي فاي منفصلة للأجهزة الذكية إحدى طرق تطبيق تقسيم الشبكة.", "options": ["صح", "خطأ"], "answer": 0, "explain": "نعم، فصل الأجهزة الذكية في شبكة مستقلة يحمي بقية الأجهزة."}]}, {"title": "تحدي الدرس", "lead": "أجب عن أسئلة الدرس واجمع النقاط.", "items": [{"q": "ما المقصود بإنترنت الأشياء؟", "options": ["شبكة أسلاك داخل المنزل فقط", "ربط الأجهزة عبر الإنترنت لتبادل البيانات والعمل ذكيًا وتلقائيًا دون تدخل مباشر", "نوع من شبكات الأقمار الاصطناعية", "برنامج لمحاكاة الشبكات"], "answer": 1, "explain": "يربط إنترنت الأشياء الهواتف والسيارات والأجهزة المنزلية والمستشعرات لتعمل تلقائيًا."}, {"q": "ما دور البوابة الرئيسة Home Gateway في المنزل الذكي؟", "options": ["استضافة مواقع الويب", "التحكم بجميع الأجهزة المنزلية الذكية وتوصيل أجهزة إنترنت الأشياء بالشبكة", "ترجمة أسماء المواقع", "توزيع إشارة الأقمار الاصطناعية"], "answer": 1, "explain": "البوابة نقطة التحكم والاتصال المركزية لأجهزة المنزل الذكي."}, {"q": "أنشأتَ قاعدة: إذا كان كاشف الحركة ON فشغّل صفارة الإنذار. ماذا يحدث عند محاكاة حركة قرب الكاشف؟", "options": ["لا شيء حتى يشغّل المستخدم الصفارة يدويًا", "تُشغَّل الصفارة تلقائيًا عبر البوابة ويتغير لونها إلى الأحمر", "ينقطع اتصال الجهاز اللوحي", "تُحذف القاعدة"], "answer": 1, "explain": "قاعدة if-then تنفذ الإجراء تلقائيًا عند تحقق الشرط دون تحكم يدوي."}, {"q": "اخترق مهاجم كاميرا ذكية في منزل كل أجهزته على شبكة واحدة. كيف كان تقسيم الشبكة سيحدّ من الضرر؟", "options": ["بزيادة سرعة الكاميرا", "بعزل أجهزة إنترنت الأشياء في شبكة فرعية فلا يصل المهاجم إلى الحواسيب والبيانات الحساسة", "بإلغاء كلمات المرور", "بتوصيل الكاميرا بسلك محوري"], "answer": 1, "explain": "فصل الأجهزة الذكية يمنع انتشار الهجوم إلى بقية الشبكة."}, {"q": "لماذا يراقب جدار الحماية حركة البيانات الواردة والصادرة معًا؟", "options": ["ليزيد سرعة الشبكة", "ليقرر السماح أو الحظر في الاتجاهين بناءً على قواعد محددة فيحمي الشبكة الداخلية من التهديدات وتسرب البيانات", "ليوزع عناوين IP", "ليسمّي الشبكة اللاسلكية"], "answer": 1, "explain": "جدار الحماية حاجز بين الشبكة الموثوقة والإنترنت يصفّي الحركة في الاتجاهين."}]}, {"title": "راجع النقاط الأساسية", "lead": "اختر النقطة التي تنتمي إلى هذا الدرس.", "items": [{"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["السلكية أسرع وأكثر استقرارًا وحماية، لكن توسيعها مكلف ويحتاج أسلاكًا إضافية", "الإيثرنت أسلاك نحاسية حتى 1 جيجابت/ثانية تقريبًا، والألياف الضوئية إشارات ضوئية حتى 2.5 جيجابت/ثانية أو أعلى وهي الأكفأ سلكيًا", "قصيرة المدى: بلوتوث نحو 10 أمتار، واي فاي 30 مترًا داخل المباني و100 متر خارجها، NFC حتى 100 سنتيمتر", "إنترنت الأشياء يربط الأجهزة عبر الإنترنت لتبادل البيانات والعمل تلقائيًا دون تدخل بشري مستمر"], "answer": 3, "explain": "إنترنت الأشياء يربط الأجهزة عبر الإنترنت لتبادل البيانات والعمل تلقائيًا دون تدخل بشري مستمر"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["أداء اللاسلكية ينخفض بالبعد عن نقطة الوصول وبازدحام الأجهزة والتداخل", "Cisco Packet Tracer أداة محاكاة لتصميم الشبكات واختبارها دون أجهزة حقيقية", "البوابة الرئيسة تتحكم بالأجهزة الذكية، وكل الأجهزة اللاسلكية تستخدم SSID نفسه للاتصال بها", "واسعة المدى: الشبكات الخلوية 4G/5G بالأبراج، والأقمار الاصطناعية لتغطية المناطق النائية والبحار"], "answer": 2, "explain": "البوابة الرئيسة تتحكم بالأجهزة الذكية، وكل الأجهزة اللاسلكية تستخدم SSID نفسه للاتصال بها"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["DHCP يوزع عناوين IP تلقائيًا؛ البوابة 192.168.1.1 والبدء 192.168.1.100 وقناع الشبكة 255.255.255.0", "قاعدة الأتمتة if-then: عند استشعار الحركة تُشغَّل صفارة الإنذار تلقائيًا", "خطوات إنشاء الشبكة: البنية، طريقة الربط، التهيئة، اختبار الاتصال", "في المحاكاة تتصل الهواتف بالبرج عبر الواي فاي مع وحدة PT-CELL-NM-3G/4G لتمثيل الشبكة الخلوية"], "answer": 1, "explain": "قاعدة الأتمتة if-then: عند استشعار الحركة تُشغَّل صفارة الإنذار تلقائيًا"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["التهديدات: انتهاك الخصوصية واختراق الأجهزة وبرمجيات IoT الخبيثة لسرقة البيانات أو التحكم عن بُعد", "اختبار الاتصال يكون بأمر ping من موجّه الأوامر", "المبدّل يصل أجهزة الشبكة المحلية، والموجه يصلها بالإنترنت ويوزع العناوين بـDHCP", "السلك النحاسي المستقيم بين الأجهزة المختلفة، والمحوري بين المودم ومزوّد خدمة الإنترنت"], "answer": 0, "explain": "التهديدات: انتهاك الخصوصية واختراق الأجهزة وبرمجيات IoT الخبيثة لسرقة البيانات أو التحكم عن بُعد"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["المودم جسر لا يحتاج تهيئة في المحاكاة، وسحابة الإنترنت تحاكي الإنترنت ومزوّد الخدمة ISP", "DNS يترجم اسم الموقع إلى عنوان IP، وSSID اسم الشبكة اللاسلكية المميز لها", "الرسائل تُقسَّم إلى حزم مرقّمة تسلك مسارات مختلفة وتُعاد تجميعها عند المستقبِل", "الحماية: كلمات مرور قوية وتحديثات منتظمة وتقسيم الشبكة وجدار حماية يراقب الحركة في الاتجاهين"], "answer": 3, "explain": "الحماية: كلمات مرور قوية وتحديثات منتظمة وتقسيم الشبكة وجدار حماية يراقب الحركة في الاتجاهين"}]}];
+const K='taqniyati-activity12-u1-4';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+function update(){const done=Object.keys(st).length;document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+document.getElementById('pts').textContent='النقاط: '+(done*10)+' من '+(total*10)+' · أنجزت '+done+' من '+total;
+if(done===total)document.getElementById('done').style.display='block';}
+const root=document.getElementById('sections');
+S.forEach((s,si)=>{const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+s.items.forEach((it,ii)=>{const id=si+'-'+ii;const box=el('div','item');box.append(el('p',null,it.q));
+const opts=el('div','opts'),fb=el('p','fb');
+it.options.forEach((o,oi)=>{const b=el('button','opt',o);
+if(st[id]){b.disabled=true;if(oi===it.answer)b.classList.add('ok');}
+b.onclick=()=>{if(oi===it.answer){b.classList.add('ok');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+fb.className='fb good';fb.textContent='✓ '+(it.explain||'إجابة صحيحة!');st[id]=1;save();update();}
+else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='حاول مرة أخرى.';}};
+opts.append(b);});
+box.append(opts,fb);sec.append(box);});root.append(sec);});
+update();
+</script>
+<a href="https://abdallahakera17-cmd.github.io/teqniti/#/grade/12/unit/0/lesson/3" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#0e7c86;color:#fff;padding:12px 20px;border-radius:999px;font-family:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">↩ العودة إلى الدرس</a>
+</body></html>

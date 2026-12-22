@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط تفاعلي: أمن مواقع الويب | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}main{padding:20px 16px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}.lead{margin:0 0 14px;color:#41575f}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;cursor:pointer}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal)}.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.opt{flex:1 1 45%}}
+</style></head><body>
+<header><div class="wrap"><h1>نشاط تفاعلي: أمن مواقع الويب</h1><p>الصف الحادي عشر · الوحدة الثانية: تصميم مواقع الويب</p>
+<div class="bar"><i id="fill"></i></div><div class="pts" id="pts"></div></div></header>
+<main><div class="wrap"><div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p></div></main>
+<script>
+const S=[{"title": "عجلة تحدي الأمن", "lead": "أدر العجلة وأجب عن الأسئلة لجمع النقاط.", "items": [{"q": "هجوم يغرق الموقع بطلبات من أجهزة متعددة لإيقافه هو:", "options": ["XSS", "DDoS", "الهندسة الاجتماعية", "الإعلانات الضارة"], "answer": 1, "explain": "إجابة صحيحة، كسبت النقاط!"}, {"q": "أفضل حماية من التنصت على شبكة عامة:", "options": ["كلمة مرور قصيرة", "HTTPS وVPN", "حذف المتصفح", "إيقاف التحديثات"], "answer": 1, "explain": "إجابة صحيحة، كسبت النقاط!"}, {"q": "خداع المستخدم ليفشي كلمة مروره يسمى:", "options": ["هندسة اجتماعية", "حجب خدمة", "ثغرة يوم صفري", "تشفير"], "answer": 0, "explain": "إجابة صحيحة، كسبت النقاط!"}, {"q": "أول خطوة في إدارة المخاطر:", "options": ["تقليل المخاطر", "تحليل المخاطر", "تحديد المخاطر", "تجاهل المخاطر"], "answer": 2, "explain": "إجابة صحيحة، كسبت النقاط!"}]}, {"title": "تحدي الدرس", "lead": "أجب عن أسئلة الدرس واجمع النقاط.", "items": [{"q": "هجوم يستخدم أجهزة متعددة لإغراق موقع وإيقافه هو:", "options": ["DoS", "DDoS", "XSS", "MitM"], "answer": 1, "explain": "DDoS موزع من أجهزة كثيرة، وDoS من جهاز واحد."}, {"q": "اعتراض الاتصال بين المستخدم والموقع للتنصت هو هجوم:", "options": ["الوسيط MitM", "الهندسة الاجتماعية", "الإعلانات الضارة", "كلمة المرور"], "answer": 0, "explain": "الوسيط يقف بين الطرفين ويعترض البيانات."}, {"q": "حقن نصوص برمجية ضارة في صفحة يزورها المستخدمون هو:", "options": ["DDoS", "XSS البرمجة العابرة للمواقع", "APT", "Malvertising"], "answer": 1, "explain": "XSS يحقن سكربتات ضارة تُنفّذ في متصفح الضحية."}, {"q": "طبقة حماية إضافية فوق كلمة المرور هي:", "options": ["المصادقة متعددة العوامل MFA", "حذف الحساب", "شبكة عامة", "إعلان ضار"], "answer": 0, "explain": "MFA تطلب عامل تحقق إضافيًا كرمز يصل للهاتف."}, {"q": "ترتيب إدارة المخاطر الصحيح:", "options": ["تقليل، تحديد، تحليل", "تحديد، تحليل، تقليل", "تحليل، تقليل، تحديد", "تحديد، تقليل، تحليل"], "answer": 1, "explain": "نحدد الخطر أولًا ثم نحلله ثم نقلله بإجراءات."}]}, {"title": "راجع النقاط الأساسية", "lead": "اختر النقطة التي تنتمي إلى هذا الدرس.", "items": [{"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["التخطيط قبل البرمجة خطوة أساسية لنجاح الموقع", "الوسم الحاوي له بداية ونهاية، والفارغ بلا نهاية مثل <br>", "السمة تُكتب name=\"value\" مثل dir=\"rtl\" للعربية", "الأمن يحمي البيانات والثقة ويلبي متطلبات القوانين"], "answer": 3, "explain": "الأمن يحمي البيانات والثقة ويلبي متطلبات القوانين"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["ul قائمة نقطية وol مرقمة والعنصر داخل li", "table وtr وtd وth للجداول، وimg مع src وalt للصور", "DoS من جهاز وDDoS من أجهزة متعددة، وMitM للتنصت، وXSS لحقن نصوص ضارة", "head لمعلومات الصفحة وbody للمحتوى الظاهر، والتعليقات لا تظهر للزائر"], "answer": 2, "explain": "DoS من جهاز وDDoS من أجهزة متعددة، وMitM للتنصت، وXSS لحقن نصوص ضارة"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["النموذج يجمع البيانات ويرسلها إلى المزوّد للمعالجة", "HTTPS وVPN والمصادقة متعددة العوامل من وسائل الحماية", "الرابط الداخلي: href=\"#id\"، والبريد: mailto:", "header وnav وfooter أقسام دلالية، وdiv للتجميع"], "answer": 1, "explain": "HTTPS وVPN والمصادقة متعددة العوامل من وسائل الحماية"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["إدارة المخاطر: تحديد، تحليل، تقليل؛ وSIEM يرصد التهديدات من السجلات", "form يحتوي الحقول، وinput يحدد نوعه type واسمه name", "email وpassword وnumber وdate وradio وsubmit أنواع إدخال", "textarea للنص الطويل متعدد الأسطر"], "answer": 0, "explain": "إدارة المخاطر: تحديد، تحليل، تقليل؛ وSIEM يرصد التهديدات من السجلات"}]}];
+const K='taqniyati-activity11-u2-6';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+function update(){const done=Object.keys(st).length;document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+document.getElementById('pts').textContent='النقاط: '+(done*10)+' من '+(total*10)+' · أنجزت '+done+' من '+total;
+if(done===total)document.getElementById('done').style.display='block';}
+const root=document.getElementById('sections');
+S.forEach((s,si)=>{const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+s.items.forEach((it,ii)=>{const id=si+'-'+ii;const box=el('div','item');box.append(el('p',null,it.q));
+const opts=el('div','opts'),fb=el('p','fb');
+it.options.forEach((o,oi)=>{const b=el('button','opt',o);
+if(st[id]){b.disabled=true;if(oi===it.answer)b.classList.add('ok');}
+b.onclick=()=>{if(oi===it.answer){b.classList.add('ok');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+fb.className='fb good';fb.textContent='✓ '+(it.explain||'إجابة صحيحة!');st[id]=1;save();update();}
+else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='حاول مرة أخرى.';}};
+opts.append(b);});
+box.append(opts,fb);sec.append(box);});root.append(sec);});
+update();
+</script>
+<a href="https://abdallahakera17-cmd.github.io/teqniti/#/grade/11/unit/1/lesson/5" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#0e7c86;color:#fff;padding:12px 20px;border-radius:999px;font-family:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">↩ العودة إلى الدرس</a>
+</body></html>
