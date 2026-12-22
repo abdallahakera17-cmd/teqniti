@@ -656,6 +656,7 @@ function viewGrade(g){
         +'</div></div><span class="go">'+ICONS.arrow+'</span></a>';
     });
     html+='</div>'
+      +((g===10&&ui===0)?'<div class="unit-quiz-card"><div><h3>النشاط التفاعلي المجمع — النمذجة ثلاثية الأبعاد</h3><p>أنشطة تفاعلية مجمعة على دروس الوحدة كلها.</p></div><a class="btn accent" href="activity10-u1.html" target="_blank" rel="noopener">ابدأ النشاط التفاعلي</a></div>':"")
       +((g===11&&ui===0)?'<div class="unit-quiz-card"><div><h3>النشاط التفاعلي المجمع — مقدمة في علم البيانات</h3><p>أنشطة تفاعلية مجمعة على دروس الوحدة الأولى كلها.</p></div><a class="btn accent" href="activity11-u1.html" target="_blank" rel="noopener">ابدأ النشاط التفاعلي</a></div>':"")
       +((g===11&&ui===1)?'<div class="unit-quiz-card"><div><h3>النشاط التفاعلي المجمع — تصميم مواقع الويب</h3><p>أنشطة تفاعلية مجمعة على دروس الوحدة الثانية كلها.</p></div><a class="btn accent" href="activity11-u2.html" target="_blank" rel="noopener">ابدأ النشاط التفاعلي</a></div>':"")
       +((g===12&&ui===0)?'<div class="unit-quiz-card"><div><h3>النشاط التفاعلي المجمع — الشبكات المتقدمة</h3><p>أنشطة تفاعلية مجمعة على دروس الوحدة كلها.</p></div><a class="btn accent" href="activity12-u1.html" target="_blank" rel="noopener">ابدأ النشاط التفاعلي</a></div>':"")
@@ -664,6 +665,14 @@ function viewGrade(g){
       +'<p>'+u.unitQuiz.length.toLocaleString("en-US")+' أسئلة تغطي دروس الوحدة كلها، بتصحيح فوري وتعليل ونتيجة نهائية.</p></div>'
       +'<a class="btn accent" href="#/grade/'+g+"/unit/"+ui+'/quiz">ابدأ الأسئلة الشاملة</a></div></section>';
   });
+  if(g===12){
+    html+='<div class="unit-quiz-card"><div><h3>الاختبار التجريبي — تقنية المعلومات الفصل الدراسي الثاني</h3>'
+      +'<p>اختبار تجريبي للتدريب على نمط الامتحان النهائي. حلّ الأسئلة أولًا، ثم قارن إجاباتك بنموذج الإجابة.</p></div>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-inline-start:auto">'
+      +'<a class="btn accent" href="https://drive.google.com/file/d/1vQpMltAO3Uw_390QN53Yh6G1kSp_FWkY/view" target="_blank" rel="noopener">أسئلة الاختبار التجريبي</a>'
+      +'<a class="btn" href="https://drive.google.com/file/d/1CsDn5T5h1GU6hVQrx2Wh-QGKqoJtSD7_/view" target="_blank" rel="noopener">نموذج الإجابة</a>'
+      +'</div></div>';
+  }
   html+=mistakesPanelHTML();
   app.innerHTML=html;
 }
