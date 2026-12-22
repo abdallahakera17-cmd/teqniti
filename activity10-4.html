@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط تفاعلي: الطباعة ثلاثية الأبعاد | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}main{padding:20px 16px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}.lead{margin:0 0 14px;color:#41575f}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;cursor:pointer}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal)}.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.opt{flex:1 1 45%}}
+</style></head><body>
+<header><div class="wrap"><h1>نشاط تفاعلي: الطباعة ثلاثية الأبعاد</h1><p>الصف العاشر · الوحدة الثانية: النمذجة ثلاثية الأبعاد</p>
+<div class="bar"><i id="fill"></i></div><div class="pts" id="pts"></div></div></header>
+<main><div class="wrap"><div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p></div></main>
+<script>
+const S=[{"title": "طابِق المصطلح مع معناه", "lead": "من مصطلحات الطباعة ثلاثية الأبعاد: اختر المعنى الصحيح لكل مصطلح.", "items": [{"q": "ما المقصود بـ «Additive Manufacturing»؟", "options": ["الحفر في كتلة صلبة", "التصنيع بالإضافة: إضافة مواد على هيئة طبقات فوق بعضها", "الطباعة بالحبر على الورق", "قص الورق المقوى"], "answer": 1, "explain": "أحسنت! مطابقة صحيحة، واصل."}, {"q": "ما المقصود بـ «FDM»؟", "options": ["طابعات الترسيب المنصهر، الأكثر شيوعًا لانخفاض تكلفتها", "طابعات الليزر بمسحوق النايلون", "الطابعات الضوئية بالأشعة فوق البنفسجية", "طابعة عادية بالحبر"], "answer": 0, "explain": "أحسنت! مطابقة صحيحة، واصل."}, {"q": "ما المقصود بـ «DLP»؟", "options": ["طابعات الترسيب المنصهر", "برنامج تقطيع النموذج", "الطابعات الضوئية التي تجمد مادة سائلة بالأشعة فوق البنفسجية", "صيغة تصدير النموذج"], "answer": 2, "explain": "أحسنت! مطابقة صحيحة، واصل."}, {"q": "ما المقصود بـ «SLS»؟", "options": ["طابعات الليزر التي تدمج جزيئات مسحوق مثل النايلون", "دعامات تثبيت النموذج", "نسبة تعبئة النموذج", "رمز الآلة للطابعة"], "answer": 0, "explain": "أحسنت! مطابقة صحيحة، واصل."}, {"q": "ما المقصود بـ «STL»؟", "options": ["رمز الآلة الذي يحرك الطابعة", "صيغة تصدير النموذج من Blender قبل التقطيع", "مادة بلاستيكية للطباعة", "برنامج التقطيع"], "answer": 1, "explain": "أحسنت! مطابقة صحيحة، واصل."}, {"q": "ما المقصود بـ «G-Code»؟", "options": ["صيغة صورة", "لون خيط البلاستيك", "رمز الآلة الذي يُحوّل إليه ملف STL في مرحلة التقطيع", "اسم طابعة ضوئية"], "answer": 2, "explain": "أحسنت! مطابقة صحيحة، واصل."}]}, {"title": "اختر نوع الطابعة المناسب", "lead": "لكل حالة اختر نوع الطابعة الأنسب وفق الدرس.", "items": [{"q": "أردت طابعة منخفضة التكلفة تستخدم PLA وABS. الأنسب:", "options": ["FDM", "DLP", "SLS"], "answer": 0, "explain": "FDM الأكثر شيوعًا لانخفاض تكلفتها وتستخدم PLA وABS."}, {"q": "أردت نموذج مجوهرات بتفاصيل دقيقة للغاية. الأنسب:", "options": ["FDM", "DLP", "SLS"], "answer": 1, "explain": "DLP تطبع تفاصيل دقيقة للغاية وتستخدم في المجوهرات والأدوية."}, {"q": "أردت الطباعة بمسحوق النايلون ودمج جزيئاته بالليزر. الأنسب:", "options": ["FDM", "DLP", "SLS"], "answer": 2, "explain": "SLS تستخدم الليزر لدمج جزيئات المسحوق، وأكثر موادها النايلون."}, {"q": "أردت تجميد مادة سائلة بالأشعة فوق البنفسجية طبقة بعد طبقة. الأنسب:", "options": ["FDM", "DLP", "SLS"], "answer": 1, "explain": "DLP تستخدم الأشعة فوق البنفسجية في بلمرة مادة سائلة."}]}, {"title": "صح أم خطأ؟", "lead": "احكم على كل عبارة.", "items": [{"q": "يُفضّل أن تتراوح نسبة التعبئة Infill بين 10% و20%.", "options": ["صح", "خطأ"], "answer": 0, "explain": "صح؛ نسبة التعبئة تؤثر في سرعة الطباعة وصلابة النموذج."}, {"q": "يجوز فصل وحدة الذاكرة الوميضية أثناء عملية الطباعة.", "options": ["صح", "خطأ"], "answer": 1, "explain": "خطأ؛ لا تفصل وحدة الذاكرة الوميضية أثناء الطباعة."}, {"q": "الدعامات Supports تثبت النموذج أثناء الطباعة وتحافظ على جودته.", "options": ["صح", "خطأ"], "answer": 0, "explain": "صح؛ وتُزال الدعامات في المعالجة النهائية بعد الطباعة."}, {"q": "طابعات DLP أسرع من غيرها لكن تفاصيلها أقل دقة.", "options": ["صح", "خطأ"], "answer": 1, "explain": "خطأ؛ DLP تستغرق وقتًا أطول لكنها تطبع تفاصيل دقيقة للغاية."}]}, {"title": "تحدي الدرس", "lead": "أجب عن أسئلة تقويم الدرس واجمع النقاط.", "items": [{"q": "لماذا تسمى الطباعة ثلاثية الأبعاد بالتصنيع بالإضافة Additive Manufacturing؟", "options": ["لأنها تضيف ألوانًا إلى الصور", "لأنها تضيف صوتًا إلى الفيديو", "لأنها تجمع ملفات كثيرة في ملف واحد", "لأن مبدأ عملها إضافة مواد على هيئة طبقات فوق بعضها لتشكيل النموذج"], "answer": 3, "explain": "يعتمد مبدأ عملها على إضافة مواد على هيئة طبقات فوق بعضها لتشكيل نماذج ثلاثية الأبعاد."}, {"q": "أي مزية من مزايا الطباعة ثلاثية الأبعاد تعني القدرة على طباعة نماذج وفقًا للاحتياجات الفردية؟", "options": ["التخصيص Customization", "التعقيد Complexity", "صديقة للبيئة", "أقل تكلفة Cost-Less"], "answer": 0, "explain": "التخصيص هو القدرة على طباعة نماذج وفقًا للاحتياجات الفردية والمتطلبات."}, {"q": "أردت طباعة نموذج مجوهرات بتفاصيل دقيقة للغاية. أي نوع طابعة أنسب وفق الدرس؟", "options": ["DLP الضوئية", "FDM", "طابعة عادية بالحبر", "SLS"], "answer": 0, "explain": "طابعات DLP تتميز بطباعة نماذج بتفاصيل دقيقة للغاية وتستخدم في صناعة المجوهرات والأدوية."}, {"q": "ما الترتيب الصحيح لخطوات طباعة نموذج ثلاثي الأبعاد؟", "options": ["الطباعة، النمذجة، التقطيع، المعالجة النهائية", "التقطيع، النمذجة، المعالجة النهائية، الطباعة", "المعالجة النهائية، الطباعة، التقطيع، النمذجة", "النمذجة، التقطيع، الطباعة، المعالجة النهائية"], "answer": 3, "explain": "الخطوات: النمذجة Modeling، ثم التقطيع Slicing، ثم الطباعة Printing، ثم المعالجة النهائية Post-processing."}, {"q": "زادت نسبة تعبئة Infill في إعدادات التقطيع إلى قيمة عالية جدًا. ما الأثر المتوقع؟", "options": ["يتغير لون النموذج تلقائيًا", "تزيد صلابة النموذج وتقل سرعة الطباعة", "لا أثر لها على النموذج", "تقل صلابة النموذج وتزيد سرعة الطباعة"], "answer": 1, "explain": "نسبة التعبئة تؤثر في سرعة الطباعة وصلابة النموذج؛ فكلما زادت الكثافة قلت سرعة الطباعة وزادت الصلابة، ويفضل أن تتراوح بين 10% و20%."}]}];
+const K='taqniyati-activity10-4';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+function update(){const done=Object.keys(st).length;document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+document.getElementById('pts').textContent='النقاط: '+(done*10)+' من '+(total*10)+' · أنجزت '+done+' من '+total;
+if(done===total)document.getElementById('done').style.display='block';}
+const root=document.getElementById('sections');
+S.forEach((s,si)=>{const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+s.items.forEach((it,ii)=>{const id=si+'-'+ii;const box=el('div','item');box.append(el('p',null,it.q));
+const opts=el('div','opts'),fb=el('p','fb');
+it.options.forEach((o,oi)=>{const b=el('button','opt',o);
+if(st[id]){b.disabled=true;if(oi===it.answer)b.classList.add('ok');}
+b.onclick=()=>{if(oi===it.answer){b.classList.add('ok');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+fb.className='fb good';fb.textContent='✓ '+(it.explain||'إجابة صحيحة!');st[id]=1;save();update();}
+else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='حاول مرة أخرى.';}};
+opts.append(b);});
+box.append(opts,fb);sec.append(box);});root.append(sec);});
+update();
+</script>
+<a href="https://abdallahakera17-cmd.github.io/teqniti/#/grade/10/unit/0/lesson/3" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#0e7c86;color:#fff;padding:12px 20px;border-radius:999px;font-family:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">↩ العودة إلى الدرس</a>
+</body></html>
