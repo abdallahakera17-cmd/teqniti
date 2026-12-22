@@ -713,6 +713,12 @@ function viewLesson(g,ui,li){
   if(!isP){
     html+='<section class="panel" id="quizPanel"></section>';
   }
+  html+='<section class="panel written-summary"><h2><span class="pic" style="background:linear-gradient(135deg,#5b4b8a,#0e7c86)">'+ICONS.book+'</span>ملخص مكتوب للدرس</h2>'
+    +'<p>في هذا الدرس تعلّمت أن:</p><ol class="summary-list">'
+    +lesson.keyPoints.map(function(k){ return '<li>'+esc(k)+'</li>'; }).join("")
+    +'</ol><p><b>قبل الانتقال إلى الدرس التالي، تأكد أنك تستطيع:</b></p><ul class="objectives">'
+    +lesson.objectives.map(function(o){ return '<li>'+ICONS.check+'<span>'+esc(o)+'</span></li>'; }).join("")
+    +'</ul></section>';
   html+='<div class="lesson-nav">'
     +(prev?'<a class="btn" href="#/grade/'+g+"/unit/"+prev.u+"/lesson/"+prev.l+'">الدرس السابق: '+esc(prev.lesson.title)+'</a>':"")
     +'<a class="btn" href="#/grade/'+g+'">العودة إلى '+esc(gd.gradeName)+'</a>'
