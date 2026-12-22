@@ -2065,5 +2065,230 @@ function route(){
 window.addEventListener("hashchange",route);
 route();
 </script>
+
+<style id="taqniyti-assistant-style">
+#taqniyti-assistant-btn{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9998;border:0;cursor:pointer;
+ background:linear-gradient(135deg,#0b4f6c,#0e7c86);color:#fff;font:inherit;font-weight:800;font-size:1rem;
+ padding:12px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(11,79,108,.35);display:flex;align-items:center;gap:8px}
+#taqniyti-assistant-btn:active{transform:scale(.97)}
+#taqniyti-assistant-panel{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;
+ width:min(430px,calc(100vw - 24px));height:min(620px,calc(100dvh - 24px));display:none;flex-direction:column;
+ background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(11,79,108,.35);overflow:hidden;border:1px solid #d7e4ea}
+#taqniyti-assistant-panel.open{display:flex}
+#taqniyti-assistant-panel .ta-head{background:linear-gradient(135deg,#0b4f6c,#0e7c86);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+#taqniyti-assistant-panel .ta-head b{font-size:1.05rem}
+#taqniyti-assistant-panel .ta-head small{display:block;opacity:.88;font-weight:400}
+#taqniyti-assistant-close{margin-inline-start:auto;background:rgba(255,255,255,.18);color:#fff;border:0;width:36px;height:36px;border-radius:50%;font-size:1.15rem;cursor:pointer;line-height:1}
+#taqniyti-assistant-msgs{flex:1;overflow-y:auto;padding:14px;background:#eef3f7;display:flex;flex-direction:column;gap:10px}
+.ta-msg{max-width:92%;padding:10px 13px;border-radius:14px;line-height:1.85;font-size:.97rem;white-space:pre-wrap;word-break:break-word}
+.ta-msg.bot{background:#fff;align-self:flex-start;border:1px solid #dbe7ed;border-start-start-radius:4px}
+.ta-msg.user{background:#0e7c86;color:#fff;align-self:flex-end;border-start-end-radius:4px}
+.ta-msg .ta-src{font-size:.85rem;color:#0b4f6c;font-weight:700;margin-bottom:4px}
+.ta-msg a.ta-go{display:inline-block;margin-top:8px;background:#f2a541;color:#17303c;font-weight:800;text-decoration:none;padding:7px 14px;border-radius:999px}
+.ta-msg .ta-more{margin-top:10px;border-top:1px dashed #cfdde5;padding-top:8px;font-size:.9rem}
+.ta-msg .ta-more a{color:#0b4f6c;font-weight:700}
+#taqniyti-assistant-chips{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px;background:#eef3f7}
+#taqniyti-assistant-chips button{border:1px solid #0e7c86;color:#0b4f6c;background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+#taqniyti-assistant-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #dbe7ed}
+#taqniyti-assistant-input{flex:1;font:inherit;padding:11px 13px;border:1.5px solid #b9d2dc;border-radius:999px;min-width:0}
+#taqniyti-assistant-input:focus{outline:2px solid #0e7c86;outline-offset:1px}
+#taqniyti-assistant-send{border:0;background:linear-gradient(135deg,#0b4f6c,#0e7c86);color:#fff;font:inherit;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer}
+@media (max-width:480px){#taqniyti-assistant-btn{padding:11px 15px;font-size:.95rem}}
+</style>
+
+<button type="button" id="taqniyti-assistant-btn" aria-haspopup="dialog">💬 اسأل المساعد</button>
+<div id="taqniyti-assistant-panel" role="dialog" aria-label="مساعد تقنيتي الذكي">
+  <div class="ta-head"><div><b>🤖 مساعد تقنيتي</b><small>أجيبك من دروس المنصة نفسها</small></div>
+  <button type="button" id="taqniyti-assistant-close" aria-label="إغلاق المساعد">✕</button></div>
+  <div id="taqniyti-assistant-msgs"></div>
+  <div id="taqniyti-assistant-chips"></div>
+  <form id="taqniyti-assistant-form">
+    <input id="taqniyti-assistant-input" type="text" placeholder="اكتب سؤالك هنا…" autocomplete="off" aria-label="سؤالك">
+    <button type="submit" id="taqniyti-assistant-send">اسأل</button>
+  </form>
+</div>
+
+<script>
+/* ===== مساعد تقنيتي: بحث داخل دروس المنصة فقط، بلا أي إرسال خارج المتصفح ===== */
+(function(){
+"use strict";
+var STOP={"ما":1,"ماذا":1,"كيف":1,"لماذا":1,"متى":1,"اين":1,"من":1,"هل":1,"هو":1,"هي":1,"في":1,"على":1,"الى":1,"عن":1,"مع":1,"ان":1,"أن":1,"إن":1,"او":1,"أو":1,"و":1,"ثم":1,"بين":1,"عند":1,"لدى":1,"هذا":1,"هذه":1,"ذلك":1,"تلك":1,"يكون":1,"تكون":1,"كان":1,"كانت":1,"لي":1,"لك":1,"له":1,"لها":1,"اشرح":1,"وضح":1,"عرف":1,"عرّف":1,"اذكر":1,"عدد":1,"قارن":1,"الفرق":1,"درس":1,"الدرس":1,"صف":1,"الصف":1,"وحدة":1,"الوحدة":1,"سؤال":1,"يعني":1,"المقصود":1,"اريد":1,"أريد":1,"ابغى":1,"عاوز":1};
+function norm(t){
+  return String(t||"").toLowerCase()
+    .replace(/[ً-ٰٟ]/g,"").replace(/ـ/g,"")
+    .replace(/[إأآا]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")
+    .replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/[؟،؛«»"“”‘’()\[\]{}:：.!?\/\\|@#$%^&*+=<>~`_-]+/g," ").replace(/[^a-z0-9\u0600-\u06FF ]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function stem(w){
+  if(w.length>4 && w.indexOf("وال")===0) w=w.slice(3);
+  else if(w.length>3 && w.indexOf("ال")===0) w=w.slice(2);
+  if(w.length>4 && /(ها|هم|هن|نا|كم|كن)$/.test(w)) w=w.slice(0,-2);
+  else if(w.length>4 && /(ات|ون|ين|ان)$/.test(w)) w=w.slice(0,-2);
+  else if(w.length>3 && /ه$/.test(w)) w=w.slice(0,-1);
+  return w;
+}
+function tokens(t){
+  var out=[],seen={};
+  norm(t).split(" ").forEach(function(w){
+    if(!w||w.length<2) return;
+    var st=stem(w);
+    if(STOP[w]||STOP[st]||st.length<2||seen[st]) return;
+    seen[st]=1; out.push(st);
+  });
+  return out;
+}
+var INDEX=null, DF={};
+function addPassage(list,text,weight,meta){
+  text=String(text||"").replace(/\s+/g," ").trim();
+  if(text.length<15) return;
+  var tk=tokens(text); if(!tk.length) return;
+  var tf={}; tk.forEach(function(w){tf[w]=(tf[w]||0)+1;});
+  list.push({text:text,weight:weight,tf:tf,meta:meta,norm:norm(text)});
+}
+function buildIndex(){
+  if(INDEX) return INDEX;
+  INDEX=[]; DF={};
+  DATA.forEach(function(gd){
+    gd.units.forEach(function(u,ui){
+      u.lessons.forEach(function(l,li){
+        var meta={grade:gd.grade,gradeName:gd.gradeName,unit:u.title,title:l.title,
+          href:"#/grade/"+gd.grade+"/unit/"+ui+"/lesson/"+li};
+        addPassage(INDEX,l.title+" — "+u.title,6,meta);
+        (l.objectives||[]).forEach(function(x){addPassage(INDEX,x,3,meta);});
+        (l.keyPoints||[]).forEach(function(x){addPassage(INDEX,x,4,meta);});
+        (l.explanation||[]).forEach(function(x){addPassage(INDEX,x,2,meta);});
+        var secs=(typeof DEEP!=="undefined"&&DEEP[gd.grade+"-"+ui+"-"+li])||[];
+        secs.forEach(function(sec){
+          addPassage(INDEX,sec[0],5,meta);
+          String(sec[1]||"").split(/\n\n+/).forEach(function(p){addPassage(INDEX,p,2.5,meta);});
+        });
+        (l.quiz||[]).forEach(function(q){
+          var ans=(q.options&&q.options[q.answer])||"";
+          addPassage(INDEX,q.q+" الإجابة الصحيحة: "+ans+". "+(q.explain||""),3,meta);
+        });
+      });
+      (u.unitQuiz||[]).forEach(function(q){
+        var meta={grade:gd.grade,gradeName:gd.gradeName,unit:u.title,title:"الأسئلة الشاملة — "+u.title.replace(/^الوحدة[^:：]*[:：]\s*/,""),
+          href:"#/grade/"+gd.grade+"/unit/"+ui+"/quiz"};
+        var ans=(q.options&&q.options[q.answer])||"";
+        addPassage(INDEX,q.q+" الإجابة الصحيحة: "+ans+". "+(q.explain||""),3,meta);
+      });
+    });
+  });
+  INDEX.forEach(function(p){ Object.keys(p.tf).forEach(function(w){DF[w]=(DF[w]||0)+1;}); });
+  return INDEX;
+}
+function currentGrade(){
+  var m=(location.hash||"").match(/grade\/(\d+)/);
+  return m?parseInt(m[1],10):0;
+}
+function search(query){
+  var qTokens=tokens(query);
+  if(!qTokens.length) return {tokens:qTokens,results:[]};
+  var idx=buildIndex(), N=idx.length, cg=currentGrade();
+  var qNorm=norm(query);
+  var scored=[];
+  idx.forEach(function(p){
+    var score=0,matched=0;
+    qTokens.forEach(function(w){
+      var tf=p.tf[w]||0;
+      if(tf){ matched++; score+=(1+Math.log(tf))*Math.log(1+N/(DF[w]||1)); }
+      else{
+        // مطابقة جزئية: كلمة تبدأ بجذر السؤال أو العكس
+        for(var k in p.tf){ if(k.length>=4&&w.length>=4&&(k.indexOf(w)===0||w.indexOf(k)===0)){ matched+=0.6; score+=0.7*Math.log(1+N/(DF[k]||1)); break; } }
+      }
+    });
+    if(!matched) return;
+    score*=p.weight;
+    if(p.text.length<55) score*=0.5;
+    score*= (0.45+0.55*(matched/qTokens.length));
+    if(qNorm.length>6 && p.norm.indexOf(qNorm)>=0) score*=1.8;
+    if(cg && p.meta.grade===cg) score*=1.35;
+    scored.push({p:p,score:score,matched:matched});
+  });
+  scored.sort(function(a,b){return b.score-a.score;});
+  // أفضل نتيجة لكل درس، بحد أقصى 3 دروس
+  var seen={},results=[];
+  for(var i=0;i<scored.length&&results.length<3;i++){
+    var key=scored[i].p.meta.href;
+    if(seen[key]) continue;
+    seen[key]=1;
+    var chosen=scored[i];
+    if(chosen.p.text.length<80){
+      for(var k2=0;k2<scored.length;k2++){
+        if(scored[k2].p.meta.href===key && scored[k2].p.text.length>=80){ chosen={p:scored[k2].p,score:chosen.score,matched:chosen.matched}; break; }
+      }
+    }
+    results.push(chosen);
+  }
+  return {tokens:qTokens,results:results};
+}
+function snippet(text,qTokens){
+  if(text.length<=380) return text;
+  var n=norm(text),pos=-1;
+  qTokens.forEach(function(w){
+    var i=n.indexOf(w); if(i>=0&&(pos<0||i<pos)) pos=i;
+  });
+  if(pos<0) pos=0;
+  var start=Math.max(0,pos-110), end=Math.min(text.length,start+380);
+  return (start>0?"…":"")+text.slice(start,end).trim()+(end<text.length?"…":"");
+}
+function escA(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+window.__taqniytiAssistantSearch=search;
+
+var btn=document.getElementById("taqniyti-assistant-btn");
+var panel=document.getElementById("taqniyti-assistant-panel");
+var msgs=document.getElementById("taqniyti-assistant-msgs");
+var chips=document.getElementById("taqniyti-assistant-chips");
+var form=document.getElementById("taqniyti-assistant-form");
+var input=document.getElementById("taqniyti-assistant-input");
+if(!btn||!panel) return;
+var greeted=false;
+function addMsg(html,who){
+  var d=document.createElement("div");
+  d.className="ta-msg "+who; d.innerHTML=html;
+  msgs.appendChild(d); msgs.scrollTop=msgs.scrollHeight;
+  return d;
+}
+var SUGGESTIONS=["ما رسم SmartArt؟","ما المستشعرات في الروبوت؟","ما الحوسبة السحابية؟","ما النمذجة ثلاثية الأبعاد؟","ما علم البيانات؟"];
+function greet(){
+  if(greeted) return; greeted=true;
+  addMsg("مرحبًا بك في <b>تقنيتي</b> 👋 اسألني عن أي درس في المنصة، وسأبحث لك في دروسها وأدلك على الدرس نفسه.","bot");
+  SUGGESTIONS.forEach(function(q){
+    var b=document.createElement("button"); b.type="button"; b.textContent=q;
+    b.addEventListener("click",function(){ ask(q); });
+    chips.appendChild(b);
+  });
+}
+function ask(q){
+  q=String(q||"").trim(); if(!q) return;
+  addMsg(escA(q),"user");
+  var out=search(q);
+  if(!out.results.length || out.results[0].matched<Math.min(1,out.tokens.length)){
+    addMsg("لم أجد إجابة قريبة في دروس المنصة عن هذا السؤال 🙏 جرّب إعادة صياغته بكلمات من الدرس، أو اذكر اسم الدرس أو الصف، مثل: «المستشعرات في الصف السادس».","bot");
+    return;
+  }
+  var top=out.results[0], m=top.p.meta;
+  var html='<div class="ta-src">'+escA(m.gradeName)+" · "+escA(m.unit)+" · درس «"+escA(m.title)+"»</div>"
+    +escA(snippet(top.p.text,out.tokens))
+    +'<br><a class="ta-go" href="'+m.href+'">افتح الدرس ←</a>';
+  if(out.results.length>1){
+    html+='<div class="ta-more">قد يفيدك أيضًا:<br>'+out.results.slice(1).map(function(r){
+      return '• <a href="'+r.p.meta.href+'">'+escA(r.p.meta.title)+"</a> ("+escA(r.p.meta.gradeName)+")";
+    }).join("<br>")+"</div>";
+  }
+  addMsg(html,"bot");
+}
+function openPanel(){ panel.classList.add("open"); btn.style.display="none"; greet(); setTimeout(function(){input.focus();},60); }
+function closePanel(){ panel.classList.remove("open"); btn.style.display=""; }
+btn.addEventListener("click",openPanel);
+document.getElementById("taqniyti-assistant-close").addEventListener("click",closePanel);
+form.addEventListener("submit",function(e){ e.preventDefault(); var q=input.value; input.value=""; ask(q); });
+msgs.addEventListener("click",function(e){ if(e.target.closest("a")) closePanel(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&panel.classList.contains("open")) closePanel(); });
+})();
+</script>
+
 </body>
 </html>
