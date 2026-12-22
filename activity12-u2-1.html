@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط تفاعلي: تصميم ونمذجة التطبيقات | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}main{padding:20px 16px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}.lead{margin:0 0 14px;color:#41575f}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;cursor:pointer}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal)}.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.opt{flex:1 1 45%}}
+</style></head><body>
+<header><div class="wrap"><h1>نشاط تفاعلي: تصميم ونمذجة التطبيقات</h1><p>الصف الثاني عشر · الوحدة الثانية: تطوير تطبيقات الهواتف الذكية</p>
+<div class="bar"><i id="fill"></i></div><div class="pts" id="pts"></div></div></header>
+<main><div class="wrap"><div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p></div></main>
+<script>
+const S=[{"title": "عجلة تحدي النقاط: دورة حياة التطبيق", "lead": "أدر العجلة وأجب عن كل سؤال لتجمع النقاط؛ الأسئلة الأصعب نقاطها أعلى!", "items": [{"q": "ما المرحلة الأولى في دورة حياة تطوير البرمجيات؟", "options": ["التصميم", "التخطيط والتحليل", "الاختبار", "الصيانة"], "answer": 1, "explain": "رائع! جمعت نقاط العجلة."}, {"q": "«سرعة استجابة التطبيق» مثال على متطلب:", "options": ["وظيفي", "غير وظيفي", "تصميمي رسومي", "اختباري"], "answer": 1, "explain": "رائع! جمعت نقاط العجلة."}, {"q": "أي مما يأتي يخص واجهة المستخدم UI؟", "options": ["انطباع المستخدم العام", "سهولة العثور على الخدمة", "شكل الأزرار وخطوط النصوص وتخطيط الشاشة", "كفاءة التطبيق"], "answer": 2, "explain": "رائع! جمعت نقاط العجلة."}, {"q": "ما فائدة النموذج الأولي قبل البرمجة؟", "options": ["نشر التطبيق في المتجر", "مشاهدة الفكرة بصريًا وتقييمها وتعديلها مبكرًا", "إلغاء مرحلة الاختبار", "تخزين البيانات سحابيًا"], "answer": 1, "explain": "رائع! جمعت نقاط العجلة."}]}, {"title": "تحدي الدرس", "lead": "أجب عن أسئلة الدرس واجمع النقاط.", "items": [{"q": "ما الترتيب الصحيح لمراحل دورة حياة تطوير البرمجيات؟", "options": ["التصميم، التخطيط والتحليل، الاختبار، التنفيذ، الصيانة", "التخطيط والتحليل، التصميم، التنفيذ، الاختبار، التقييم والصيانة", "التنفيذ، التصميم، التخطيط، الصيانة، الاختبار", "التخطيط والتحليل، التنفيذ، التصميم، الصيانة، الاختبار"], "answer": 1, "explain": "تبدأ الدورة بجمع المتطلبات وفهمها وتنتهي بالصيانة والتحسين."}, {"q": "أي مما يأتي متطلب وظيفي لتطبيق دليل الخدمات؟", "options": ["سهولة التنقل بين الشاشات", "سرعة الاستجابة", "عرض فئات الخدمات وتمكين البحث عنها", "وضوح الألوان"], "answer": 2, "explain": "المتطلبات الوظيفية هي المهام الرئيسة التي يقوم بها التطبيق."}, {"q": "ما العبارة التي تصف الفرق بين UX وUI؟", "options": ["UX التصميم الرسومي وUI انطباع المستخدم", "UI تهتم بالتصميم الرسومي، وUX بسهولة تفاعل المستخدم مع عناصر الواجهة وانطباعه", "لا فرق بينهما", "UX للأزرار فقط وUI للصور فقط"], "answer": 1, "explain": "الواجهة هي الشكل الرسومي، والتجربة هي سهولة الاستخدام والانطباع العام."}, {"q": "تطبيق معلوماته صحيحة لكنه بطيء ومزدحم وصعب الاستخدام. ما الحكم على تجربة مستخدمه؟", "options": ["ممتازة لأن المعلومات صحيحة", "سيئة رغم صحة المعلومات", "لا علاقة للسرعة بالتجربة", "ممتازة إذا كانت ألوانه جميلة"], "answer": 1, "explain": "البطء والازدحام وصعوبة الاستخدام يجعلون تجربة المستخدم سيئة ولو صحت المعلومات."}, {"q": "لماذا ننشئ نموذجًا أوليًا في Pencil Project قبل البرمجة؟", "options": ["لأنه يغني عن اختبار التطبيق", "لتحويل الفكرة إلى نموذج بصري يُقيَّم ويُعدَّل مبكرًا وتنظيم الشاشات ومسارات التنقل", "لنشر التطبيق مباشرة", "لتخزين بيانات المستخدمين"], "answer": 1, "explain": "النموذج الأولي يكشف مشكلات التصميم مبكرًا قبل كلفة البرمجة الفعلية."}]}, {"title": "راجع النقاط الأساسية", "lead": "اختر النقطة التي تنتمي إلى هذا الدرس.", "items": [{"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["التنفيذ المرحلة الثالثة: تحويل النموذج الأولي إلى تطبيق فعلي يعمل بكامل وظائفه", "MIT App Inventor بيئة مرئية باللبنات المشابهة لـScratch دون برمجة معقدة", "Designer لبناء المكونات وخصائصها، وBlocks لبرمجة سلوكها", "مراحل SDLC: التخطيط والتحليل، التصميم، التنفيذ، الاختبار، التقييم والصيانة"], "answer": 3, "explain": "مراحل SDLC: التخطيط والتحليل، التصميم، التنفيذ، الاختبار، التقييم والصيانة"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["ListPicker يعرض قائمة خدمات الفئة داخل شاشة الفئات دون شاشة منفصلة لكل قائمة", "لبنة when Click تكتشف النقر، وopen another screen تفتح شاشة أخرى باسم مطابق لاسمها في المصمّم", "المتطلبات الوظيفية مهام التطبيق، وغير الوظيفية جودة أدائه كالسرعة وسهولة الاستخدام", "الحاويات الأفقية والرأسية تنظم المكونات، وFill Parent يملأ مساحة الحاوية، وClickable يجعل الصورة زرًا"], "answer": 2, "explain": "المتطلبات الوظيفية مهام التطبيق، وغير الوظيفية جودة أدائه كالسرعة وسهولة الاستخدام"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["BeforePicking تحمّل العناصر قبل الاختيار، وAfterPicking تنفذ الإجراء بعد الاختيار", "UX انطباع المستخدم وسهولة تفاعله، وUI التصميم الرسومي من أزرار وخطوط وصور وتخطيط", "المتغير العام يُصل إليه من كل اللبنات، والمحلي من إجرائه فقط ويوفر الذاكرة", "make a list تبني قائمة بعناصرها، وخاصية Elements تخزن بيانات قائمة ListPicker"], "answer": 1, "explain": "UX انطباع المستخدم وسهولة تفاعله، وUI التصميم الرسومي من أزرار وخطوط وصور وتخطيط"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["النموذج الأولي نموذج بصري يُقيَّم ويُعدَّل مبكرًا قبل البرمجة، ويُبنى يدويًا أو بـPencil Project", "open another screen with start value ترسل الخدمة المختارة، وget start value تستردها، وif تعرض معلوماتها", "الاختبار يكشف الروابط المفقودة والتسميات الخاطئة والأزرار غير المستجيبة قبل النشر", "طريقتا الاختبار: MIT AI2 Companion على الهاتف، وEmulator على الحاسوب"], "answer": 0, "explain": "النموذج الأولي نموذج بصري يُقيَّم ويُعدَّل مبكرًا قبل البرمجة، ويُبنى يدويًا أو بـPencil Project"}, {"q": "أي مما يلي من النقاط الأساسية في هذا الدرس؟", "options": ["Companion يعرض التطبيق بمسح رمز QR، وإغلاقه يوقف التجربة ولا يثبّت التطبيق دائمًا", "التثبيت الدائم يكون بإنشاء ملف .apk وتثبيته يدويًا", "نختبر كل ميزة: الفئات واختيار الخدمة والتفاصيل والصور وزر الرجوع على كل شاشة", "شاشات دليل الخدمات: الرئيسة، الفئات، قائمة الخدمات، تفاصيل الخدمة"], "answer": 3, "explain": "شاشات دليل الخدمات: الرئيسة، الفئات، قائمة الخدمات، تفاصيل الخدمة"}]}];
+const K='taqniyati-activity12-u2-1';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+function update(){const done=Object.keys(st).length;document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+document.getElementById('pts').textContent='النقاط: '+(done*10)+' من '+(total*10)+' · أنجزت '+done+' من '+total;
+if(done===total)document.getElementById('done').style.display='block';}
+const root=document.getElementById('sections');
+S.forEach((s,si)=>{const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+s.items.forEach((it,ii)=>{const id=si+'-'+ii;const box=el('div','item');box.append(el('p',null,it.q));
+const opts=el('div','opts'),fb=el('p','fb');
+it.options.forEach((o,oi)=>{const b=el('button','opt',o);
+if(st[id]){b.disabled=true;if(oi===it.answer)b.classList.add('ok');}
+b.onclick=()=>{if(oi===it.answer){b.classList.add('ok');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+fb.className='fb good';fb.textContent='✓ '+(it.explain||'إجابة صحيحة!');st[id]=1;save();update();}
+else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='حاول مرة أخرى.';}};
+opts.append(b);});
+box.append(opts,fb);sec.append(box);});root.append(sec);});
+update();
+</script>
+<a href="https://abdallahakera17-cmd.github.io/teqniti/#/grade/12/unit/1/lesson/0" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#0e7c86;color:#fff;padding:12px 20px;border-radius:999px;font-family:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">↩ العودة إلى الدرس</a>
+</body></html>
