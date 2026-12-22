@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشاط تفاعلي: أمن الحوسبة السحابية | تقنيتي</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap">
+<style>
+:root{--ink:#10222b;--bg:#eef3f5;--card:#fff;--teal:#0b5563;--amber:#f2a541;--ok:#237a57;--bad:#b8432f;--line:#cfdbe0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.8 Tajawal,"Segoe UI",Tahoma,sans-serif}
+header{background:var(--teal);color:#fff;padding:28px 16px 20px;position:sticky;top:0;z-index:5}.wrap{max-width:760px;margin:0 auto}
+h1{margin:0 0 4px;font-size:1.5rem;font-weight:800}header p{margin:0;opacity:.85;font-size:.95rem}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .4s}
+.pts{font-weight:700;margin-top:6px;font-size:.95rem}main{padding:20px 16px 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:0 0 20px}
+h2{margin:0 0 6px;font-size:1.2rem;font-weight:800;color:var(--teal)}.lead{margin:0 0 14px;color:#41575f}
+.item{padding:14px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:0 0 8px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;cursor:pointer}
+.opt{background:#fff;border:2px solid var(--line);border-radius:8px;padding:8px 16px;min-height:44px}
+.opt:hover:not(:disabled){border-color:var(--teal)}.opt.ok{background:#e4f4ec;border-color:var(--ok);color:var(--ok);font-weight:700}
+.opt.no{background:#fbe9e5;border-color:var(--bad);color:var(--bad);text-decoration:line-through}.opt:disabled{cursor:default}
+.fb{margin:8px 0 0;font-size:.95rem;font-weight:400!important}.fb.good{color:var(--ok)}.fb.bad{color:var(--bad)}
+.done{display:none;text-align:center;font-weight:800;font-size:1.2rem;color:var(--ok)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){body{font-size:16px}.opt{flex:1 1 45%}}
+</style></head><body>
+<header><div class="wrap"><h1>نشاط تفاعلي: أمن الحوسبة السحابية</h1><p>الصف التاسع · الوحدة الثانية: الحوسبة السحابية</p>
+<div class="bar"><i id="fill"></i></div><div class="pts" id="pts"></div></div></header>
+<main><div class="wrap"><div id="sections"></div>
+<p class="done" id="done">أحسنت! أنهيت جميع تدريبات الدرس 🎉</p></div></main>
+<script>
+const S=[{"title": "صح أم خطأ: أمن السحابة", "lead": "حدد ما إذا كانت كل عبارة صحيحة أم خاطئة.", "items": [{"q": "إدارة الهوية تعني التحقق من صحة هوية المستخدم عند تسجيل دخوله إلى السحابة.", "options": ["صح", "خطأ"], "answer": 0, "explain": "صحيح، فهي أحد عناصر أمن الحوسبة السحابية."}, {"q": "هجمات حجب الخدمة تسرّع وصول المستخدم إلى الخدمة.", "options": ["صح", "خطأ"], "answer": 1, "explain": "خطأ، بل تبطئ الخدمة أو تمنع وصول المستخدم إليها."}, {"q": "فقدان البيانات قد يحدث بسبب أخطاء من مزود الخدمة.", "options": ["صح", "خطأ"], "answer": 0, "explain": "صحيح، أو بسبب الاختراق، وله تبعات مالية وقانونية."}, {"q": "حماية الخصوصية مسؤولية المستخدم وحده دون مزود الخدمة.", "options": ["صح", "خطأ"], "answer": 1, "explain": "خطأ، على مزود الخدمة توفير السياسات والإجراءات لحفظ حقوق المستخدم."}, {"q": "التطبيقات غير الآمنة قد تستغل واجهة برمجة التطبيقات لإلحاق الضرر ببيانات المستخدمين.", "options": ["صح", "خطأ"], "answer": 0, "explain": "صحيح، وهذا أحد تهديدات أمن الحوسبة السحابية."}]}, {"title": "نقاط الدرس الأساسية", "lead": "اختر العبارة الصحيحة من نقاط الدرس.", "items": [{"q": "أي عبارة مما يأتي صحيحة من نقاط هذا الدرس؟", "options": ["Required يجعل السؤال إجباريًا، وLimit to 1 response لمرة واحدة", "عناصر الأمن: إدارة الهوية وحماية البيانات والخصوصية وأمن التطبيقات", "للمؤسسات: تجارة إلكترونية ومراقبة عمليات وعمل عن بعد", "نماذج الخدمات: IaaS وPaaS وSaaS"], "answer": 1, "explain": "عناصر الأمن: إدارة الهوية وحماية البيانات والخصوصية وأمن التطبيقات"}, {"q": "أي عبارة مما يأتي صحيحة من نقاط هذا الدرس؟", "options": ["عناصرها: المستخدم، التطبيقات، البنية التحتية، مزود الخدمة", "بايثون لغة عالية المستوى مفتوحة المصدر سهلة التعلم", "New Folder لإنشاء مجلد وFile upload لتحميل ملف", "إدارة الهوية: التحقق من هوية المستخدم عند تسجيل الدخول"], "answer": 3, "explain": "إدارة الهوية: التحقق من هوية المستخدم عند تسجيل الدخول"}, {"q": "أي عبارة مما يأتي صحيحة من نقاط هذا الدرس؟", "options": ["فقدان البيانات قد يحدث بالاختراق أو أخطاء مزود الخدمة", "النماذج الإلكترونية تجمع البيانات وتحفظها وتنظمها في جدول تلقائيًا", "Required يجعل السؤال إجباريًا، وLimit to 1 response لمرة واحدة", "عناصرها: المستخدم، التطبيقات، البنية التحتية، مزود الخدمة"], "answer": 0, "explain": "فقدان البيانات قد يحدث بالاختراق أو أخطاء مزود الخدمة"}, {"q": "أي عبارة مما يأتي صحيحة من نقاط هذا الدرس؟", "options": ["هجمات حجب الخدمة تبطئ الخدمة أو تمنع الوصول إليها", "للأفراد: بريد إلكتروني وتواصل اجتماعي وتخزين سحابي", "أنواع المصفوفات: List وTuple وSet وDictionary", "للمبرمجين: منصات تطوير وبيئات اختبار وخوادم سريعة"], "answer": 0, "explain": "هجمات حجب الخدمة تبطئ الخدمة أو تمنع الوصول إليها"}, {"q": "أي عبارة مما يأتي صحيحة من نقاط هذا الدرس؟", "options": ["أخطار الموظفين والتطبيقات غير الآمنة تهديدان للخصوصية والبيانات", "العوامل الحسابية: * / + - % وباقي القسمة %", "عوامل المقارنة تعطي True أو False", "المتغير له اسم وقيمة ونوع، واسمه لا يبدأ برقم وحساس لحالة الأحرف"], "answer": 0, "explain": "أخطار الموظفين والتطبيقات غير الآمنة تهديدان للخصوصية والبيانات"}]}, {"title": "تحدي الدرس", "lead": "أجب عن أسئلة تقويم الدرس واجمع النقاط.", "items": [{"q": "أي عنصر أمني يعني تقييد الوصول إلى البيانات لغير المصرح لهم؟", "options": ["إدارة الهوية", "حماية البيانات", "أمن التطبيقات", "حماية الخصوصية"], "answer": 1, "explain": "حماية البيانات تقيد الوصول لغير المصرح لهم."}, {"q": "ما هجمات حجب الخدمة؟", "options": ["نسخ احتياطي للبيانات", "هجمات بأجهزة مصابة ببرامج ضارة تبطئ الخدمة أو تمنع الوصول إليها", "تحديث التطبيقات", "مشاركة الملفات"], "answer": 1, "explain": "تهدف للتحكم بالسحابة وإبطاء الخدمة أو منعها."}, {"q": "استغلال موظف لصلاحياته الداخلية لتسريب بيانات المستخدمين يسمى:", "options": ["فقدان البيانات", "أخطار موظفي الخدمة Malicious Insiders", "حجب الخدمة", "إدارة الهوية"], "answer": 1, "explain": "هذا هو تهديد أخطار موظفي الخدمة."}, {"q": "أي مما يأتي من عناصر أمن الحوسبة السحابية؟", "options": ["سرعة المعالجة", "خفض التكلفة", "أمن التطبيقات", "سهولة الوصول"], "answer": 2, "explain": "أمن التطبيقات أحد عناصر الأمن الأربعة."}, {"q": "شركة فقدت بيانات عملائها بسبب اختراق، فما التهديد الذي تعرضت له وما أثره المحتمل؟", "options": ["حجب خدمة يسرع العمل", "فقدان بيانات له تبعات مالية وقانونية", "إدارة هوية ناجحة", "تحديث مستمر مجاني"], "answer": 1, "explain": "فقدان البيانات بالاختراق يسبب تبعات مالية وقانونية."}]}];
+const K='taqniyati-activity9-u2-5';let st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const total=S.reduce((n,s)=>n+s.items.length,0);
+function update(){const done=Object.keys(st).length;document.getElementById('fill').style.width=(total?done/total*100:0)+'%';
+document.getElementById('pts').textContent='النقاط: '+(done*10)+' من '+(total*10)+' · أنجزت '+done+' من '+total;
+if(done===total)document.getElementById('done').style.display='block';}
+const root=document.getElementById('sections');
+S.forEach((s,si)=>{const sec=el('section');sec.append(el('h2',null,s.title),el('p','lead',s.lead));
+s.items.forEach((it,ii)=>{const id=si+'-'+ii;const box=el('div','item');box.append(el('p',null,it.q));
+const opts=el('div','opts'),fb=el('p','fb');
+it.options.forEach((o,oi)=>{const b=el('button','opt',o);
+if(st[id]){b.disabled=true;if(oi===it.answer)b.classList.add('ok');}
+b.onclick=()=>{if(oi===it.answer){b.classList.add('ok');opts.querySelectorAll('button').forEach(x=>x.disabled=true);
+fb.className='fb good';fb.textContent='✓ '+(it.explain||'إجابة صحيحة!');st[id]=1;save();update();}
+else{b.classList.add('no');b.disabled=true;fb.className='fb bad';fb.textContent='حاول مرة أخرى.';}};
+opts.append(b);});
+box.append(opts,fb);sec.append(box);});root.append(sec);});
+update();
+</script>
+<a href="https://abdallahakera17-cmd.github.io/teqniti/#/grade/9/unit/1/lesson/4" style="position:fixed;bottom:16px;right:16px;z-index:99999;background:#0e7c86;color:#fff;padding:12px 20px;border-radius:999px;font-family:inherit;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)">↩ العودة إلى الدرس</a>
+</body></html>
