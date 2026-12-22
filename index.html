@@ -481,6 +481,103 @@ footer b{color:var(--ink)}
 .ch-finish{position:absolute;left:0;bottom:0;font-size:1.3rem}
 .ch-clue{background:var(--surface2);border:1px dashed var(--brand2);border-radius:14px;padding:14px 16px;margin:0 0 16px;line-height:1.9}
 @media(max-width:560px){.ch-panel{padding:18px 15px}.ch-bank{gap:8px}.ch-cell{font-size:1rem;padding:16px 2px}.ch-mem{grid-template-columns:repeat(3,1fr)}.ch-memcard{min-height:92px;font-size:.86rem;padding:8px}}
+/* ===== أنشطة تعلم بالممارسة ===== */
+.act-home{margin:26px 0}
+.act-home>h2{margin:0 0 6px;font-size:clamp(1.3rem,4vw,1.7rem)}
+.act-home>p{margin:0 0 16px;color:var(--muted)}
+.act-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.act-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px;transition:.18s;color:var(--ink)}
+.act-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--brand2)}
+.act-card .act-ic{font-size:2.4rem;line-height:1}
+.act-card h3{margin:0;font-size:1.22rem}
+.act-card p{margin:0;color:var(--muted);flex:1}
+.act-hero{background:linear-gradient(135deg,#0b4f6c,#0e7c86 55%,#37c978);color:#fff;border-radius:24px;padding:28px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+.act-hero h1{margin:0 0 8px;font-size:clamp(1.6rem,5vw,2.3rem)}
+.act-hero p{margin:0;opacity:.95;max-width:42em}
+.act-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow-sm);margin-bottom:80px}
+.act-panel h2{margin:0 0 6px;font-size:1.5rem}
+.act-sub{color:var(--muted);margin:0 0 18px}
+.act-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.act-bar span{background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font-weight:800}
+.act-task{background:color-mix(in srgb,var(--accent) 12%,var(--surface));border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:16px;padding:15px 18px;margin:0 0 18px;line-height:1.9;font-weight:700}
+.act-feed{margin:16px 0 0;padding:13px 16px;border-radius:14px;line-height:1.85;display:none}
+.act-feed.show{display:block}
+.act-feed.ok{background:var(--good-bg)}
+.act-feed.no{background:var(--bad-bg)}
+.act-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.act-input{font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);min-height:48px;width:100%}
+.act-input:focus{outline:2px solid var(--brand2);outline-offset:1px}
+/* المختبر الافتراضي */
+.lab-desktop{background:linear-gradient(160deg,#0b4f6c,#0e7c86 60%,#37c978);border-radius:20px;padding:18px;color:#fff;box-shadow:var(--shadow-sm)}
+.lab-screen{background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px;padding:16px;min-height:300px}
+.lab-path{font-weight:800;color:var(--brand);margin:0 0 12px;word-break:break-word}
+.lab-tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.lab-tools button{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:42px}
+.lab-tools button:hover:not(:disabled){border-color:var(--brand2)}
+.lab-tools button:disabled{opacity:.45;cursor:not-allowed}
+.lab-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.lab-file{font:inherit;background:var(--surface2);border:2px solid var(--line);border-radius:16px;padding:16px 8px;text-align:center;color:var(--ink);min-height:104px;word-break:break-word}
+.lab-file .fi{font-size:2.1rem;display:block;line-height:1.2}
+.lab-file.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.lab-empty{color:var(--muted);text-align:center;padding:26px 0}
+.lab-taskbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.lab-taskbar span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 13px;font-weight:700;font-size:.9rem}
+.lab-editor{margin-top:14px;background:var(--surface2);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+.lab-editor h3{margin:0 0 10px}
+.lab-editor textarea{width:100%;min-height:90px;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#12283c;resize:vertical}
+/* السحب والإفلات */
+.drag-items{display:flex;flex-wrap:wrap;gap:10px;background:var(--surface2);border:1.5px dashed var(--line);border-radius:16px;padding:14px;margin:0 0 16px;min-height:70px;align-items:center}
+.drag-item{font:inherit;font-weight:800;background:var(--surface);border:1.5px solid var(--brand2);color:var(--ink);border-radius:999px;padding:10px 18px;min-height:46px;cursor:grab;touch-action:manipulation}
+.drag-item.sel{background:var(--brand2);color:#fff;box-shadow:var(--shadow-sm)}
+.drag-item.done{opacity:.35;cursor:default}
+.drag-targets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.drag-target{font:inherit;text-align:right;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);min-height:104px;line-height:1.8}
+.drag-target.armed{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.drag-target.filled{border-color:var(--good);background:var(--good-bg)}
+.drag-target b{display:block;color:var(--brand)}
+@media(prefers-color-scheme:dark){.drag-target b{color:var(--brand2)}}
+.drag-target .placed{display:inline-block;margin-top:8px;background:var(--surface);border:1px solid var(--good);color:var(--good);border-radius:999px;padding:2px 12px;font-weight:800}
+/* اكتشاف الخطأ */
+.debug-code{background:#0d2133;color:#e8f1f8;border-radius:18px;padding:14px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;overflow-x:auto}
+.debug-line{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;color:inherit;padding:9px 12px;border-radius:10px;white-space:pre;cursor:pointer;min-height:42px}
+.debug-line:hover{background:rgba(255,255,255,.1)}
+.debug-line.sel{background:#f2a541;color:#3d2403;font-weight:800}
+.debug-line.right{background:#178a50;color:#fff}
+.debug-line.wrong{background:#c0392b;color:#fff}
+.debug-opts{display:grid;gap:10px;margin-top:16px}
+.debug-opt{text-align:right;font:inherit;font-weight:600;background:var(--surface2);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink);min-height:50px;width:100%}
+.debug-opt.right{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.debug-opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+/* غرفة الهروب */
+.esc-rooms{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 20px}
+.esc-room{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:1.45rem;background:var(--surface2);border:2px dashed var(--line)}
+.esc-room.done{background:var(--good-bg);border:2px solid var(--good)}
+.esc-room.now{background:color-mix(in srgb,var(--accent) 30%,var(--surface));border:2px solid var(--accent);transform:scale(1.12)}
+.esc-path{flex:1;min-width:14px;border-top:3px dotted var(--line)}
+.esc-puzzle{background:var(--surface2);border:1.5px solid var(--line);border-radius:18px;padding:20px;line-height:2}
+.esc-code{font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;font-weight:900;letter-spacing:2px;text-align:center;background:var(--surface);border:1.5px dashed var(--brand2);border-radius:14px;padding:14px;margin:12px 0;direction:ltr}
+.esc-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.esc-row .act-input{flex:1;min-width:180px;width:auto}
+/* استكشف الحاسوب */
+.pc-scene{perspective:1100px;display:grid;place-items:center;padding:34px 0 44px;overflow:hidden;background:radial-gradient(420px 240px at 50% 20%,color-mix(in srgb,var(--brand2) 16%,transparent),transparent 70%);border-radius:20px;border:1px solid var(--line)}
+.pc-box{position:relative;width:min(320px,76vw);height:300px;transform-style:preserve-3d;cursor:grab;touch-action:none}
+.pc-box:active{cursor:grabbing}
+.pc-face{position:absolute;inset:0;border-radius:18px;border:2px solid #0b4f6c;backface-visibility:hidden}
+.pc-front{background:linear-gradient(150deg,#173d57,#0e7c86);transform:translateZ(70px);padding:16px;color:#fff}
+.pc-back{background:linear-gradient(150deg,#0b4f6c,#12283c);transform:rotateY(180deg) translateZ(70px)}
+.pc-side{background:linear-gradient(180deg,#2456a6,#0b4f6c);width:140px;left:50%;margin-left:-70px;transform:rotateY(90deg) translateZ(160px)}
+.pc-side2{background:linear-gradient(180deg,#0e7c86,#0b4f6c);width:140px;left:50%;margin-left:-70px;transform:rotateY(-90deg) translateZ(160px)}
+.pc-top{background:linear-gradient(90deg,#37c978,#0e7c86);height:140px;top:50%;margin-top:-70px;transform:rotateX(90deg) translateZ(150px)}
+.pc-board{position:relative;height:100%;background:linear-gradient(145deg,#14532d,#178a50);border:2px solid #bbf7d0;border-radius:14px;padding:14px}
+.pc-board::before{content:"";position:absolute;inset:10px;background:repeating-linear-gradient(0deg,transparent 0 22px,rgba(255,255,255,.14) 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.14) 22px 23px);border-radius:10px}
+.pc-hot{position:absolute;z-index:2;border:2px solid #fff;color:#fff;font:inherit;font-weight:900;border-radius:14px;padding:10px 12px;min-height:48px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+.pc-hot.found{outline:3px solid #f2a541}
+.pc-info{margin-top:18px;background:var(--surface2);border:1.5px solid var(--line);border-radius:18px;padding:20px;line-height:1.95}
+.pc-info h3{margin:0 0 6px}
+.pc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pc-chips button{font:inherit;font-weight:800;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px}
+.pc-chips button.found{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+@media(max-width:560px){.act-panel{padding:18px 15px}.lab-files{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.pc-box{height:270px}}
 </style>
 </head>
 <body>
@@ -714,6 +811,13 @@ function viewHome(){
     +'<div style="background:rgba(255,255,255,.12);border-radius:14px;padding:16px"><h3 style="margin:0 0 10px">آيفون (Safari)</h3><ol style="margin:0;padding-right:20px;line-height:2"><li>افتح رابط المنصة في متصفح Safari.</li><li>اضغط زر المشاركة أسفل المتصفح.</li><li>اختر «إضافة إلى الشاشة الرئيسية».</li><li>اضغط «إضافة»، فيظهر رمز «تقنيتي» على الشاشة.</li></ol></div>'
     +'</div></section>'
     +'<a class="ch-home-card" href="#/challenges"><h2>🏙️ مدينة التحديات التقنية</h2><p>ست ألعاب تعليمية بأسئلة من دروس المنصة: عجلة حظ، بنك تحديات، بحث عن كنز، ذاكرة، سباق عباقرة، ومحقق تقني. العب واجمع النقاط!</p><div class="ch-tags"><span>🎡 عجلة الحظ</span><span>🏦 بنك التحديات</span><span>🗺️ الكنز الرقمي</span><span>🧠 الذاكرة</span><span>🏎️ سباق العباقرة</span><span>🕵️ المحقق التقني</span></div></a>'
+    +'<section class="act-home"><h2>🛠️ أنشطة التعلم بالممارسة</h2><p>تعلّم بيدك داخل المنصة: مختبر افتراضي، سحب وإفلات، اكتشاف أخطاء، غرفة هروب رقمية، واستكشاف جهاز الحاسوب.</p><div class="act-grid">'
+    +'<a class="act-card" href="#/lab"><span class="act-ic">💻</span><h3>مختبر الحاسوب الافتراضي</h3><p>مجلدات وملفات ونظام تشغيل وتطبيقات مكتبية بمهام متسلسلة.</p></a>'
+    +'<a class="act-card" href="#/drag"><span class="act-ic">🧩</span><h3>تعلم بالسحب والإفلات</h3><p>رتّب المكونات ووصّل أجهزة الشبكة ورتّب خطوات مهمة تقنية.</p></a>'
+    +'<a class="act-card" href="#/debug"><span class="act-ic">🐞</span><h3>تحدي اكتشاف الخطأ</h3><p>اكتشف السطر الخاطئ في البرنامج واختر إصلاحه الصحيح.</p></a>'
+    +'<a class="act-card" href="#/escape"><span class="act-ic">🔐</span><h3>غرفة الهروب الرقمية</h3><p>حل ألغاز الشفرات وكلمات المرور والشبكات لتهرب من الغرف.</p></a>'
+    +'<a class="act-card" href="#/explore"><span class="act-ic">🖥️</span><h3>استكشف جهاز الحاسوب</h3><p>دوّر الجهاز وانقر مكوناته لتتعرف على وظيفة كل منها.</p></a>'
+    +'</div></section>'
 +'<h2 class="section-title" id="grades">اختر صفّك</h2>'
     +'<p class="section-sub">كل صف في تبويب خاص به، وداخله وحداته ودروسه ومشاريعه وأسئلته الشاملة.</p>'
     +'<div class="grades">'+cards+'</div>'
@@ -2495,12 +2599,482 @@ function viewChallenges(gameId){
 window.__challengesTest={pool:chPool,pick:chPick,bank:chBankBoard,memory:chMemoryPairs,cases:CH_CASES,games:CH_GAMES,wheel:CH_WHEEL};
 
 
+
+/* ===== أنشطة تعلم بالممارسة ===== */
+const ACT_BEST_KEY="taqniyti-activities-best-v1";
+const ACTIVITIES=[
+ {id:"lab",route:"#/lab",icon:"💻",title:"مختبر الحاسوب الافتراضي",desc:"جهاز حاسوب افتراضي تتدرب فيه على المجلدات والملفات ونظام التشغيل والتطبيقات المكتبية بمهام متسلسلة."},
+ {id:"drag",route:"#/drag",icon:"🧩",title:"تعلم بالسحب والإفلات",desc:"رتّب مكونات الحاسوب، وصّل أجهزة الشبكة، ورتّب خطوات مهمة تقنية بتصحيح فوري."},
+ {id:"debug",route:"#/debug",icon:"🐞",title:"تحدي اكتشاف الخطأ",desc:"برامج وخطوات فيها أخطاء خفية، اكتشف السطر الخاطئ واختر إصلاحه الصحيح."},
+ {id:"escape",route:"#/escape",icon:"🔐",title:"غرفة الهروب الرقمية",desc:"أربع غرف مقفلة بألغاز تقنية: فك شفرة، واكتشف كلمة المرور، وحل مشكلة شبكية للهروب."},
+ {id:"explore",route:"#/explore",icon:"🖥️",title:"استكشف جهاز الحاسوب",desc:"دوّر جهاز الحاسوب بالسحب وانقر مكوناته لتتعرف على وظيفة المعالج والذاكرة واللوحة الأم والتخزين."}
+];
+function actBest(){ try{ return JSON.parse(localStorage.getItem(ACT_BEST_KEY)||"{}"); }catch(e){ return {}; } }
+function actSaveBest(id,score){
+  const b=actBest(); if(score>(b[id]||0)){ b[id]=score; try{ localStorage.setItem(ACT_BEST_KEY,JSON.stringify(b)); }catch(e){} return true; } return false;
+}
+function actShell(act,inner){
+  return '<a class="btn" href="#/activities">↩ العودة إلى أنشطة الممارسة</a><a class="btn" href="#/" style="margin-inline-start:8px">↩ الرئيسية</a>'
+    +'<div style="height:16px"></div><section class="act-panel"><h2>'+act.icon+' '+act.title+'</h2>'
+    +'<p class="act-sub">'+act.desc+'</p><div id="actStage">'+inner+'</div></section>';
+}
+function actFinish(stage,act,score,maxScore,msg){
+  const isBest=actSaveBest(act.id,score), best=actBest()[act.id]||score;
+  stage.innerHTML='<div style="text-align:center;padding:14px 0"><div style="font-size:3rem">🏆</div>'
+    +'<h3 style="font-size:1.45rem;margin:6px 0">أحسنت يا بطل!</h3><p>'+esc(msg)+'</p>'
+    +'<p style="font-size:1.25rem"><b>نتيجتك: '+score.toLocaleString("en-US")+(maxScore?' من '+maxScore.toLocaleString("en-US"):"")+' نقطة</b></p>'
+    +'<p>'+(isBest?"🌟 نتيجة جديدة هي الأفضل لك!":"أفضل نتيجة لك: "+best.toLocaleString("en-US")+" نقطة")+'</p>'
+    +'<div class="act-actions" style="justify-content:center"><button type="button" class="btn accent" id="actAgain">العب من جديد</button>'
+    +'<a class="btn primary" href="#/activities">أنشطة أخرى</a><a class="btn" href="#/">↩ الرئيسية</a></div></div>';
+  if(score>0 && typeof confetti==="function") confetti();
+  document.getElementById("actAgain").addEventListener("click",function(){ viewActivity(act.id); });
+}
+function viewActivities(){
+  renderTabs(0); setChrome(false);
+  const best=actBest();
+  app.innerHTML='<section class="act-hero"><h1>🛠️ أنشطة التعلم بالممارسة</h1>'
+    +'<p>خمسة أنشطة عملية تتعلم فيها بيدك: مختبر افتراضي، سحب وإفلات، اكتشاف أخطاء، غرفة هروب، واستكشاف جهاز الحاسوب. اجمع النقاط وحطّم أفضل نتيجة لك.</p></section>'
+    +'<div class="act-grid" style="padding-bottom:20px">'+ACTIVITIES.map(function(a){
+        return '<a class="act-card" href="'+a.route+'"><span class="act-ic">'+a.icon+'</span><h3>'+a.title+'</h3><p>'+a.desc+'</p>'
+          +(best[a.id]?'<span class="ch-best">🏅 أفضل نتيجة: '+best[a.id].toLocaleString("en-US")+' نقطة</span>':'<span class="ch-best">لم تلعبه بعد</span>')+'</a>';
+      }).join("")+'</div>'
+    +'<a class="btn" href="#/">↩ العودة إلى الرئيسية</a><div style="height:70px"></div>';
+}
+function viewActivity(id){
+  const act=ACTIVITIES.filter(function(a){return a.id===id;})[0];
+  if(!act){ viewActivities(); return; }
+  renderTabs(0); setChrome(false);
+  app.innerHTML=actShell(act,"");
+  const stage=document.getElementById("actStage");
+  ({lab:actLab,drag:actDrag,debug:actDebug,escape:actEscape,explore:actExplore})[id](stage,act);
+}
+
+/* --- 1) مختبر الحاسوب الافتراضي --- */
+const LAB_TASKS=[
+ {text:"المهمة 1: أنشئ مجلدًا جديدًا اسمه «مشاريعي» في الشاشة الرئيسية.",hint:"اضغط «مجلد جديد» واكتب الاسم ثم أنشئ."},
+ {text:"المهمة 2: افتح مجلد «مشاريعي» وأنشئ داخله ملفًا اسمه «ملاحظات.txt».",hint:"انقر المجلد مرتين أو حدّده واضغط «فتح»، ثم «ملف جديد»."},
+ {text:"المهمة 3: انسخ ملف «ملاحظات.txt» والصقه في الشاشة الرئيسية.",hint:"حدّد الملف واضغط «نسخ»، ثم ارجع للرئيسية واضغط «لصق»."},
+ {text:"المهمة 4: أعد تسمية النسخة الموجودة في الرئيسية إلى «نسخة-احتياطية.txt».",hint:"حدّد النسخة في الرئيسية واضغط «إعادة تسمية»."},
+ {text:"المهمة 5: افتح ملف «ملاحظات.txt» الأصلي داخل «مشاريعي» في محرر النصوص، واكتب فيه كلمة «تقنيتي» ثم احفظ.",hint:"ادخل المجلد، حدّد الملف، واضغط «فتح في المحرر»."},
+ {text:"المهمة 6: احذف الملف المؤقت «ملف-مؤقت.tmp» من الشاشة الرئيسية لتنظيف الجهاز.",hint:"ارجع للرئيسية، حدّد الملف المؤقت، واضغط «حذف»."}
+];
+function actLab(stage,act){
+  let items=[
+    {name:"صور",type:"folder",folder:"root"},
+    {name:"واجب.docx",type:"file",folder:"root",content:""},
+    {name:"ملف-مؤقت.tmp",type:"file",folder:"root",content:""},
+    {name:"عرضي.pptx",type:"file",folder:"root",content:""}
+  ];
+  let cwd="root", selected=null, clipboard=null, task=0, score=0, mistakes=0;
+  let editorFor=null, msg="", msgOk=true;
+  function find(name,folder){ return items.filter(function(i){return i.name===name&&i.folder===folder;})[0]; }
+  function taskDone(){
+    if(task===0) return !!find("مشاريعي","root");
+    if(task===1) return !!find("ملاحظات.txt","مشاريعي");
+    if(task===2) return !!find("ملاحظات.txt","root");
+    if(task===3) return !!find("نسخة-احتياطية.txt","root");
+    if(task===4){ const f=find("ملاحظات.txt","مشاريعي"); return !!(f&&(f.content||"").indexOf("تقنيتي")>=0); }
+    if(task===5) return !find("ملف-مؤقت.tmp","root");
+    return false;
+  }
+  function afterAction(okText){
+    if(taskDone()){
+      const pts=Math.max(40,100-mistakes*10); score+=pts; mistakes=0; task++;
+      if(task>=LAB_TASKS.length){ actFinish(stage,act,score,600,"أنجزت مهام المختبر الست: أنشأت مجلدًا وملفًا، ونسخت وأعدت التسمية، وحرّرت مستندًا، ونظّفت الجهاز. 💻"); return; }
+      msg="✅ "+okText+" ربحت "+pts+" نقطة. انتقل للمهمة التالية!"; msgOk=true;
+    } else { msg=okText; msgOk=true; }
+    draw();
+  }
+  function fail(text){ mistakes++; msg="❌ "+text; msgOk=false; draw(); }
+  function iconFor(i){ if(i.type==="folder") return "📁"; if(/\.pptx$/.test(i.name)) return "📊"; if(/\.docx$/.test(i.name)) return "📝"; if(/\.tmp$/.test(i.name)) return "🗑️"; return "📄"; }
+  function draw(){
+    const here=items.filter(function(i){return i.folder===cwd;});
+    const sel=selected?find(selected,cwd):null;
+    stage.innerHTML='<div class="act-bar"><span>⭐ النقاط: '+score.toLocaleString("en-US")+'</span><span>🛠️ مهمة '+(task+1).toLocaleString("en-US")+' من '+LAB_TASKS.length.toLocaleString("en-US")+'</span></div>'
+      +'<div class="act-task">'+esc(LAB_TASKS[task].text)+'<br><small>💡 '+esc(LAB_TASKS[task].hint)+'</small></div>'
+      +'<div class="lab-desktop"><div class="lab-screen">'
+      +'<p class="lab-path">🖥️ '+(cwd==="root"?"الشاشة الرئيسية":"الشاشة الرئيسية ‹ مشاريعي")+(clipboard?' &nbsp;·&nbsp; 📋 في الحافظة: '+esc(clipboard.name):"")+'</p>'
+      +'<div class="lab-tools">'
+      +(cwd!=="root"?'<button type="button" data-a="up">⬆️ رجوع للرئيسية</button>':"")
+      +'<button type="button" data-a="newfolder">📁 مجلد جديد</button>'
+      +'<button type="button" data-a="newfile">📄 ملف جديد</button>'
+      +'<button type="button" data-a="open"'+(!sel||sel.type!=="folder"?" disabled":"")+'>📂 فتح</button>'
+      +'<button type="button" data-a="copy"'+(!sel||sel.type!=="file"?" disabled":"")+'>📋 نسخ</button>'
+      +'<button type="button" data-a="paste"'+(!clipboard?" disabled":"")+'>📌 لصق</button>'
+      +'<button type="button" data-a="rename"'+(!sel?" disabled":"")+'>✏️ إعادة تسمية</button>'
+      +'<button type="button" data-a="edit"'+(!sel||sel.type!=="file"?" disabled":"")+'>📝 فتح في المحرر</button>'
+      +'<button type="button" data-a="delete"'+(!sel?" disabled":"")+'>🗑️ حذف</button>'
+      +'</div><div id="labForm"></div>'
+      +(here.length?'<div class="lab-files">'+here.map(function(i){
+          return '<button type="button" class="lab-file'+(selected===i.name?" sel":"")+'" data-name="'+esc(i.name)+'"><span class="fi">'+iconFor(i)+'</span>'+esc(i.name)+'</button>';
+        }).join("")+'</div>':'<p class="lab-empty">هذا المجلد فارغ. أنشئ ملفًا جديدًا من الأعلى.</p>')
+      +(editorFor?'<div class="lab-editor"><h3>📝 محرر النصوص — '+esc(editorFor.name)+'</h3>'
+        +'<textarea id="labText" aria-label="نص الملف">'+esc(editorFor.content||"")+'</textarea>'
+        +'<div class="act-actions"><button type="button" class="btn primary" id="labSave">💾 حفظ</button>'
+        +'<button type="button" class="btn" id="labClose">إغلاق المحرر</button></div></div>':"")
+      +'</div><div class="lab-taskbar"><span>🪟 نظام التشغيل</span><span>📝 محرر النصوص</span><span>📊 العروض التقديمية</span><span>🧮 الجداول</span><span>🕐 الآن</span></div></div>'
+      +(msg?'<div class="act-feed show '+(msgOk?"ok":"no")+'">'+esc(msg)+'</div>':"");
+    stage.querySelectorAll(".lab-file").forEach(function(btn){
+      btn.addEventListener("click",function(){ selected=btn.getAttribute("data-name"); msg=""; draw(); });
+      btn.addEventListener("dblclick",function(){
+        const i=find(btn.getAttribute("data-name"),cwd);
+        if(i&&i.type==="folder"){ cwd=i.name; selected=null; editorFor=null; msg="فتحت مجلد «"+i.name+"»."; msgOk=true; draw(); }
+      });
+    });
+    function askName(label,def,cb){
+      const form=document.getElementById("labForm");
+      form.innerHTML='<div class="esc-row" style="margin:0 0 14px"><input class="act-input" id="labName" value="'+esc(def)+'" aria-label="'+esc(label)+'">'
+        +'<button type="button" class="btn primary" id="labOk">'+esc(label)+'</button></div>';
+      const input=document.getElementById("labName"); input.focus(); input.select();
+      document.getElementById("labOk").addEventListener("click",function(){ cb(input.value.trim()); });
+      input.addEventListener("keydown",function(e){ if(e.key==="Enter") cb(input.value.trim()); });
+    }
+    stage.querySelectorAll("[data-a]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        const a=btn.getAttribute("data-a");
+        if(a==="up"){ cwd="root"; selected=null; editorFor=null; msg="رجعت إلى الشاشة الرئيسية."; msgOk=true; draw(); }
+        else if(a==="newfolder") askName("إنشاء المجلد","مشاريعي",function(name){
+          if(!name) return fail("اكتب اسم المجلد أولًا.");
+          if(find(name,cwd)) return fail("يوجد عنصر بهذا الاسم هنا بالفعل.");
+          items.push({name:name,type:"folder",folder:cwd}); selected=name;
+          afterAction("أنشأت مجلد «"+name+"».");
+        });
+        else if(a==="newfile") askName("إنشاء الملف","ملاحظات.txt",function(name){
+          if(!name) return fail("اكتب اسم الملف أولًا.");
+          if(find(name,cwd)) return fail("يوجد ملف بهذا الاسم هنا بالفعل.");
+          items.push({name:name,type:"file",folder:cwd,content:""}); selected=name;
+          afterAction("أنشأت ملف «"+name+"».");
+        });
+        else if(a==="open"&&sel){ cwd=sel.name; selected=null; editorFor=null; msg="فتحت مجلد «"+cwd+"»."; msgOk=true; draw(); }
+        else if(a==="copy"&&sel){ clipboard={name:sel.name,content:sel.content||""}; msg="نسخت «"+sel.name+"» إلى الحافظة. اذهب للمكان المطلوب واضغط «لصق»."; msgOk=true; draw(); }
+        else if(a==="paste"&&clipboard){
+          if(find(clipboard.name,cwd)) return fail("يوجد ملف بالاسم نفسه هنا؛ احذفه أو الصق في مكان آخر.");
+          items.push({name:clipboard.name,type:"file",folder:cwd,content:clipboard.content}); selected=clipboard.name;
+          afterAction("لصقت «"+clipboard.name+"» هنا.");
+        }
+        else if(a==="rename"&&sel) askName("إعادة التسمية",sel.name,function(name){
+          if(!name) return fail("اكتب الاسم الجديد أولًا.");
+          if(name!==sel.name&&find(name,cwd)) return fail("يوجد عنصر بالاسم الجديد هنا بالفعل.");
+          const old=sel.name; sel.name=name; selected=name;
+          if(editorFor===sel) editorFor=sel;
+          afterAction("غيّرت اسم «"+old+"» إلى «"+name+"».");
+        });
+        else if(a==="edit"&&sel){ editorFor=sel; msg="فتحت «"+sel.name+"» في محرر النصوص. اكتب ثم احفظ."; msgOk=true; draw(); }
+        else if(a==="delete"&&sel){
+          const gone=sel.name;
+          items=items.filter(function(i){return i!==sel;});
+          if(editorFor===sel) editorFor=null;
+          selected=null;
+          afterAction("حذفت «"+gone+"».");
+        }
+      });
+    });
+    const save=document.getElementById("labSave");
+    if(save) save.addEventListener("click",function(){
+      editorFor.content=document.getElementById("labText").value;
+      afterAction("حفظت محتوى «"+editorFor.name+"».");
+    });
+    const close=document.getElementById("labClose");
+    if(close) close.addEventListener("click",function(){ editorFor=null; msg=""; draw(); });
+  }
+  draw();
+}
+
+/* --- 2) تعلم بالسحب والإفلات --- */
+const DRAG_ROUNDS=[
+ {title:"الجولة 1: مكونات الحاسوب",inst:"اسحب كل مكوّن إلى وظيفته الصحيحة، أو انقر المكوّن ثم انقر الوظيفة.",
+  pairs:[["المعالج CPU","ينفذ التعليمات ويعالج البيانات"],["الذاكرة RAM","تخزن البيانات مؤقتًا أثناء التشغيل"],["القرص الصلب","يحفظ الملفات والبرامج بصورة دائمة"],["الشاشة","تعرض الصور والنصوص للمستخدم"]]},
+ {title:"الجولة 2: توصيل أجهزة الشبكة",inst:"وصّل كل جهاز شبكي بالمهمة التي يقوم بها في الشبكة.",
+  pairs:[["المودم","يربط الشبكة المنزلية بمزود الإنترنت"],["الموجه Router","يوزع الاتصال ويوجه البيانات بين الأجهزة"],["المبدل Switch","يوصل أجهزة الشبكة المحلية ببعضها"],["نقطة الوصول","تبث الاتصال اللاسلكي Wi-Fi للأجهزة"]]},
+ {title:"الجولة 3: ترتيب خطوات مهمة",inst:"ضع خطوات إنشاء عرض تقديمي في ترتيبها الصحيح من الأولى إلى الرابعة.",
+  pairs:[["1","اختيار موضوع العرض وتحديد هدفه"],["2","إنشاء الشرائح وكتابة المحتوى"],["3","إضافة الصور والتأثيرات الانتقالية"],["4","مراجعة العرض ثم تقديمه أمام الجمهور"]],ordered:true}
+];
+function actDrag(stage,act){
+  let round=0, score=0;
+  function drawRound(){
+    const r=DRAG_ROUNDS[round];
+    let placed={}, selected=null, mistakes=0, msg="", msgOk=true;
+    const items=shuffle(r.pairs.map(function(p,i){return {id:i,label:r.ordered?p[1]:p[0]};}));
+    const targets=r.pairs.map(function(p,i){return {id:i,label:r.ordered?("الخطوة "+p[0]):p[1]};});
+    function draw(){
+      const left=items.filter(function(i){return placed[i.id]==null;});
+      stage.innerHTML='<div class="act-bar"><span>⭐ النقاط: '+score.toLocaleString("en-US")+'</span><span>🧩 جولة '+(round+1).toLocaleString("en-US")+' من '+DRAG_ROUNDS.length.toLocaleString("en-US")+'</span></div>'
+        +'<div class="act-task"><b>'+esc(r.title)+'</b><br>'+esc(r.inst)+'</div>'
+        +'<div class="drag-items">'+(left.length?left.map(function(i){
+            return '<button type="button" class="drag-item'+(selected===i.id?" sel":"")+'" draggable="true" data-item="'+i.id+'">'+esc(i.label)+'</button>';
+          }).join(""):'<span style="color:var(--muted);font-weight:700">وضعت كل العناصر في أماكنها ✅</span>')+'</div>'
+        +'<div class="drag-targets">'+targets.map(function(t){
+            const done=placed[t.id]!=null;
+            return '<button type="button" class="drag-target'+(done?" filled":(selected!=null?" armed":""))+'" data-target="'+t.id+'"'+(done?" disabled":"")+'>'
+              +'<b>'+esc(t.label)+'</b>'+(done?'<span class="placed">✅ '+esc(items.filter(function(i){return i.id===t.id;})[0].label)+'</span>':'<span style="color:var(--muted)">أفلت هنا أو انقر بعد اختيار عنصر</span>')
+              +'</button>';
+          }).join("")+'</div>'
+        +(msg?'<div class="act-feed show '+(msgOk?"ok":"no")+'">'+esc(msg)+'</div>':"");
+      function place(itemId,targetId){
+        if(placed[targetId]!=null) return;
+        if(itemId===targetId){
+          placed[targetId]=itemId; selected=null;
+          const pts=Math.max(25,50-mistakes*5); score+=pts;
+          if(Object.keys(placed).length>=r.pairs.length){
+            round++;
+            if(round>=DRAG_ROUNDS.length){ actFinish(stage,act,score,600,"رتّبت المكونات، ووصّلت أجهزة الشبكة، ورتّبت خطوات العرض التقديمي كلها صحيحة. 🧩"); return; }
+            drawRound(); return;
+          }
+          msg="✅ صحيح! ربحت "+pts+" نقطة. أكمل الباقي."; msgOk=true;
+        } else {
+          mistakes++; msg="❌ ليست هنا. فكّر في وظيفة العنصر وحاول من جديد."; msgOk=false;
+        }
+        draw();
+      }
+      stage.querySelectorAll(".drag-item").forEach(function(btn){
+        const id=parseInt(btn.getAttribute("data-item"),10);
+        btn.addEventListener("click",function(){ selected=(selected===id?null:id); msg=""; draw(); });
+        btn.addEventListener("dragstart",function(e){ selected=id; try{ e.dataTransfer.setData("text/plain",String(id)); }catch(err){} });
+      });
+      stage.querySelectorAll(".drag-target:not(:disabled)").forEach(function(btn){
+        const tid=parseInt(btn.getAttribute("data-target"),10);
+        btn.addEventListener("click",function(){
+          if(selected==null){ msg="اختر عنصرًا من الأعلى أولًا، أو اسحبه إلى هنا."; msgOk=false; draw(); return; }
+          place(selected,tid);
+        });
+        btn.addEventListener("dragover",function(e){ e.preventDefault(); });
+        btn.addEventListener("drop",function(e){
+          e.preventDefault();
+          let id=selected;
+          try{ const v=parseInt(e.dataTransfer.getData("text/plain"),10); if(!isNaN(v)) id=v; }catch(err){}
+          if(id!=null) place(id,tid);
+        });
+      });
+    }
+    draw();
+  }
+  drawRound();
+}
+
+/* --- 3) تحدي اكتشاف الخطأ --- */
+const DEBUG_CASES=[
+ {title:"برنامج طباعة الأعداد",src:"الصف التاسع · البرمجة بلغة بايثون",
+  story:"المطلوب طباعة الأعداد من 1 إلى 5، لكن البرنامج يطبع حتى 4 فقط. انقر السطر الذي فيه الخطأ.",
+  lines:["for i in range(1, 5):","    print(i)","print('انتهى')"],bad:0,
+  fixes:["range(1, 6) لأن الحد الأخير لا يدخل في التكرار","range(0, 5) لبدء العد من الصفر","print(i + 1) داخل الحلقة"],fix:0,
+  explain:"دالة range تتوقف قبل الرقم الأخير، لذا نكتب range(1, 6) لطباعة 5."},
+ {title:"حساب مجموع الدرجات",src:"الصف السادس · البرمجة المرئية والمتغيرات",
+  story:"المطلوب جمع 10 + 20 + 30، لكن الناتج يظهر 30 فقط. انقر السطر الذي فيه الخطأ.",
+  lines:["total = 0","total = 10","total = total + 20","total = 30","print(total)"],bad:3,
+  fixes:["total = total + 30 لإضافة القيمة إلى المجموع السابق","total = 0 في نهاية البرنامج","print(total + 30) دون تغيير المتغير"],fix:0,
+  explain:"السطر total = 30 يستبدل المجموع بدل إضافته، والصحيح total = total + 30."},
+ {title:"صفحة ويب لا تظهر صورتها",src:"الصف الحادي عشر · تصميم مواقع الويب",
+  story:"الطالب كتب صفحة فيها عنوان وصورة، لكن الصورة لا تظهر. انقر السطر الذي فيه الخطأ.",
+  lines:["<h1>مدرستي</h1>","<img scr=\"school.jpg\">","<p>أهلًا بكم</p>"],bad:1,
+  fixes:["كتابة src بدل scr لأنها خاصية مصدر الصورة","كتابة href بدل scr","حذف وسم الصورة نهائيًا"],fix:0,
+  explain:"خاصية مصدر الصورة في HTML هي src، وكتابتها scr تجعل المتصفح يتجاهلها."},
+ {title:"استعلام قاعدة بيانات",src:"الصف الحادي عشر · علم البيانات وقواعد البيانات",
+  story:"المطلوب عرض الطلاب الذين درجتهم أكبر من 90، لكن الاستعلام يعرض الجميع. انقر السطر الذي فيه الخطأ.",
+  lines:["SELECT name, grade","FROM students","WHERE grade > 0;"],bad:2,
+  fixes:["WHERE grade > 90 لتطبيق الشرط المطلوب","WHERE grade < 90","حذف سطر WHERE كاملًا"],fix:0,
+  explain:"الشرط grade > 0 يشمل كل الطلاب تقريبًا، والمطلوب أكبر من 90."}
+];
+function actDebug(stage,act){
+  let idx=0, score=0;
+  function drawCase(){
+    const c=DEBUG_CASES[idx];
+    let picked=null, mistakes=0, phase="line", msg="", msgOk=true;
+    function draw(){
+      stage.innerHTML='<div class="act-bar"><span>⭐ النقاط: '+score.toLocaleString("en-US")+'</span><span>🐞 تحدٍّ '+(idx+1).toLocaleString("en-US")+' من '+DEBUG_CASES.length.toLocaleString("en-US")+'</span></div>'
+        +'<h3 style="margin:0 0 4px;font-size:1.3rem">'+esc(c.title)+'</h3><p class="ch-src">'+esc(c.src)+'</p>'
+        +'<div class="act-task">'+esc(c.story)+'</div>'
+        +'<div class="debug-code">'+c.lines.map(function(l,i){
+            let cls="debug-line";
+            if(phase!=="line"&&i===c.bad) cls+=" right";
+            else if(picked===i) cls+=" sel";
+            return '<button type="button" class="'+cls+'" data-line="'+i+'"'+(phase!=="line"?" disabled":"")+'>'+(i+1)+".  "+esc(l)+'</button>';
+          }).join("")+'</div>'
+        +(phase==="fix"?'<p style="font-weight:800;margin:18px 0 0">أحسنت، وجدت السطر الخاطئ! ما الإصلاح الصحيح؟</p><div class="debug-opts">'
+          +c.fixes.map(function(f,i){ return '<button type="button" class="debug-opt" data-fix="'+i+'">'+esc(f)+'</button>'; }).join("")+'</div>':"")
+        +(msg?'<div class="act-feed show '+(msgOk?"ok":"no")+'">'+esc(msg)+'</div>':"")
+        +(phase==="done"?'<div class="act-actions"><button type="button" class="btn primary" id="dbgNext">'+(idx<DEBUG_CASES.length-1?"التحدي التالي":"عرض النتيجة")+'</button></div>':"");
+      stage.querySelectorAll(".debug-line:not(:disabled)").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          const i=parseInt(btn.getAttribute("data-line"),10); picked=i;
+          if(i===c.bad){ phase="fix"; msg="✅ هذا هو السطر الخاطئ فعلًا. اختر إصلاحه الآن."; msgOk=true; }
+          else { mistakes++; msg="❌ هذا السطر سليم. ركّز على ما يسبب النتيجة الخاطئة."; msgOk=false; }
+          draw();
+        });
+      });
+      stage.querySelectorAll(".debug-opt").forEach(function(btn){
+        btn.addEventListener("click",function(){
+          const i=parseInt(btn.getAttribute("data-fix"),10);
+          if(i===c.fix){
+            const pts=Math.max(40,100-mistakes*15); score+=pts; phase="done";
+            msg="✅ إصلاح صحيح! ربحت "+pts+" نقطة. "+c.explain; msgOk=true; draw();
+          } else {
+            mistakes++; btn.classList.add("wrong"); btn.disabled=true;
+            msg="❌ هذا الإصلاح لا يحل المشكلة. جرّب خيارًا آخر."; msgOk=false;
+            const feed=stage.querySelector(".act-feed");
+            if(feed){ feed.className="act-feed show no"; feed.textContent=msg; }
+            else draw();
+          }
+        });
+      });
+      const next=document.getElementById("dbgNext");
+      if(next) next.addEventListener("click",function(){
+        idx++;
+        if(idx>=DEBUG_CASES.length) actFinish(stage,act,score,400,"اكتشفت الأخطاء الأربعة وأصلحتها: التكرار، والمتغير، ووسم الصورة، واستعلام قاعدة البيانات. 🐞");
+        else drawCase();
+      });
+    }
+    draw();
+  }
+  drawCase();
+}
+
+/* --- 4) غرفة الهروب الرقمية --- */
+const ESC_ROOMS=[
+ {title:"الغرفة 1: شفرة الباب",icon:"🚪",
+  story:"الباب الأول مقفل بشفرة ثنائية. حوّل العدد الثنائي إلى عشري لفتح الباب.",
+  code:"1010",q:"ما قيمة 1010 بالنظام العشري؟",answer:"10",
+  hint:"قيم الخانات من اليسار: 8 ثم 4 ثم 2 ثم 1. اجمع الخانات التي فيها 1.",
+  explain:"1010 = 8 + 2 = 10. انفتح الباب الأول!"},
+ {title:"الغرفة 2: كلمة المرور المنسية",icon:"🔑",
+  story:"جهاز الغرفة يطلب كلمة مرور من 4 أرقام. الأدلة: الرقم الأول 7، والثاني ضعف الأول ناقص 10، والثالث مجموع الأول والثاني، والرابع صفر.",
+  code:"7 _ _ 0",q:"اكتب كلمة المرور كاملة (4 أرقام دون مسافات).",answer:"7410",
+  hint:"الثاني = 14 − 10 = 4، والثالث = 7 + 4 = 11… انتبه: الرقم الواحد لا يتجاوز 9، فخذ آحاد المجموع.",
+  explain:"الثاني 4، والثالث آحاد 11 أي 1، فكلمة المرور 7410."},
+ {title:"الغرفة 3: الشبكة الصامتة",icon:"🌐",
+  story:"حاسوب الغرفة لا يتصل بالشبكة. عنوان IP المكتوب فيه هو 192.168.1.300، وبقية الأجهزة على 192.168.1.x. ما المشكلة؟",
+  code:"192.168.1.300",q:"اكتب أكبر قيمة صحيحة يمكن أن يأخذها الجزء الأخير من عنوان IP.",answer:"255",
+  hint:"كل جزء من عنوان IP يتراوح بين 0 وقيمة قصوى واحدة مشهورة.",
+  explain:"كل جزء في IPv4 بين 0 و255، لذا 300 قيمة مستحيلة وهي سبب انقطاع الاتصال."},
+ {title:"الغرفة 4: باب الخروج",icon:"🏁",
+  story:"الشفرة الأخيرة إزاحة حروف: كل حرف في الكلمة المشفرة تقدّم حرفًا واحدًا عن الأصل في الأبجدية الإنجليزية.",
+  code:"UFDIOJ",q:"فك الشفرة: أعد كل حرف خطوة للخلف، واكتب الكلمة الإنجليزية الناتجة.",answer:"TECHNI",
+  hint:"حرف U يرجع إلى T، وحرف F يرجع إلى E… أكمل الباقي، وستحصل على اسم منصتك بالإنجليزية.",
+  explain:"UFDIOJ بعد إرجاع كل حرف خطوة تصبح TECHNI. هربت بنجاح!"}
+];
+function actEscape(stage,act){
+  let room=0, score=0;
+  function drawRoom(){
+    const r=ESC_ROOMS[room];
+    let mistakes=0, hintUsed=false, msg="", msgOk=true, solved=false;
+    function draw(){
+      stage.innerHTML='<div class="act-bar"><span>⭐ النقاط: '+score.toLocaleString("en-US")+'</span><span>🔐 غرفة '+(room+1).toLocaleString("en-US")+' من '+ESC_ROOMS.length.toLocaleString("en-US")+'</span></div>'
+        +'<div class="esc-rooms">'+ESC_ROOMS.map(function(rm,i){
+            return (i?'<span class="esc-path"></span>':"")+'<span class="esc-room'+(i<room?" done":i===room?" now":"")+'" title="'+esc(rm.title)+'">'+(i<room?"✅":i===room?rm.icon:"🔒")+'</span>';
+          }).join("")+'</div>'
+        +'<div class="esc-puzzle"><h3 style="margin:0 0 8px">'+esc(r.title)+'</h3><p style="margin:0">'+esc(r.story)+'</p>'
+        +'<div class="esc-code">'+esc(r.code)+'</div><p style="margin:0;font-weight:800">'+esc(r.q)+'</p>'
+        +(solved?"":'<div class="esc-row"><input class="act-input" id="escAns" autocomplete="off" aria-label="إجابتك" placeholder="اكتب الإجابة هنا…">'
+          +'<button type="button" class="btn primary" id="escTry">🔓 جرّب فتح الباب</button>'
+          +'<button type="button" class="btn" id="escHint">💡 تلميح (−20 نقطة)</button></div>')
+        +'</div>'
+        +(msg?'<div class="act-feed show '+(msgOk?"ok":"no")+'">'+esc(msg)+'</div>':"")
+        +(solved?'<div class="act-actions"><button type="button" class="btn primary" id="escNext">'+(room<ESC_ROOMS.length-1?"ادخل الغرفة التالية":"اخرج إلى الحرية 🎉")+'</button></div>':"");
+      const input=document.getElementById("escAns");
+      function attempt(){
+        const v=(input.value||"").trim().toUpperCase().replace(/\s+/g,"");
+        if(v===r.answer){
+          const pts=Math.max(40,150-mistakes*20-(hintUsed?20:0)); score+=pts; solved=true;
+          msg="✅ انفتح الباب! ربحت "+pts+" نقطة. "+r.explain; msgOk=true;
+        } else {
+          mistakes++; msg="❌ الباب ما زال مقفلًا. راجع الأدلة وحاول من جديد، أو اطلب تلميحًا."; msgOk=false;
+        }
+        draw();
+      }
+      const tryBtn=document.getElementById("escTry");
+      if(tryBtn) tryBtn.addEventListener("click",attempt);
+      if(input) input.addEventListener("keydown",function(e){ if(e.key==="Enter") attempt(); });
+      const hintBtn=document.getElementById("escHint");
+      if(hintBtn) hintBtn.addEventListener("click",function(){
+        hintUsed=true; msg="💡 "+r.hint; msgOk=true; draw();
+        const inp=document.getElementById("escAns"); if(inp) inp.focus();
+      });
+      const next=document.getElementById("escNext");
+      if(next) next.addEventListener("click",function(){
+        room++;
+        if(room>=ESC_ROOMS.length) actFinish(stage,act,score,600,"هربت من الغرف الأربع: فككت الشفرة الثنائية، واكتشفت كلمة المرور، وأصلحت الشبكة، وفككت شفرة الحروف. 🔐");
+        else drawRoom();
+      });
+    }
+    draw();
+  }
+  drawRoom();
+}
+
+/* --- 5) استكشف جهاز الحاسوب ثلاثي الأبعاد --- */
+const PC_PARTS=[
+ {id:"cpu",icon:"🧠",name:"المعالج CPU",x:"8%",y:"8%",color:"#7c4dbd",
+  info:"عقل الحاسوب: ينفذ تعليمات البرامج ويجري العمليات الحسابية والمنطقية، وسرعته تؤثر في أداء الجهاز كله."},
+ {id:"ram",icon:"⚡",name:"الذاكرة RAM",x:"52%",y:"8%",color:"#0e7c86",
+  info:"ذاكرة مؤقتة سريعة تخزن البرامج والبيانات أثناء التشغيل، وتفقد محتواها عند إطفاء الجهاز. كلما كبرت، عملت برامج أكثر معًا بسلاسة."},
+ {id:"board",icon:"🔌",name:"اللوحة الأم",x:"8%",y:"42%",color:"#178a50",
+  info:"اللوحة الرئيسية التي تصل كل المكونات ببعضها: المعالج والذاكرة والتخزين وبطاقات التوسعة، وتنقل البيانات بينها."},
+ {id:"storage",icon:"💾",name:"وحدة التخزين SSD",x:"52%",y:"42%",color:"#2456a6",
+  info:"تحفظ نظام التشغيل والبرامج والملفات بصورة دائمة حتى بعد الإطفاء، وأقراص SSD أسرع بكثير من الأقراص الصلبة القديمة."},
+ {id:"gpu",icon:"🎮",name:"بطاقة الرسوميات",x:"8%",y:"74%",color:"#e4572e",
+  info:"تعالج الصور والفيديو والألعاب والنماذج ثلاثية الأبعاد، وترسل النتيجة إلى الشاشة. مهمة في التصميم والنمذجة والألعاب."},
+ {id:"psu",icon:"🔋",name:"مزود الطاقة",x:"52%",y:"74%",color:"#c2571b",
+  info:"يحوّل كهرباء المنزل إلى جهود مناسبة ويوزع الطاقة على كل مكونات الجهاز بأمان."}
+];
+function actExplore(stage,act){
+  let found={}, score=0, rotX=-14, rotY=-24, current=null, msg="اسحب الجهاز لتدويره، وانقر أي مكوّن لتعرف وظيفته. اكتشف المكونات الستة كلها!", msgOk=true;
+  function draw(){
+    const n=Object.keys(found).length;
+    stage.innerHTML='<div class="act-bar"><span>⭐ النقاط: '+score.toLocaleString("en-US")+'</span><span>🔍 اكتشفت '+n.toLocaleString("en-US")+' من '+PC_PARTS.length.toLocaleString("en-US")+' مكونات</span></div>'
+      +'<div class="pc-scene"><div class="pc-box" id="pcBox" style="transform:rotateX('+rotX+'deg) rotateY('+rotY+'deg)">'
+      +'<div class="pc-face pc-back"></div><div class="pc-face pc-side"></div><div class="pc-face pc-side2"></div><div class="pc-face pc-top"></div>'
+      +'<div class="pc-face pc-front"><div class="pc-board">'
+      +PC_PARTS.map(function(p){
+          return '<button type="button" class="pc-hot'+(found[p.id]?" found":"")+'" data-part="'+p.id+'" style="inset-inline-start:'+p.x+';top:'+p.y+';background:'+p.color+'">'+p.icon+' '+esc(p.name)+(found[p.id]?" ✅":"")+'</button>';
+        }).join("")
+      +'</div></div></div></div>'
+      +'<div class="pc-chips">'+PC_PARTS.map(function(p){
+          return '<button type="button" data-part="'+p.id+'" class="'+(found[p.id]?"found":"")+'">'+p.icon+' '+esc(p.name)+(found[p.id]?" ✅":"")+'</button>';
+        }).join("")+'</div>'
+      +(current?'<div class="pc-info"><h3>'+current.icon+' '+esc(current.name)+'</h3><p style="margin:0">'+esc(current.info)+'</p></div>':"")
+      +(msg?'<div class="act-feed show '+(msgOk?"ok":"no")+'">'+esc(msg)+'</div>':"")
+      +(n>=PC_PARTS.length?'<div class="act-actions"><button type="button" class="btn primary" id="pcDone">عرض النتيجة</button></div>':"");
+    const box=document.getElementById("pcBox");
+    let dragging=false,lastX=0,lastY=0,moved=0;
+    box.addEventListener("pointerdown",function(e){ dragging=true; moved=0; lastX=e.clientX; lastY=e.clientY; try{ box.setPointerCapture(e.pointerId); }catch(err){} });
+    box.addEventListener("pointermove",function(e){
+      if(!dragging) return;
+      const dx=e.clientX-lastX, dy=e.clientY-lastY;
+      moved+=Math.abs(dx)+Math.abs(dy);
+      rotY+=dx*0.45; rotX=Math.max(-45,Math.min(35,rotX-dy*0.35));
+      lastX=e.clientX; lastY=e.clientY;
+      box.style.transform="rotateX("+rotX+"deg) rotateY("+rotY+"deg)";
+    });
+    ["pointerup","pointercancel"].forEach(function(ev){ box.addEventListener(ev,function(){ dragging=false; }); });
+    stage.querySelectorAll("[data-part]").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(moved>12){ moved=0; return; }
+        const p=PC_PARTS.filter(function(x){return x.id===btn.getAttribute("data-part");})[0];
+        current=p;
+        if(!found[p.id]){
+          found[p.id]=1; score+=50;
+          msg="✅ اكتشفت «"+p.name+"» وربحت 50 نقطة!"+(Object.keys(found).length>=PC_PARTS.length?" أكملت استكشاف الجهاز كله.":"");
+          msgOk=true;
+        } else { msg="هذا هو «"+p.name+"» الذي اكتشفته من قبل."; msgOk=true; }
+        draw();
+      });
+    });
+    const done=document.getElementById("pcDone");
+    if(done) done.addEventListener("click",function(){
+      actFinish(stage,act,score,300,"استكشفت مكونات الحاسوب الستة وعرفت وظيفة كل منها: المعالج، والذاكرة، واللوحة الأم، والتخزين، وبطاقة الرسوميات، ومزود الطاقة. 🖥️");
+    });
+  }
+  draw();
+}
+window.__activitiesTest={activities:ACTIVITIES,labTasks:LAB_TASKS,dragRounds:DRAG_ROUNDS,debugCases:DEBUG_CASES,escapeRooms:ESC_ROOMS,pcParts:PC_PARTS};
+
 /* ===== router ===== */
 function route(){
   clearTimers();
   const hash=location.hash||"#/";
   const parts=hash.replace(/^#\//,"").split("/").filter(Boolean);
   if(parts[0]==="challenges"){ viewChallenges(parts[1]||""); }
+  else if(parts[0]==="activities"){ viewActivities(); }
+  else if(["lab","drag","debug","escape","explore"].indexOf(parts[0])>=0){ viewActivity(parts[0]); }
   else if(parts[0]==="teacher"){ viewTeacher(parseInt(parts[1],10)||11,parseInt(parts[2],10)||0,parseInt(parts[3],10)||0); }
   else if(parts.length===0){ viewHome(); }
   else if(parts[0]==="grade" && parts.length===2){ viewGrade(parseInt(parts[1],10)); }
