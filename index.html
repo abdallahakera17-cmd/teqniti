@@ -921,6 +921,44 @@ header.top.tabs-hidden nav.tabs{display:none}
   .top-in .tabs-toggle{font-size:3.45vw;gap:.6vw;padding:6px 1.8vw;min-height:38px}
   .top-in .tabs-toggle svg{display:block;width:3.4vw;height:3.4vw}
 }
+
+/* ===== Pro mode: grades 9-12 explanation presentation only ===== */
+body.pro-grade .panel.explain>h2{font-size:1.45rem}
+body.pro-grade .pro-deep-sec{margin:0 0 22px;padding:20px 22px;border:1px solid color-mix(in srgb,var(--brand2) 32%,var(--line));border-inline-start:6px solid var(--brand2);border-radius:20px;background:var(--surface);box-shadow:0 12px 28px -22px rgba(11,79,108,.55)}
+body.pro-grade .pro-deep-sec>h3{font-size:1.38rem;line-height:1.55;font-weight:900;color:var(--brand);margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid color-mix(in srgb,var(--brand2) 28%,var(--line))}
+@media(prefers-color-scheme:dark){body.pro-grade .pro-deep-sec>h3{color:var(--brand2)}}
+body.pro-grade .pro-deep-sec>h3 .deep-num{width:40px;height:40px;border-radius:12px;font-size:1.05rem}
+body.pro-grade .pro-p{font-size:1.13rem;line-height:2.05;margin:0 0 13px}
+body.pro-grade .pro-p:last-child{margin-bottom:0}
+body.pro-grade .pro-card{display:flex;align-items:flex-start;gap:12px;margin:0 0 13px;padding:15px 17px;border-radius:16px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--brand2) 6%,var(--surface));font-size:1.13rem;line-height:2.05;box-shadow:0 8px 20px -18px rgba(11,79,108,.6)}
+body.pro-grade .pro-card:last-child{margin-bottom:0}
+body.pro-grade .pro-card-icon{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--brand2) 16%,var(--surface));font-size:1.25rem;line-height:1}
+body.pro-grade .pro-card-text{min-width:0;overflow-wrap:anywhere}
+body.pro-grade .pro-def{border-color:color-mix(in srgb,#0e7c86 55%,var(--line));background:color-mix(in srgb,#ccfbf1 42%,var(--surface))}
+body.pro-grade .pro-example{border-color:color-mix(in srgb,#7c3aed 45%,var(--line));background:color-mix(in srgb,#ede9fe 45%,var(--surface))}
+body.pro-grade .pro-example .pro-card-icon{background:color-mix(in srgb,#ddd6fe 70%,var(--surface))}
+body.pro-grade .pro-tip{border-color:color-mix(in srgb,#f59e0b 55%,var(--line));background:color-mix(in srgb,#fef3c7 45%,var(--surface))}
+body.pro-grade .pro-tip .pro-card-icon{background:color-mix(in srgb,#fde68a 75%,var(--surface))}
+body.pro-grade .pro-warn{border-color:color-mix(in srgb,#ea580c 60%,var(--line));background:color-mix(in srgb,#ffedd5 55%,var(--surface))}
+body.pro-grade .pro-warn .pro-card-icon{background:color-mix(in srgb,#fed7aa 80%,var(--surface))}
+body.pro-grade .pro-compare{border-color:color-mix(in srgb,#2563eb 45%,var(--line));background:color-mix(in srgb,#dbeafe 42%,var(--surface))}
+body.pro-grade .pro-compare .pro-card-icon{background:color-mix(in srgb,#bfdbfe 75%,var(--surface))}
+body.pro-grade .pro-steps{display:grid;gap:10px;margin:0 0 13px;padding:0;list-style:none}
+body.pro-grade .pro-step{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid color-mix(in srgb,#059669 42%,var(--line));border-radius:16px;background:var(--surface);font-size:1.13rem;line-height:2}
+body.pro-grade .pro-step-num{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,#059669,var(--brand2));font-family:"Cairo",sans-serif;font-size:1.05rem;font-weight:900}
+body.pro-grade .pro-term{display:inline-block;direction:ltr;unicode-bidi:isolate;padding:0 .36em;margin:0 .07em;border-radius:.5em;background:color-mix(in srgb,#bae6fd 55%,var(--surface));border:1.5px solid color-mix(in srgb,#0284c7 40%,var(--line));color:#075985;font-weight:900;line-height:1.55;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){body.pro-grade .pro-term{color:#bae6fd;background:color-mix(in srgb,#075985 55%,var(--surface))}}
+body.pro-grade .pro-quote{display:inline-block;padding:0 .34em;border-radius:.5em;background:color-mix(in srgb,#fde68a 45%,var(--surface));border:1.5px solid color-mix(in srgb,#f59e0b 40%,var(--line));font-weight:900;line-height:1.6}
+body.pro-grade .pro-deep-sec .deep-fig{margin:16px auto 4px;border-radius:18px}
+body.pro-grade .pro-deep-sec .deep-fig figcaption{font-size:1rem;line-height:1.8}
+@media(max-width:640px){
+ body.pro-grade .pro-deep-sec{padding:15px 14px;border-radius:17px;margin-bottom:17px}
+ body.pro-grade .pro-deep-sec>h3{font-size:1.22rem}
+ body.pro-grade .pro-p,body.pro-grade .pro-card,body.pro-grade .pro-step{font-size:1.07rem;line-height:1.98}
+ body.pro-grade .pro-card,body.pro-grade .pro-step{padding:12px 13px;gap:10px}
+ body.pro-grade .pro-card-icon{width:35px;height:35px;font-size:1.1rem}
+ body.pro-grade .pro-step-num{width:34px;height:34px}
+}
 </style>
 </head>
 <body>
@@ -1130,6 +1168,7 @@ function badgesForGrade(g,gd){ const out=[]; gd.units.forEach(function(u,ui){ co
 
 /* ===== Kids mode helpers: grades 5 & 6 only ===== */
 function isKidsGrade(g){ return g===5||g===6; }
+function isProGrade(g){ return g===9||g===10||g===11||g===12; }
 function kidsRobotSVG(){
   return '<svg class="kids-robot" viewBox="0 0 220 210" role="img" aria-label="مساعد تقنيتي الروبوت">'
   +'<line x1="110" y1="18" x2="110" y2="46" stroke="#7c3aed" stroke-width="8" stroke-linecap="round"/>'
@@ -2779,11 +2818,69 @@ function kidsExplainBody(body){
   });
   return html;
 }
+
+/* ===== Pro explanation presentation: grades 9-12 only, content unchanged ===== */
+function proRichText(text){
+  const parts=String(text).split(/([A-Za-z0-9]*[A-Za-z][A-Za-z0-9]*(?:[ \/_+\-().][A-Za-z0-9]+)*|«[^»]+»)/g);
+  return parts.map(function(part){
+    if(!part) return "";
+    if(part.charAt(0)==="«") return '<span class="pro-quote">'+esc(part)+'</span>';
+    if(/[A-Za-z]/.test(part)) return '<bdi class="pro-term">'+esc(part)+'</bdi>';
+    return esc(part);
+  }).join("");
+}
+function proSentenceType(sentence){
+  if(/انتبه|احذر|تحذير|لا تنس|يجب ألا|تجنّب|تجنب|خطر/.test(sentence)) return ["warn","⚠️"];
+  if(/(^|\s)(مثال|مثلًا|مثلا|على سبيل المثال|في الصورة)/.test(sentence)) return ["example","🧩"];
+  if(/ملاحظة|نصيحة|تذكّر|تذكر|لاحظ أن/.test(sentence)) return ["tip","💡"];
+  if(/بينما|في المقابل|أما .* ف|الفرق بين|مقارنة|يختلف عن|تشابه|اختلاف/.test(sentence)) return ["compare","⚖️"];
+  if(/(^|\s)(يُعرَّف|يعرف|تُعرَّف|تعرف|يقصد بـ|المقصود بـ|عبارة عن|يُسمى|يسمى|تسمى|يُطلق على|يطلق على)/.test(sentence)
+     || /^[^.؛:]{2,60} (هو|هي) /.test(sentence)) return ["def","📘"];
+  return null;
+}
+function proExplainBody(body){
+  let html="", stepNo=0;
+  String(body).split("\n\n").forEach(function(paragraph){
+    if(!paragraph.trim()) return;
+    const procedural=kidsActionCount(paragraph)>=2 || (kidsActionCount(paragraph)>=1 && /ثم|أولًا|أولا|ثانيًا|ثانيا|بعد ذلك|خطوات|الخطوة/.test(paragraph));
+    let plain=[];
+    function flushPlain(){
+      if(!plain.length) return;
+      html+='<p class="pro-p">'+plain.map(function(x){return proRichText(x);}).join(" ")+'</p>';
+      plain=[];
+    }
+    kidsSentences(paragraph).forEach(function(sentence){
+      const typed=proSentenceType(sentence);
+      const isStep=procedural && !(typed&&typed[0]==="warn") && kidsActionCount(sentence)>0;
+      if(isStep){
+        flushPlain();
+        html+='<ol class="pro-steps">';
+        kidsClauses(sentence).forEach(function(clause){
+          stepNo++;
+          html+='<li class="pro-step"><span class="pro-step-num" aria-hidden="true">'+stepNo.toLocaleString("en-US")+'</span>'
+            +'<span class="pro-card-text">'+proRichText(clause)+'</span></li>';
+        });
+        html+='</ol>';
+      }else if(typed){
+        flushPlain();
+        kidsIdeaFragments(sentence).forEach(function(fragment){
+          html+='<div class="pro-card pro-'+typed[0]+'"><span class="pro-card-icon" aria-hidden="true">'+typed[1]+'</span>'
+            +'<span class="pro-card-text">'+proRichText(fragment)+'</span></div>';
+        });
+      }else{
+        plain.push(sentence);
+        if(plain.length>=3) flushPlain();
+      }
+    });
+    flushPlain();
+  });
+  return html;
+}
 function explainWithVisuals(g,ui,li,lesson,isP){
   const key=g+"-"+ui+"-"+li;
   const secs=DEEP[key];
   const imgs=BOOKIMG[key]||[];
-  if(!secs){return isKidsGrade(g)?lesson.explanation.map(function(p){return kidsExplainBody(p);}).join(""):lesson.explanation.map(function(p){return "<p>"+esc(p)+"</p>";}).join("");}
+  if(!secs){return isKidsGrade(g)?lesson.explanation.map(function(p){return kidsExplainBody(p);}).join(""):isProGrade(g)?lesson.explanation.map(function(p){return proExplainBody(p);}).join(""):lesson.explanation.map(function(p){return "<p>"+esc(p)+"</p>";}).join("");}
   const nImg=secs.filter(function(x){return x[2]>0;}).length;
   let html=isP
     ? '<p class="deep-intro'+(isKidsGrade(g)?" kids-project-intro":"")+'">'+(isKidsGrade(g)?"💡 ":"")+(nImg
@@ -2791,9 +2888,10 @@ function explainWithVisuals(g,ui,li,lesson,isP){
           : "شرح تفصيلي للمشروع يتبع صفحات الكتاب بالترتيب: الفكرة ثم خطوات التنفيذ ثم الاختبار والتطوير وقائمة التحقق.")+'</p>'
     : "";
   secs.forEach(function(sec,i){
-    const kids=isKidsGrade(g);
-    html+='<div class="deep-sec'+(kids?" kids-deep-sec kids-tone-"+(i%4):"")+'"><h3><span class="deep-num">'+(i+1).toLocaleString("en-US")+'</span>'+(kids?kidsRichText(sec[0]):esc(sec[0]))+'</h3>';
+    const kids=isKidsGrade(g), pro=isProGrade(g);
+    html+='<div class="deep-sec'+(kids?" kids-deep-sec kids-tone-"+(i%4):pro?" pro-deep-sec":"")+'"><h3><span class="deep-num">'+(i+1).toLocaleString("en-US")+'</span>'+(kids?kidsRichText(sec[0]):pro?proRichText(sec[0]):esc(sec[0]))+'</h3>';
     if(kids){ html+=kidsExplainBody(sec[1]); }
+    else if(pro){ html+=proExplainBody(sec[1]); }
     else sec[1].split("\n\n").forEach(function(p){ if(p.trim()) html+="<p>"+esc(p)+"</p>"; });
     if(sec[2]>0 && imgs[sec[2]-1]){
       const img=imgs[sec[2]-1];
@@ -3900,6 +3998,8 @@ function route(){
   const kidsRoute=(parts[0]==="grade"&&(parts[1]==="5"||parts[1]==="6"))
     ||(["lab","drag","debug","escape","explore"].indexOf(parts[0])>=0&&(parts[1]==="5"||parts[1]==="6"));
   document.body.classList.toggle("kids-grade",!!kidsRoute);
+  const proRoute=(parts[0]==="grade"&&["9","10","11","12"].indexOf(parts[1])>=0);
+  document.body.classList.toggle("pro-grade",!!proRoute);
   if(parts[0]==="challenges"){ viewChallenges(parts[1]||""); }
   else if(parts[0]==="activities"){ viewActivities(); }
   else if(["lab","drag","debug","escape","explore"].indexOf(parts[0])>=0){ viewActivity(parts[0],parseInt(parts[1],10)||0); }
