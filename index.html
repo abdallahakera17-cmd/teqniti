@@ -896,24 +896,30 @@ nav.tabs{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:2px 0 8px
 nav.tabs::-webkit-scrollbar{display:none}
 header.top.tabs-hidden nav.tabs{display:none}
 @media (max-width:700px){
-  .top-in{flex-wrap:wrap;gap:6px}
-  .top-in .brand{order:1;flex:1 1 auto;max-width:none;min-width:0;padding:5px 12px;text-align:start}
+  .top-in{flex-wrap:wrap;gap:6px;justify-content:space-between}
+  .top-in .brand{order:1;flex:0 1 auto;max-width:none;min-width:0;padding:5px 12px;text-align:start}
   .top-in .brand b{font-size:1.05rem}
   .top-in .brand .brand-credit{font-size:.68rem;white-space:nowrap}
-  .top-in .teacher-link{order:2;font-size:.92rem;padding:8px 12px;gap:5px}
+  .top-in .teacher-link{order:2;flex:none;font-size:.92rem;padding:8px 12px;gap:5px}
   .top-in .teacher-link svg{width:17px;height:17px}
-  .top-in .score-pill{order:3;padding:5px 8px;font-size:.86rem;gap:6px}
-  .top-in .tabs-toggle{order:4;padding:6px 8px;font-size:.86rem;white-space:nowrap}
+  .top-in .score-pill{order:3;flex:none;padding:5px 8px;font-size:.86rem;gap:6px}
+  .top-in .tabs-toggle{order:4;flex:none;padding:6px 8px;font-size:.86rem;white-space:nowrap}
   .top-in .searchbox{order:5;flex:1 1 100%;max-width:none;margin-inline-start:0}
   nav.tabs a{padding:5px 14px;font-size:.92rem;min-height:34px}
 }
+/* الأزرار الأربعة في صف واحد على الهاتف: أحجام نسبية لعرض الشاشة حتى لا يلتف زر «الصفوف» لصف ثانٍ */
 @media (max-width:430px){
-  .top-in{gap:4px}
-  .top-in .brand{padding:5px 10px}
-  .top-in .brand .brand-credit{font-size:.64rem}
-  .top-in .teacher-link{font-size:.9rem;padding:8px 10px;gap:4px}
-  .top-in .teacher-link svg{width:16px;height:16px}
-  .top-in .tabs-toggle{font-size:.86rem;gap:3px;padding:6px 7px;min-height:38px}
+  header.top .wrap{padding:0 2vw}
+  .top-in{gap:1vw}
+  .top-in .brand{padding:5px 2.3vw}
+  .top-in .brand b{font-size:4.1vw}
+  .top-in .brand .brand-credit{font-size:2.55vw}
+  .top-in .teacher-link{font-size:3.55vw;padding:8px 2.3vw;gap:.8vw}
+  .top-in .teacher-link svg{width:3.9vw;height:3.9vw}
+  .top-in .score-pill{font-size:3.35vw;padding:5px 1.8vw;gap:1vw}
+  .top-in .score-pill svg{width:3.9vw;height:3.9vw}
+  .top-in .tabs-toggle{font-size:3.45vw;gap:.6vw;padding:6px 1.8vw;min-height:38px}
+  .top-in .tabs-toggle svg{display:block;width:3.4vw;height:3.4vw}
 }
 </style>
 </head>
