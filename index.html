@@ -937,7 +937,6 @@ function viewGrade(g){
     +(countType(gd,"project")?" · "+countType(gd,"project").toLocaleString("en-US")+" مشاريع تطبيقية":"")+'</p></div></div>';
   const gradeBadges=badgesForGrade(g,gd);
   if(gradeBadges.length) html+='<div class="badges">'+gradeBadges.map(function(b){return '<span class="badge">🏅 '+esc(b)+'</span>';}).join("")+'</div>';
-  html+=gradeActivitiesHTML(g);
   gd.units.forEach(function(u,ui){
     const pr=unitProgress(g,ui,u);
     html+='<section class="unit"><div class="unit-head"><h2>'+esc(u.title)+'</h2>'
@@ -981,6 +980,7 @@ function viewGrade(g){
       +'</div></div>';
   }
   html+=mistakesPanelHTML();
+  html+=gradeActivitiesHTML(g);
   app.innerHTML=html;
 }
 
