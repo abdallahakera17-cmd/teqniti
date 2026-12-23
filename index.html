@@ -578,6 +578,91 @@ footer b{color:var(--ink)}
 .pc-chips button{font:inherit;font-weight:800;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px}
 .pc-chips button.found{border-color:var(--good);background:var(--good-bg);color:var(--good)}
 @media(max-width:560px){.act-panel{padding:18px 15px}.lab-files{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}.pc-box{height:270px}}
+
+/* design-refresh-2026-12-23 — modern identity inspired by Godly/Landdding/CTA Gallery/MotionInDesign; visual only */
+:root{
+  --bg:#eaf1f6; --surface:#ffffff; --surface2:#f2f7fa; --ink:#0d2438; --muted:#4e6a82;
+  --line:#d3e2ec; --brand:#084a6b; --brand2:#0a8a94; --accent:#f59e2e; --coral:#f0644c;
+  --shadow:0 18px 44px -14px rgba(8,64,96,.22),0 4px 14px rgba(8,64,96,.07);
+  --shadow-sm:0 6px 20px -6px rgba(8,64,96,.14),0 2px 6px rgba(8,64,96,.05);
+  --radius:22px;
+  --grad-brand:linear-gradient(120deg,#084a6b 0%,#0a7d8c 55%,#12a594 100%);
+  --grad-accent:linear-gradient(120deg,#ffb03a,#f47b3a);
+  --ring:0 0 0 3px color-mix(in srgb,var(--brand2) 32%,transparent);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#08141f;--surface:#10222f;--surface2:#142a3b;--ink:#eaf3f9;--muted:#a4bfd2;--line:#213e54;
+    --shadow:0 18px 44px -14px rgba(0,0,0,.55);--shadow-sm:0 6px 20px -6px rgba(0,0,0,.45)}
+}
+body{background:
+  radial-gradient(900px 480px at 92% -6%,color-mix(in srgb,var(--brand2) 13%,transparent),transparent 62%),
+  radial-gradient(760px 420px at -6% 22%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 60%),
+  var(--bg);background-attachment:fixed}
+::selection{background:color-mix(in srgb,var(--brand2) 32%,transparent)}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:10px}
+header.top{background:color-mix(in srgb,var(--surface) 84%,transparent);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.brand .mark{background:var(--grad-brand);border-radius:13px;box-shadow:0 8px 18px -6px color-mix(in srgb,var(--brand2) 65%,transparent)}
+.searchbox input{border-radius:999px;background:color-mix(in srgb,var(--surface2) 88%,transparent);transition:border-color .2s,box-shadow .2s,background .2s}
+.searchbox input:focus{border-color:var(--brand2);box-shadow:var(--ring);background:var(--surface)}
+/* hero — landing-page style */
+.hero{border-radius:32px;padding:42px;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--brand2) 7%,var(--surface)),var(--surface) 46%,color-mix(in srgb,var(--accent) 7%,var(--surface)));
+  box-shadow:var(--shadow)}
+.hero::before{background:
+  radial-gradient(560px 320px at 90% -12%,color-mix(in srgb,var(--brand2) 24%,transparent),transparent 65%),
+  radial-gradient(460px 280px at 2% 112%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%)}
+.hero h1{font-size:clamp(1.95rem,4.8vw,3rem);letter-spacing:-.01em}
+.hero h1 .hl{background:linear-gradient(100deg,var(--brand2),#12a594 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;line-height:1.9}
+.hero img{border-radius:24px;box-shadow:var(--shadow)}
+.hero .kicker{box-shadow:var(--shadow-sm)}
+/* CTA buttons */
+.btn{border-radius:999px;font-weight:800;padding:11px 26px;transition:transform .18s cubic-bezier(.2,.9,.3,1.4),box-shadow .18s,filter .18s,background .18s;position:relative;overflow:hidden}
+.btn.primary{background:var(--grad-brand);box-shadow:0 12px 26px -10px color-mix(in srgb,var(--brand2) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.accent{background:var(--grad-accent);color:#40260a;box-shadow:0 12px 26px -10px rgba(244,123,58,.65),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.primary:hover,.btn.accent:hover{box-shadow:0 18px 34px -12px color-mix(in srgb,var(--brand2) 80%,transparent)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.35) 50%,transparent 68%);transform:translateX(130%);transition:transform .55s ease;pointer-events:none}
+.btn:hover::after{transform:translateX(-130%)}
+[dir="rtl"] .btn::after{transform:translateX(-130%)}
+[dir="rtl"] .btn:hover::after{transform:translateX(130%)}
+/* cards */
+.grade-card,.lesson-card,.act-card,.ch-card,.unit-quiz-card{border-radius:26px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);
+  box-shadow:var(--shadow-sm);transition:transform .22s cubic-bezier(.2,.8,.3,1.2),box-shadow .22s,border-color .22s}
+.grade-card{padding:26px}
+.grade-card::before{height:7px;background:linear-gradient(90deg,var(--gc,var(--brand2)),color-mix(in srgb,var(--gc,var(--brand2)) 45%,var(--accent)))}
+a.grade-card:hover,a.lesson-card:hover,.act-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--brand2) 45%,var(--line))}
+.grade-card .gnum{width:62px;height:62px;border-radius:19px;font-size:1.65rem;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--gc,var(--brand2)) 26%,var(--surface)),color-mix(in srgb,var(--gc,var(--brand2)) 10%,var(--surface)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gc,var(--brand2)) 30%,transparent)}
+.grade-card h3{font-size:1.32rem;font-weight:900}
+.lesson-card{padding:20px}
+.lesson-card .lnum{border-radius:14px;background:linear-gradient(140deg,color-mix(in srgb,var(--brand2) 22%,var(--surface)),color-mix(in srgb,var(--brand2) 8%,var(--surface)))}
+.lesson-card .go{transition:transform .2s}
+a.lesson-card:hover .go{transform:translateX(-4px)}
+.chip{border-radius:999px;background:color-mix(in srgb,var(--surface2) 85%,transparent);padding:3px 12px}
+.unit-head{background:var(--grad-brand);border-radius:22px;padding:19px 24px;box-shadow:0 14px 30px -14px color-mix(in srgb,var(--brand) 70%,transparent);position:relative;overflow:hidden}
+.unit-head::after{content:"";position:absolute;inset:0;background:radial-gradient(420px 160px at 8% -40%,rgba(255,255,255,.28),transparent 65%);pointer-events:none}
+.unit-head h2{font-size:1.38rem}
+.lesson-hero{background:var(--grad-brand);border-radius:28px;padding:28px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.lesson-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(520px 220px at 4% -30%,rgba(255,255,255,.26),transparent 65%),radial-gradient(380px 200px at 98% 120%,color-mix(in srgb,var(--accent) 38%,transparent),transparent 65%);pointer-events:none}
+.lesson-hero>*{position:relative;z-index:1}
+.unit-quiz-card{background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 15%,var(--surface)),var(--surface) 65%);border:1.5px dashed color-mix(in srgb,var(--accent) 62%,var(--line));padding:24px}
+.act-ic{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;font-size:1.6rem;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--brand2) 20%,var(--surface)),color-mix(in srgb,var(--accent) 16%,var(--surface)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand2) 26%,transparent)}
+.act-ic svg{width:28px;height:28px;color:var(--brand2)}
+/* section titles */
+.sec-title,.section-title{letter-spacing:-.01em}
+h2{letter-spacing:-.005em}
+/* reveal motion (JS adds .rv-pre; failsafe in JS) */
+html.rv .rv-pre{opacity:0;transform:translateY(18px)}
+html.rv .rv-in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main.wrap{animation:pageIn .4s ease both}
+@media (max-width:860px){.hero{padding:26px 20px;border-radius:26px}.grade-card{padding:22px}}
+@media (prefers-reduced-motion:reduce){html.rv .rv-pre{opacity:1;transform:none}main.wrap{animation:none}.btn::after{display:none}}
 </style>
 </head>
 <body>
@@ -812,11 +897,11 @@ function viewHome(){
     +'</div></section>'
     +'<a class="ch-home-card" href="#/challenges"><h2>🏙️ مدينة التحديات التقنية</h2><p>ست ألعاب تعليمية بأسئلة من دروس المنصة: عجلة حظ، بنك تحديات، بحث عن كنز، ذاكرة، سباق عباقرة، ومحقق تقني. العب واجمع النقاط!</p><div class="ch-tags"><span>🎡 عجلة الحظ</span><span>🏦 بنك التحديات</span><span>🗺️ الكنز الرقمي</span><span>🧠 الذاكرة</span><span>🏎️ سباق العباقرة</span><span>🕵️ المحقق التقني</span></div></a>'
     +'<section class="act-home"><h2>🛠️ أنشطة التعلم بالممارسة</h2><p>تعلّم بيدك داخل المنصة: مختبر افتراضي، سحب وإفلات، اكتشاف أخطاء، غرفة هروب رقمية، واستكشاف جهاز الحاسوب.</p><div class="act-grid">'
-    +'<a class="act-card" href="#/activities"><span class="act-ic">💻</span><h3>مختبر المشروع الافتراضي</h3><p>نظّم ملفات مشروع موقع الويب أو تطبيق الهاتف حسب صفك.</p></a>'
-    +'<a class="act-card" href="#/activities"><span class="act-ic">🧩</span><h3>تعلم بالسحب والإفلات</h3><p>جولات من منهج صفك: عروض وبرمجة مرئية أو شبكات وتطبيقات.</p></a>'
-    +'<a class="act-card" href="#/activities"><span class="act-ic">🐞</span><h3>تحدي اكتشاف الخطأ</h3><p>اكتشف الخطأ في تحديات من دروس صفك واختر إصلاحه الصحيح.</p></a>'
-    +'<a class="act-card" href="#/activities"><span class="act-ic">🔐</span><h3>غرفة الهروب الرقمية</h3><p>ألغاز من منهج صفك في علم البيانات والويب أو الشبكات والتطبيقات.</p></a>'
-    +'<a class="act-card" href="#/activities"><span class="act-ic">🧊</span><h3>استكشف النموذج ثلاثي الأبعاد</h3><p>دوّر النموذج وانقر عناصره من وحدة النمذجة ثلاثية الأبعاد.</p></a>'
+    +'<a class="act-card" href="#/activities"><span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg></span><h3>مختبر المشروع الافتراضي</h3><p>نظّم ملفات مشروع موقع الويب أو تطبيق الهاتف حسب صفك.</p></a>'
+    +'<a class="act-card" href="#/activities"><span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3a2 2 0 0 1 4 0v3h3v4a2 2 0 0 1 0 4h-3v7H9v-3a2 2 0 0 0-4 0H3V9h3V6h7V3z" transform="scale(.92) translate(1 1)"/></svg></span><h3>تعلم بالسحب والإفلات</h3><p>جولات من منهج صفك: عروض وبرمجة مرئية أو شبكات وتطبيقات.</p></a>'
+    +'<a class="act-card" href="#/activities"><span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5M11 8.5v5"/></svg></span><h3>تحدي اكتشاف الخطأ</h3><p>اكتشف الخطأ في تحديات من دروس صفك واختر إصلاحه الصحيح.</p></a>'
+    +'<a class="act-card" href="#/activities"><span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></span><h3>غرفة الهروب الرقمية</h3><p>ألغاز من منهج صفك في علم البيانات والويب أو الشبكات والتطبيقات.</p></a>'
+    +'<a class="act-card" href="#/activities"><span class="act-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg></span><h3>استكشف النموذج ثلاثي الأبعاد</h3><p>دوّر النموذج وانقر عناصره من وحدة النمذجة ثلاثية الأبعاد.</p></a>'
     +'</div></section>'
 +'<h2 class="section-title" id="grades">اختر صفّك</h2>'
     +'<p class="section-sub">كل صف في تبويب خاص به، وداخله وحداته ودروسه ومشاريعه وأسئلته الشاملة.</p>'
@@ -2604,28 +2689,28 @@ window.__challengesTest={pool:chPool,pick:chPick,bank:chBankBoard,memory:chMemor
 /* ===== أنشطة تعلم بالممارسة ===== */
 const ACT_BEST_KEY="taqniyti-activities-best-v2";
 const ACTIVITIES=[
- {id:"lab",grades:[11,12],route:"#/lab",icon:"💻",title:"مختبر المشروع الافتراضي",desc:"اختر صفك لتتدرب على تنظيم ملفات مشروعك من منهجك.",
+ {id:"lab",grades:[11,12],route:"#/lab",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20M10 9l-2 2 2 2M14 9l2 2-2 2"/></svg>',title:"مختبر المشروع الافتراضي",desc:"اختر صفك لتتدرب على تنظيم ملفات مشروعك من منهجك.",
   variants:{
    11:{title:"مختبر مشروع موقع الويب",desc:"نظّم ملفات موقعك: الصفحات والصور وملف التنسيق، كما في درس تنظيم محتوى موقع الويب.",why:"من دروس إنشاء موقع ويب وتنظيم محتواه: صفحات HTML وصور وCSS"},
    12:{title:"مختبر مشروع تطبيق الهاتف",desc:"نظّم أصول تطبيقك وشاشاته وملاحظات التنفيذ قبل بنائه في MIT App Inventor.",why:"من دروس تنفيذ التطبيق وبرمجته في MIT App Inventor"}
   }},
- {id:"drag",grades:[5,12],route:"#/drag",icon:"🧩",title:"تعلم بالسحب والإفلات",desc:"اختر صفك: جولات من دروس منهجك فقط.",
+ {id:"drag",grades:[5,12],route:"#/drag",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3a2 2 0 0 1 4 0v3h3v4a2 2 0 0 1 0 4h-3v7H9v-3a2 2 0 0 0-4 0H3V9h3V6h7V3z" transform="scale(.92) translate(1 1)"/></svg>',title:"تعلم بالسحب والإفلات",desc:"اختر صفك: جولات من دروس منهجك فقط.",
   variants:{
    5:{desc:"طابِق أدوات العروض التقديمية ولبنات البرمجة المرئية، ورتّب خطوات إنشاء عرضك.",why:"من وحدتي العروض التقديمية والبرمجة المرئية في الخامس"},
    12:{desc:"وصّل أجهزة الشبكة بوظائفها، وطابِق مصطلحات تطبيق الهاتف، ورتّب مراحل تطويره.",why:"من وحدتي الشبكات المتقدمة وتطبيقات الهواتف الذكية في الثاني عشر"}
   }},
- {id:"debug",grades:[6,9,11],route:"#/debug",icon:"🐞",title:"تحدي اكتشاف الخطأ",desc:"اختر صفك: تحديات من دروس منهجك فقط.",
+ {id:"debug",grades:[6,9,11],route:"#/debug",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8.5 11h5M11 8.5v5"/></svg>',title:"تحدي اكتشاف الخطأ",desc:"اختر صفك: تحديات من دروس منهجك فقط.",
   variants:{
    6:{desc:"اكتشف الخطأ في إحداثيات اللعبة وحركة الروبوت والمتغيرات وأصلحه.",why:"من البرمجة المرئية والروبوتات في السادس"},
    9:{desc:"اكتشف الخطأ في برامج بايثون: التكرار والإدخال والقوائم ووحدة الرسم.",why:"من وحدة البرمجة بلغة بايثون في التاسع"},
    11:{desc:"اكتشف الخطأ في HTML وCSS والنموذج وصيغة تحليل البيانات وأصلحه.",why:"من علم البيانات وتصميم مواقع الويب في الحادي عشر"}
   }},
- {id:"escape",grades:[11,12],route:"#/escape",icon:"🔐",title:"غرفة الهروب الرقمية",desc:"اختر صفك: ألغاز من دروس منهجك فقط.",
+ {id:"escape",grades:[11,12],route:"#/escape",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>',title:"غرفة الهروب الرقمية",desc:"اختر صفك: ألغاز من دروس منهجك فقط.",
   variants:{
    11:{desc:"اهرب بألغاز دورة حياة البيانات وتمثيلها وHTML وأمن مواقع الويب.",why:"من علم البيانات وأمن مواقع الويب في الحادي عشر"},
    12:{desc:"اهرب بألغاز عناوين الشبكة وDHCP وSSID واختبار تطبيق الهاتف.",why:"من الشبكات المتقدمة وتطبيقات الهواتف في الثاني عشر"}
   }},
- {id:"explore",grades:[10],route:"#/explore",icon:"🧊",title:"استكشف النموذج ثلاثي الأبعاد",desc:"اختر صفك لتستكشف عناصر النمذجة ثلاثية الأبعاد.",
+ {id:"explore",grades:[10],route:"#/explore",icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2z"/><path d="M12 11L4 6.5M12 11l8-4.5M12 11v9"/></svg>',title:"استكشف النموذج ثلاثي الأبعاد",desc:"اختر صفك لتستكشف عناصر النمذجة ثلاثية الأبعاد.",
   variants:{
    10:{title:"استكشف النموذج ثلاثي الأبعاد",desc:"دوّر النموذج وانقر عناصره: المحاور والرؤوس والإكساء والهيكل والإطارات والطباعة.",why:"من وحدة النمذجة ثلاثية الأبعاد في العاشر"}
   }}
@@ -3464,6 +3549,35 @@ document.getElementById("taqniyti-assistant-close").addEventListener("click",clo
 form.addEventListener("submit",function(e){ e.preventDefault(); var q=input.value; input.value=""; ask(q); });
 msgs.addEventListener("click",function(e){ if(e.target.closest("a")) closePanel(); });
 document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&panel.classList.contains("open")) closePanel(); });
+})();
+</script>
+
+
+<script>
+/* design-refresh-2026-12-23: gentle reveal-on-scroll, fail-safe */
+(function(){
+  try{
+    if(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(!("IntersectionObserver" in window)) return;
+    document.documentElement.classList.add("rv");
+    var SEL=".hero,.grade-card,.lesson-card,.act-card,.ch-card,.unit-quiz-card,.unit-head,.lesson-hero";
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("rv-in"); e.target.classList.remove("rv-pre"); io.unobserve(e.target);} });
+    },{rootMargin:"0px 0px -6% 0px",threshold:.04});
+    function scan(root){
+      (root||document).querySelectorAll(SEL+":not(.rv-in):not(.rv-pre)").forEach(function(el,i){
+        el.classList.add("rv-pre"); el.style.transitionDelay=Math.min(i%6,5)*45+"ms"; io.observe(el);
+        setTimeout(function(){ el.classList.add("rv-in"); el.classList.remove("rv-pre"); },1600);
+      });
+    }
+    scan(document);
+    var app=document.getElementById("app");
+    if(app && "MutationObserver" in window){
+      var t=null;
+      new MutationObserver(function(){ clearTimeout(t); t=setTimeout(function(){ scan(app); },60); })
+        .observe(app,{childList:true,subtree:false});
+    }
+  }catch(e){ document.documentElement.classList.remove("rv"); }
 })();
 </script>
 
