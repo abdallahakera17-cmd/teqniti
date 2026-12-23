@@ -823,6 +823,28 @@ body.kids-grade .act-panel h2{font-size:1.7rem}
 }
 @media (prefers-reduced-motion:reduce){.kids-robot,.kids-hero::before,.kids-hero::after{animation:none}}
 
+
+/* ===== إصلاح الشريط العلوي وعنوان الرئيسية على الهاتف (23 ديسمبر 2026) ===== */
+@media (max-width:700px){
+  .top-in{flex-wrap:wrap;gap:6px;min-height:0;padding:7px 0 6px}
+  .brand{order:1;flex:1 1 auto;min-width:0}
+  .brand>span:last-child{min-width:0}
+  .brand b{font-size:.98rem}
+  .brand .brand-credit{font-size:.58rem}
+  .teacher-link{order:2;flex:none;font-size:.8rem;padding:6px 1px}
+  .score-pill{order:3;flex:none;padding:5px 8px;font-size:.86rem}
+  .tabs-toggle{order:4;flex:none;padding:6px 8px;font-size:.86rem}
+  .searchbox{order:5;flex:1 1 100%;max-width:none;margin-inline-start:0}
+  .searchbox input{min-height:36px}
+  .hero{padding-inline:16px}
+  .hero h1{font-size:clamp(.95rem,5vw,1.55rem);white-space:nowrap}
+  .hero-credit{white-space:nowrap}
+}
+@media (max-width:380px){
+  .top-in{gap:4px}
+  .brand .brand-credit{font-size:.54rem}
+  .tabs-toggle svg{display:none}
+}
 </style>
 </head>
 <body>
