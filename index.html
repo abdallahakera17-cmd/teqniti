@@ -413,7 +413,13 @@ footer b{color:var(--ink)}
 .teacher-opt{font-size:1.4rem;padding:16px}
 .teams{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.team{flex:1;min-width:130px;text-align:center;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--surface)}
 .team b{font-size:1.8rem;display:block}
-.teacher-link{white-space:nowrap;font-weight:800}
+/* زر وضع المعلم: بارز ثلاثي الأبعاد */
+.teacher-link{display:inline-flex;align-items:center;gap:7px;flex:none;white-space:nowrap;font-weight:900;font-size:1rem;line-height:1.2;color:#fff;text-shadow:0 1px 2px rgba(124,45,18,.55);padding:9px 17px;min-height:42px;border-radius:999px;border:2px solid #c2410c;background:linear-gradient(180deg,#fbbf24 0%,#f97316 52%,#ea580c 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(154,52,18,.45),0 5px 0 #9a3412,0 10px 18px -6px rgba(194,65,12,.65);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;-webkit-tap-highlight-color:transparent}
+.teacher-link svg{width:19px;height:19px;flex:none;filter:drop-shadow(0 1px 1px rgba(124,45,18,.5))}
+.teacher-link:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(154,52,18,.45),0 6px 0 #9a3412,0 12px 20px -6px rgba(194,65,12,.7)}
+.teacher-link:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(154,52,18,.45),0 1px 0 #9a3412,0 4px 8px -4px rgba(194,65,12,.6)}
+.teacher-link:focus-visible{outline:3px solid #0e7c86;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.teacher-link{transition:none}}
 /* ===== مدينة التحديات التقنية ===== */
 .ch-home-card{display:block;background:linear-gradient(135deg,#7c4dbd,#0e7c86 55%,#f2a541);color:#fff;border-radius:22px;padding:24px;margin:26px 0;box-shadow:var(--shadow);transition:.18s}
 .ch-home-card:hover{transform:translateY(-3px)}
@@ -831,7 +837,9 @@ body.kids-grade .act-panel h2{font-size:1.7rem}
   .brand>span:last-child{min-width:0}
   .brand b{font-size:.98rem}
   .brand .brand-credit{font-size:.58rem}
-  .teacher-link{order:2;flex:none;font-size:.8rem;padding:6px 1px}
+  .teacher-link{order:2;flex:none;font-size:.92rem;padding:8px 12px;min-height:40px;gap:5px;border-width:2px;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(154,52,18,.45),0 4px 0 #9a3412,0 8px 14px -6px rgba(194,65,12,.65)}
+  .teacher-link svg{width:17px;height:17px}
+  .teacher-link:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(154,52,18,.45),0 1px 0 #9a3412,0 4px 8px -4px rgba(194,65,12,.6)}
   .score-pill{order:3;flex:none;padding:5px 8px;font-size:.86rem}
   .tabs-toggle{order:4;flex:none;padding:6px 8px;font-size:.86rem}
   .searchbox{order:5;flex:1 1 100%;max-width:none;margin-inline-start:0}
@@ -842,6 +850,8 @@ body.kids-grade .act-panel h2{font-size:1.7rem}
 }
 @media (max-width:380px){
   .top-in{gap:4px}
+  .teacher-link{font-size:.9rem;padding:8px 10px;gap:4px}
+  .teacher-link svg{width:16px;height:16px}
   .brand .brand-credit{font-size:.54rem}
   .tabs-toggle svg{display:none}
 }
@@ -883,7 +893,7 @@ body.kids-grade .act-panel h2{font-size:1.7rem}
         <input id="searchInput" type="search" placeholder="ابحث…" aria-label="بحث سريع عن درس" autocomplete="off">
         <div class="search-results" id="searchResults" aria-label="نتائج البحث"></div>
       </div>
-      <a class="teacher-link" href="#/teacher">وضع المعلم</a>
+      <a class="teacher-link" href="#/teacher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3M8.5 21h7M7 12l3.5-3.5L13 11l4-4"/></svg><span>وضع المعلم</span></a>
       <div class="score-pill" title="نقاطك في هذه الجلسة">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
         <span id="totalScore">0</span><span>نقطة</span>
