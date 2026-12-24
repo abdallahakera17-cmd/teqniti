@@ -922,37 +922,62 @@ header.top.tabs-hidden nav.tabs{display:none}
   .top-in .tabs-toggle svg{display:block;width:3.4vw;height:3.4vw}
 }
 
-/* ===== حركة بسيطة لأزرار الصفحة الرئيسية فقط (24 ديسمبر 2026) ===== */
-@keyframes homeBtnIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+/* ===== حركة واضحة وبسيطة لأزرار الصفحة الرئيسية فقط (24 ديسمبر 2026) ===== */
+@keyframes homeBtnIn{
+  0%{opacity:0;transform:translateY(34px) scale(.94)}
+  62%{opacity:1;transform:translateY(-7px) scale(1.018)}
+  82%{transform:translateY(3px) scale(.995)}
+  100%{opacity:1;transform:none}
+}
+@keyframes homeStartPulse{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  50%{transform:scale(1.028);filter:brightness(1.09)}
+}
+@keyframes homeStartShine{
+  0%,55%{transform:translateX(130%) skewX(-18deg);opacity:0}
+  68%{opacity:.55}
+  85%,100%{transform:translateX(-160%) skewX(-18deg);opacity:0}
+}
 .home-start,.ch-home-card,.act-home .act-card,.grades>a.grade-card{
   -webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
-  animation:homeBtnIn .5s cubic-bezier(.2,.8,.3,1) backwards;
+  transition:transform .16s ease,scale .13s ease,box-shadow .16s ease,filter .16s ease;
+  animation:homeBtnIn .78s cubic-bezier(.2,.85,.3,1) backwards;
+  will-change:transform,opacity;
 }
-.home-start{animation-delay:.05s}
-.ch-home-card{animation-delay:.1s}
-.act-home .act-card:nth-child(1){animation-delay:.08s}
-.act-home .act-card:nth-child(2){animation-delay:.13s}
-.act-home .act-card:nth-child(3){animation-delay:.18s}
-.act-home .act-card:nth-child(4){animation-delay:.23s}
-.act-home .act-card:nth-child(5){animation-delay:.28s}
-.grades>a.grade-card:nth-child(1){animation-delay:.06s}
-.grades>a.grade-card:nth-child(2){animation-delay:.11s}
-.grades>a.grade-card:nth-child(3){animation-delay:.16s}
-.grades>a.grade-card:nth-child(4){animation-delay:.21s}
-.grades>a.grade-card:nth-child(5){animation-delay:.26s}
-.grades>a.grade-card:nth-child(6){animation-delay:.31s}
-.grades>a.grade-card:nth-child(7){animation-delay:.36s}
-.grades>a.grade-card:nth-child(8){animation-delay:.41s}
+.home-start{
+  position:relative;overflow:hidden;
+  animation:homeBtnIn .78s cubic-bezier(.2,.85,.3,1) .05s backwards,
+            homeStartPulse 2.8s ease-in-out 1.15s infinite;
+}
+.home-start::after{
+  content:"";position:absolute;top:-35%;bottom:-35%;left:0;width:42%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  pointer-events:none;animation:homeStartShine 3.6s ease-in-out 1.4s infinite;
+}
+.ch-home-card{animation-delay:.14s}
+.act-home .act-card:nth-child(1){animation-delay:.1s}
+.act-home .act-card:nth-child(2){animation-delay:.19s}
+.act-home .act-card:nth-child(3){animation-delay:.28s}
+.act-home .act-card:nth-child(4){animation-delay:.37s}
+.act-home .act-card:nth-child(5){animation-delay:.46s}
+.grades>a.grade-card:nth-child(1){animation-delay:.08s}
+.grades>a.grade-card:nth-child(2){animation-delay:.17s}
+.grades>a.grade-card:nth-child(3){animation-delay:.26s}
+.grades>a.grade-card:nth-child(4){animation-delay:.35s}
+.grades>a.grade-card:nth-child(5){animation-delay:.44s}
+.grades>a.grade-card:nth-child(6){animation-delay:.53s}
+.grades>a.grade-card:nth-child(7){animation-delay:.62s}
+.grades>a.grade-card:nth-child(8){animation-delay:.71s}
 .home-start:active,.ch-home-card:active,.act-home .act-card:active,.grades>a.grade-card:active{
-  transform:translateY(1px) scale(.985);filter:brightness(.98);transition-delay:0s!important;
+  scale:.965;filter:brightness(.96);transition-delay:0s!important;
 }
 @media (hover:none){
   .home-start:hover,.ch-home-card:hover,.act-home .act-card:hover,.grades>a.grade-card:hover{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
-  .home-start,.ch-home-card,.act-home .act-card,.grades>a.grade-card{animation:none;transition:none}
-  .home-start:active,.ch-home-card:active,.act-home .act-card:active,.grades>a.grade-card:active{transform:none;filter:none}
+  .home-start,.ch-home-card,.act-home .act-card,.grades>a.grade-card{animation:none;transition:none;will-change:auto}
+  .home-start::after{display:none;animation:none}
+  .home-start:active,.ch-home-card:active,.act-home .act-card:active,.grades>a.grade-card:active{scale:none;filter:none}
 }
 
 /* ===== Pro mode: grades 9-12 explanation presentation only ===== */
