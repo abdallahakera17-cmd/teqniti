@@ -922,6 +922,39 @@ header.top.tabs-hidden nav.tabs{display:none}
   .top-in .tabs-toggle svg{display:block;width:3.4vw;height:3.4vw}
 }
 
+/* ===== حركة بسيطة لأزرار الصفحة الرئيسية فقط (24 ديسمبر 2026) ===== */
+@keyframes homeBtnIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+.home-start,.ch-home-card,.act-home .act-card,.grades>a.grade-card{
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  transition:transform .16s ease,box-shadow .16s ease,filter .16s ease;
+  animation:homeBtnIn .5s cubic-bezier(.2,.8,.3,1) backwards;
+}
+.home-start{animation-delay:.05s}
+.ch-home-card{animation-delay:.1s}
+.act-home .act-card:nth-child(1){animation-delay:.08s}
+.act-home .act-card:nth-child(2){animation-delay:.13s}
+.act-home .act-card:nth-child(3){animation-delay:.18s}
+.act-home .act-card:nth-child(4){animation-delay:.23s}
+.act-home .act-card:nth-child(5){animation-delay:.28s}
+.grades>a.grade-card:nth-child(1){animation-delay:.06s}
+.grades>a.grade-card:nth-child(2){animation-delay:.11s}
+.grades>a.grade-card:nth-child(3){animation-delay:.16s}
+.grades>a.grade-card:nth-child(4){animation-delay:.21s}
+.grades>a.grade-card:nth-child(5){animation-delay:.26s}
+.grades>a.grade-card:nth-child(6){animation-delay:.31s}
+.grades>a.grade-card:nth-child(7){animation-delay:.36s}
+.grades>a.grade-card:nth-child(8){animation-delay:.41s}
+.home-start:active,.ch-home-card:active,.act-home .act-card:active,.grades>a.grade-card:active{
+  transform:translateY(1px) scale(.985);filter:brightness(.98);transition-delay:0s!important;
+}
+@media (hover:none){
+  .home-start:hover,.ch-home-card:hover,.act-home .act-card:hover,.grades>a.grade-card:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .home-start,.ch-home-card,.act-home .act-card,.grades>a.grade-card{animation:none;transition:none}
+  .home-start:active,.ch-home-card:active,.act-home .act-card:active,.grades>a.grade-card:active{transform:none;filter:none}
+}
+
 /* ===== Pro mode: grades 9-12 explanation presentation only ===== */
 body.pro-grade .panel.explain>h2{font-size:1.45rem}
 body.pro-grade .pro-deep-sec{margin:0 0 22px;padding:20px 22px;border:1px solid color-mix(in srgb,var(--brand2) 32%,var(--line));border-inline-start:6px solid var(--brand2);border-radius:20px;background:var(--surface);box-shadow:0 12px 28px -22px rgba(11,79,108,.55)}
