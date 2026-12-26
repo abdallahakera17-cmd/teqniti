@@ -1046,9 +1046,7 @@ body.pro-grade .pro-deep-sec .deep-fig figcaption{font-size:1rem;line-height:1.8
 <footer>
   <div class="wrap"><b>تقنيتي — منصة تقنية المعلومات</b> · إعداد الأستاذ عبدالله كيره<br>الفصل الدراسي الثاني · شرح تفصيلي لدروس الكتاب بصوره في مواضعها وألعاب تعليمية وتقويم ختامي لكل درس · نتيجتك تظهر لك وحدك ولا تُحفظ ولا تُرسل</div>
 </footer>
-<script src="bookimg1.js"></script>
-<script src="bookimg2.js"></script>
-<script src="bookimg3.js"></script>
+<!-- صور الكتاب تُحمَّل عند فتح الصف فقط (bookimg-g*.js) لتخفيف الصفحة الرئيسية -->
 <script>
   window.__blobVideo=function(d){try{var b=atob(d.split(",")[1]);var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return URL.createObjectURL(new Blob([a],{type:"video/mp4"}));}catch(e){return d;}};
   // زر تشغيل واضح فوق كل فيديو كسول: على أندرويد (كروم/سامسونج) الضغط على أزرار
@@ -2767,7 +2765,19 @@ const VIS={
 ["share","صدّروا واشرحوا","ملف .aab يثبَّت ويُشارك مع الزملاء والمعلم مع شرح الغرض وطريقة التحسين."]]]
 };
 /* --- illustrative pictures extracted from the student book --- */
-const BOOKIMG=window.BOOKIMG_DATA||{};
+let BOOKIMG=window.BOOKIMG_DATA||{};
+const __bookLoaded={},__bookLoading={};
+function ensureBookImages(g){
+  if(__bookLoaded[g]) return Promise.resolve();
+  if(__bookLoading[g]) return __bookLoading[g];
+  __bookLoading[g]=new Promise(function(resolve){
+    var sc=document.createElement("script"); sc.src="bookimg-g"+g+".js";
+    sc.onload=function(){ BOOKIMG=window.BOOKIMG_DATA||{}; __bookLoaded[g]=1; resolve(); };
+    sc.onerror=function(){ resolve(); };
+    document.body.appendChild(sc);
+  });
+  return __bookLoading[g];
+}
 const BOOK_GRADE_NAMES={5:"الصف الخامس",6:"الصف السادس",7:"الصف السابع",8:"الصف الثامن",9:"الصف التاسع",10:"الصف العاشر",11:"الصف الحادي عشر",12:"الصف الثاني عشر"};
 function bookFig(g,img,stepTitle,big){
   const cap="من كتاب "+BOOK_GRADE_NAMES[g]+"، ص "+img[1]+(stepTitle?" — "+stepTitle:"");
@@ -4063,9 +4073,11 @@ function route(){
   else if(["lab","drag","debug","escape","explore"].indexOf(parts[0])>=0){ viewActivity(parts[0],parseInt(parts[1],10)||0); }
   else if(parts[0]==="teacher"){ viewTeacher(parseInt(parts[1],10)||11,parseInt(parts[2],10)||0,parseInt(parts[3],10)||0); }
   else if(parts.length===0){ viewHome(); }
-  else if(parts[0]==="grade" && parts.length===2){ viewGrade(parseInt(parts[1],10)); }
+  else if(parts[0]==="grade" && parts.length===2){ ensureBookImages(parseInt(parts[1],10)); viewGrade(parseInt(parts[1],10)); }
   else if(parts[0]==="grade" && parts[2]==="unit" && parts[4]==="lesson"){
-    viewLesson(parseInt(parts[1],10),parseInt(parts[3],10),parseInt(parts[5],10));
+    var __g=parseInt(parts[1],10),__hash=hash;
+    if(!__bookLoaded[__g]){ ensureBookImages(__g).then(function(){ if(location.hash===__hash){ var y=window.scrollY; route(); window.scrollTo(0,y); } }); }
+    viewLesson(__g,parseInt(parts[3],10),parseInt(parts[5],10));
   }
   else if(parts[0]==="grade" && parts[2]==="unit" && parts[4]==="quiz"){
     viewUnitQuiz(parseInt(parts[1],10),parseInt(parts[3],10));
